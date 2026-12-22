@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>OrgChart Portal Hub</title>
+  <link rel="icon" type="image/png" href="images/favicon.png" />
+  <script>
+    (function() {
+      const v = localStorage.getItem('style_css_version') || '';
+      const href = v ? `style.css?v=${v}` : 'style.css';
+      document.write('<link rel="stylesheet" id="mainStylesheet" href="' + href + '">');
+    })();
+  </script>
+  <noscript><link rel="stylesheet" href="style.css"></noscript>
+  <link rel="prefetch" href="profile.html">
+</head>
+  <body class="landing-page">
+  
+  <!-- Loading Screen -->
+  <div id="loadingScreen">
+    <div class="spinner" aria-label="Authenticating..."></div>
+  </div>
+
+  <div id="appContainer">
+    <script src="navbar.js?v=2"></script>
+
+
+
+    <main>
+      <div class="cards-grid">
+        <!-- Card 1: Org Chart -->
+        <a href="orgchart.html" class="card">
+          <div class="card-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#00f7ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="1" width="6" height="4" rx="1"/>
+              <rect x="1" y="11" width="6" height="4" rx="1"/>
+              <rect x="17" y="11" width="6" height="4" rx="1"/>
+              <path d="M12 5v4m0 0H4v2m8-2h8v2"/>
+            </svg>
+          </div>
+          <h3>Organization Chart</h3>
+          <p>Explore team structures and organizational hierarchies.</p>
+          <div class="card-action">
+            Open Chart <span>&rarr;</span>
+          </div>
+        </a>
+
+        <!-- Card 2: Knowledge -->
+        <a href="knowledge.html" class="card">
+          <div class="card-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#00f7ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+              <line x1="8" y1="6" x2="16" y2="6"/>
+              <line x1="8" y1="10" x2="16" y2="10"/>
+              <line x1="8" y1="14" x2="16" y2="14"/>
+            </svg>
+          </div>
+          <h3>Knowledge Base</h3>
+          <p>Manage abbreviations, search terms, and definitions.</p>
+          <div class="card-action">
+            Explore Terms <span>&rarr;</span>
+          </div>
+        </a>
+
+        <!-- Card 3: Calendar -->
+        <a href="calendar.html" class="card">
+          <div class="card-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#00f7ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+              <line x1="16" y1="2" x2="16" y2="6"/>
+              <line x1="8" y1="2" x2="8" y2="6"/>
+              <line x1="3" y1="10" x2="21" y2="10"/>
+            </svg>
+          </div>
+          <h3>Calendar</h3>
+          <p>Track schedules, commitments, and upcoming events.</p>
+          <div class="card-action">
+            Open Calendar <span>&rarr;</span>
+          </div>
+        </a>
+
+        <!-- Card 4: Setting -->
+        <a href="setting.html" class="card">
+          <div class="card-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#00f7ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+            </svg>
+          </div>
+          <h3>Setting</h3>
+          <p>Configure user roles, database schemas, and system sessions.</p>
+          <div class="card-action">
+            Open Settings <span>&rarr;</span>
+          </div>
+        </a>
+      </div>
+    </main>
+
+    <footer>
+      OrgChart &copy; 2026. All rights reserved.
+    </footer>
+  </div>
+
+  <script>
+    (function(){
+      const loader = document.getElementById('loadingScreen');
+      const container = document.getElementById('appContainer');
+      let revealed = false;
+
+      function revealPortalImmediate() {
+        if (revealed) return;
+        revealed = true;
+        if (loader) {
+          loader.style.opacity = '0';
+          loader.style.display = 'none';
+        }
+        if (container) {
+          container.style.display = 'flex';
+          container.style.opacity = '1';
+        }
+      }
+
+      // 0ms fast path if session is already cached in sessionStorage
+      try {
+        const rawAuth = sessionStorage.getItem('auth_cache_v1');
+        if (rawAuth) {
+          const cachedAuth = JSON.parse(rawAuth);
+          if (cachedAuth && cachedAuth.authenticated) {
+            revealPortalImmediate();
+            const menuHeaderName = document.getElementById('menuHeaderName');
+            if (menuHeaderName && cachedAuth.username) {
+              menuHeaderName.textContent = cachedAuth.username;
+            }
+          }
+        }
+      } catch (_) {}
+
+      // Background warmup of database.csv while user is on Portal Hub
+      async function warmUpDatabaseCache() {
+        try {
+          const versions = (typeof window.__getVersionData === 'function')
+            ? await window.__getVersionData()
+            : await fetch('version.php', { cache: 'no-store' }).then(r => r.ok ? r.json().then(j => j.versions) : null);
+          const serverVer = (versions && versions.database_csv) ? String(versions.database_csv) : '';
+          const cachedVer = localStorage.getItem('db_csv_version') || '';
+          const cachedTxt = localStorage.getItem('db_csv_text') || '';
+          if (!cachedTxt || (serverVer && serverVer !== cachedVer)) {
+            const r = await fetch('database.php?v=' + (serverVer || Date.now()), { cache: 'no-store' });
+            if (r.ok) {
+              const txt = await r.text();
+              if (txt && !txt.trim().startsWith('<!') && !txt.trim().startsWith('<html')) {
+                const effVer = serverVer || String(Date.now());
+                localStorage.setItem('db_csv_text', txt);
+                localStorage.setItem('db_csv_version', effVer);
+                sessionStorage.setItem('session_db_csv_text', txt);
+                sessionStorage.setItem('session_db_csv_version', effVer);
+              }
+            }
+          }
+        } catch (_) {}
+      }
+
+      // Check auth state (now returns role + data_access in a single request)
+      fetch('auth.php?action=check', { credentials: 'same-origin' })
+        .then(response => response.json())
+        .then(data => {
+          if (data && data.authenticated) {
+            const uname = data.username || 'User';
+            const menuHeaderName = document.getElementById('menuHeaderName');
+            if (menuHeaderName) {
+              menuHeaderName.textContent = uname;
+            }
+            const usernameEl = document.getElementById('username');
+            const menuUsernameEl = document.getElementById('menuUsername');
+            if (usernameEl) usernameEl.textContent = uname;
+            if (menuUsernameEl) menuUsernameEl.textContent = uname;
+
+            try {
+              sessionStorage.setItem('auth_username', uname);
+              if (data.role) sessionStorage.setItem('user_role', data.role);
+              sessionStorage.setItem('auth_cache_v1', JSON.stringify({
+                authenticated: true,
+                user_id: data.user_id || null,
+                username: uname,
+                role: data.role || sessionStorage.getItem('user_role') || null,
+                data_access: (data.data_access || '').trim(),
+                data_access_mode: (data.data_access_mode || 'path').trim() || 'path',
+                data_access_anchor: (data.data_access_anchor || '').trim(),
+                ts: Date.now()
+              }));
+            } catch (_) {}
+
+            revealPortalImmediate();
+            warmUpDatabaseCache();
+          } else {
+            try {
+              sessionStorage.removeItem('auth_cache_v1');
+              sessionStorage.removeItem('auth_username');
+            } catch (_) {}
+            location.replace('login.html');
+          }
+        })
+        .catch(() => {
+          if (!revealed) location.replace('login.html');
+        });
+
+      // Bind logout button via event delegation to support async navbar injection
+      document.addEventListener('click', (e) => {
+        const target = e.target.closest('#menuLogoutBtn, #logoutBtn');
+        if (target) {
+          fetch('auth.php?action=logout', { credentials: 'same-origin' })
+            .then(() => {
+              try {
+                sessionStorage.clear();
+                localStorage.removeItem('current_session_id');
+                localStorage.removeItem('session_token');
+              } catch (_) {}
+              location.replace('login.html');
+            })
+            .catch(() => {
+              location.replace('login.html');
+            });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

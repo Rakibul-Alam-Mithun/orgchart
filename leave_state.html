@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PZSG4NEJST"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-PZSG4NEJST');
+</script>
+
+  <meta charset="utf-8" />
+  <title>Leave State</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="icon" type="image/png" href="images/favicon.png" />
+  <link rel="stylesheet" id="mainStylesheet" href="style.css" />
+  <link rel="stylesheet" href="leave_state.css?v=7" />
+  <script>
+    (function() {
+      try {
+        const v = localStorage.getItem('style_css_version') || '';
+        const link = document.getElementById('mainStylesheet');
+        if (v && link) {
+          link.href = 'style.css?v=' + encodeURIComponent(v);
+        }
+      } catch (_) {}
+    })();
+  </script>
+</head>
+<body class="dashboard-page leave-state-page">
+  <script src="navbar.js?v=2"></script>
+
+  <div id="leaveStateWrap" style="display: block;">
+    <div class="ls-container" id="leaveStateRoot"></div>
+  </div>
+
+  <div id="saveNotification" class="notification">&#10003; Success</div>
+
+  <script src="confirm_dialog.js" defer></script>
+  <script src="date_time_picker.js" defer></script>
+  <script src="leave_state.js?v=18" defer></script>
+</body>
+</html>

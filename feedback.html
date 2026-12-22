@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PZSG4NEJST"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+
+    gtag('config', 'G-PZSG4NEJST');
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feedback - Organization Chart</title>
+  <link rel="icon" href="images/favicon.png">
+  <script>
+    (function() {
+      const v = localStorage.getItem('style_css_version') || '';
+      const href = v ? `style.css?v=${v}` : 'style.css';
+      document.write('<link rel="stylesheet" id="mainStylesheet" href="' + href + '">');
+    })();
+  </script>
+  <noscript><link rel="stylesheet" href="style.css"></noscript>
+</head>
+  <body class="feedback-page">
+  <script src="navbar.js?v=2"></script>
+
+
+  <div id="feedbackNotification" class="notification">Message</div>
+
+  <!-- Feedback Detail Overlay -->
+  <div id="feedbackDetailOverlay" class="feedback-detail-overlay">
+    <div class="feedback-detail-content">
+      <button class="feedback-detail-close" id="closeFeedbackDetail">✕</button>
+      <div class="feedback-detail-header">
+        <h3 class="feedback-detail-title" id="detailSubject"></h3>
+      </div>
+      <div class="feedback-detail-body">
+        <div class="feedback-detail-row">
+          <span class="feedback-detail-label">Posted by:</span>
+          <span class="feedback-detail-value" id="detailName"></span>
+        </div>
+        <div class="feedback-detail-row">
+          <span class="feedback-detail-label">Username:</span>
+          <span class="feedback-detail-value" id="detailUsername"></span>
+        </div>
+        <div class="feedback-detail-row">
+          <span class="feedback-detail-label">Date:</span>
+          <span class="feedback-detail-value" id="detailDate"></span>
+        </div>
+        <div class="feedback-detail-row">
+          <span class="feedback-detail-label">Time:</span>
+          <span class="feedback-detail-value" id="detailTime"></span>
+        </div>
+        <div class="feedback-detail-row">
+          <span class="feedback-detail-label">Details:</span>
+        </div>
+        <div class="feedback-detail-text" id="detailDetails"></div>
+        <div class="feedback-detail-row" id="adminReplyRow" style="display: none;">
+          <span class="feedback-detail-label">Admin Reply:</span>
+        </div>
+        <div class="feedback-detail-text" id="detailAdminReply" style="display: none;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Feedback Content -->
+  <div class="feedback-container">
+    <div class="feedback-sidebar">
+      <ul class="feedback-nav">
+        <li class="nav-item active" data-tab="browse">
+          <svg class="menu-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Browse</span>
+        </li>
+        <li class="nav-item" data-tab="submit">
+          <svg class="menu-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 5v14M5 12h14"></path>
+          </svg>
+          <span>Submit</span>
+        </li>
+        <li class="nav-item" data-tab="myFeedback">
+          <svg class="menu-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <span>My Feedback</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="feedback-content">
+      <div id="browse" class="feedback-tab active">
+        <div class="feedback-panel">
+          <div class="feedback-browse-controls">
+            <input id="browseSearch" class="feedback-input" type="text" placeholder="Search subject..." autocomplete="off">
+          </div>
+          <div id="browseFeedbackList" class="feedback-empty">No items yet.</div>
+        </div>
+      </div>
+
+      <div id="submit" class="feedback-tab">
+        <div class="feedback-panel">
+          <h3 class="feedback-title">Submit Feedback</h3>
+          <form id="feedbackSubmitForm" class="feedback-form" autocomplete="off">
+            <table class="feedback-form-table">
+              <tbody>
+                <tr>
+                  <td class="feedback-form-label">Name</td>
+                  <td>
+                    <input id="fbName" name="name" class="feedback-input" type="text" maxlength="120" required>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="feedback-form-label">Type</td>
+                  <td>
+                    <select id="fbType" name="type" class="feedback-input" required>
+                      <option value="">Select</option>
+                      <option value="bug">Bug</option>
+                      <option value="suggestion">Suggestion</option>
+                      <option value="request">Request</option>
+                      <option value="other">Other</option>
+                    </select>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="feedback-form-label">Subject</td>
+                  <td>
+                    <input id="fbSubject" name="subject" class="feedback-input" type="text" maxlength="120" required>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="feedback-form-label">Details</td>
+                  <td>
+                    <textarea id="fbDetails" name="details" class="feedback-input" rows="6" maxlength="2000" required></textarea>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="feedback-actions">
+              <button type="submit" class="feedback-btn">Submit</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div id="myFeedback" class="feedback-tab">
+        <div class="feedback-panel">
+          <h3 class="feedback-title">My Feedback</h3>
+          <div id="myFeedbackList" class="feedback-empty">No items yet.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script>
+    // Load app.js using a stable content version from version.php (avoid unnecessary cache-busts)
+    (async function () {
+      try {
+        const res = await fetch('version.php', { cache: 'no-store' });
+        const json = await res.json();
+        const v = json && json.versions && json.versions.app_js ? json.versions.app_js : '';
+        const s = document.createElement('script');
+        s.src = v ? `app.js?v=${v}` : 'app.js';
+        document.body.appendChild(s);
+      } catch (_e) {
+        const s = document.createElement('script');
+        s.src = 'app.js';
+        document.body.appendChild(s);
+      }
+    })();
+  </script>
+  <script>
+    // Feedback page functionality
+
+    async function loadUsername() {
+      try {
+        const response = await fetch('auth.php?action=check');
+        const data = await response.json();
+
+        if (data.authenticated && data.username) {
+          sessionStorage.setItem('username', data.username);
+          // Update menu header
+          const menuHeaderName = document.getElementById('menuHeaderName');
+          if (menuHeaderName) {
+            menuHeaderName.textContent = data.username;
+          }
+        } else {
+          window.location.href = 'login.html';
+        }
+      } catch (error) {
+        console.error('Error loading username:', error);
+        window.location.href = 'login.html';
+      }
+    }
+
+    // Feedback page functionality
+    document.addEventListener('DOMContentLoaded', async function () {
+        // Load username
+        loadUsername();
+
+        const navItems = document.querySelectorAll('.feedback-nav .nav-item');
+        const tabs = document.querySelectorAll('.feedback-content .feedback-tab');
+
+        function setActiveTab(tabId) {
+            tabs.forEach(t => t.classList.toggle('active', t.id === tabId));
+            navItems.forEach(n => n.classList.toggle('active', n.dataset.tab === tabId));
+
+            if (tabId === 'browse') {
+                loadBrowseFeedback();
+            }
+            if (tabId === 'myFeedback') {
+                loadMyFeedback();
+            }
+        }
+
+        navItems.forEach(item => {
+            item.addEventListener('click', function () {
+                const tabId = this.dataset.tab;
+                setActiveTab(tabId);
+            });
+        });
+
+        let browseAllRows = null;
+        let browseLoadedOnce = false;
+        const browseSearch = document.getElementById('browseSearch');
+        if (browseSearch) {
+            browseSearch.addEventListener('input', function () {
+                renderBrowseFeedback();
+            });
+        }
+
+        setActiveTab('browse');
+
+        const form = document.getElementById('feedbackSubmitForm');
+        if (form) {
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                const payload = {
+                    action: 'save_feedback',
+                    name: (document.getElementById('fbName')?.value || '').trim(),
+                    type: (document.getElementById('fbType')?.value || '').trim(),
+                    subject: (document.getElementById('fbSubject')?.value || '').trim(),
+                    details: (document.getElementById('fbDetails')?.value || '').trim()
+                };
+
+                fetch('save_data.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                })
+                    .then(r => r.json())
+                    .then(res => {
+                        if (res && res.success) {
+                            form.reset();
+                            setActiveTab('myFeedback');
+                        } else {
+                            alert((res && res.message) ? res.message : 'Save failed');
+                        }
+                    })
+                    .catch(err => {
+                        alert('Save failed: ' + err.message);
+                    });
+            });
+        }
+
+        function loadMyFeedback() {
+            const holder = document.getElementById('myFeedbackList');
+            if (!holder) return;
+            holder.textContent = 'Loading...';
+
+            fetch('save_data.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ action: 'get_my_feedback' })
+            })
+                .then(r => r.json())
+                .then(res => {
+                    if (!res || !res.success) {
+                        holder.textContent = (res && res.message) ? res.message : 'Failed to load';
+                        return;
+                    }
+
+                    const rows = Array.isArray(res.rows) ? res.rows : [];
+                    if (rows.length === 0) {
+                        holder.textContent = 'No items yet.';
+                        holder.classList.add('feedback-empty');
+                        return;
+                    }
+
+                    holder.classList.remove('feedback-empty');
+                    const table = document.createElement('table');
+                    table.className = 'feedback-list-table';
+
+                    const thead = document.createElement('thead');
+                    thead.innerHTML = '<tr><th>Serial</th><th>Date</th><th>Time</th><th>Subject</th><th>Details</th><th>Admin Reply</th></tr>';
+                    table.appendChild(thead);
+
+                    const tbody = document.createElement('tbody');
+                    rows.forEach(r => {
+                        const tr = document.createElement('tr');
+                        const formattedDate = formatDateDisplay(r.date);
+                        const formattedTime = formatTimeDisplay(r.time);
+                        tr.innerHTML = `<td>${escapeHTML(r.serial)}</td><td>${escapeHTML(formattedDate)}</td><td>${escapeHTML(formattedTime)}</td><td>${escapeHTML(r.subject)}</td><td>${escapeHTML(r.details)}</td><td>${escapeHTML(r.admin_reply)}</td>`;
+                        tbody.appendChild(tr);
+                    });
+                    table.appendChild(tbody);
+
+                    holder.innerHTML = '';
+                    holder.appendChild(table);
+                })
+                .catch(err => {
+                    holder.textContent = 'Failed to load: ' + err.message;
+                });
+        }
+
+        function loadBrowseFeedback() {
+            const holder = document.getElementById('browseFeedbackList');
+            if (!holder) return;
+
+            if (browseLoadedOnce) {
+                renderBrowseFeedback();
+                return;
+            }
+            browseLoadedOnce = true;
+            holder.textContent = 'Loading...';
+
+            fetch('save_data.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ action: 'get_all_feedback_full' })
+            })
+                .then(r => r.json())
+                .then(res => {
+                    if (!res || !res.success) {
+                        holder.textContent = (res && res.message) ? res.message : 'Failed to load';
+                        return;
+                    }
+                    browseAllRows = Array.isArray(res.rows) ? res.rows : [];
+                    renderBrowseFeedback();
+                })
+                .catch(err => {
+                    holder.textContent = 'Failed to load: ' + err.message;
+                });
+        }
+
+        function renderBrowseFeedback() {
+            const holder = document.getElementById('browseFeedbackList');
+            if (!holder) return;
+
+            const all = Array.isArray(browseAllRows) ? browseAllRows : [];
+            const q = (document.getElementById('browseSearch')?.value || '').trim().toLowerCase();
+            const words = q.split(/\s+/).filter(Boolean);
+
+            const filtered = words.length === 0
+                ? all
+                : all.filter(r => {
+                    const subj = String(r?.subject ?? '').toLowerCase();
+                    return words.every(w => subj.includes(w));
+                });
+
+            if (filtered.length === 0) {
+                holder.textContent = words.length ? 'No match found.' : 'No items yet.';
+                holder.classList.add('feedback-empty');
+                return;
+            }
+
+            holder.classList.remove('feedback-empty');
+            const table = document.createElement('table');
+            table.className = 'feedback-list-table feedback-browse-table';
+
+            const thead = document.createElement('thead');
+            thead.innerHTML = '<tr><th>Subject</th></tr>';
+            table.appendChild(thead);
+
+            const tbody = document.createElement('tbody');
+            filtered.forEach(r => {
+                const tr = document.createElement('tr');
+                tr.style.cursor = 'pointer';
+                tr.innerHTML = `<td>${escapeHTML(r.subject)}</td>`;
+                tr.addEventListener('click', () => showFeedbackDetail(r));
+                tbody.appendChild(tr);
+            });
+            table.appendChild(tbody);
+
+            holder.innerHTML = '';
+            holder.appendChild(table);
+        }
+
+        function escapeHTML(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function formatDateDisplay(dateStr) {
+            // Expected input: YYYY-MM-DD
+            const s = String(dateStr ?? '').trim();
+            const m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+            if (!m) return s;
+            const y = parseInt(m[1], 10);
+            const mo = parseInt(m[2], 10);
+            const d = parseInt(m[3], 10);
+            const monthNames = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+            const mon = monthNames[Math.min(Math.max(mo, 1), 12) - 1];
+            return `${d} ${mon} ${y}`;
+        }
+
+        function formatTimeDisplay(timeStr) {
+            // Expected input: HH:MM:SS or HH:MM
+            const s = String(timeStr ?? '').trim();
+            const m = s.match(/^(\d{1,2}):(\d{2})(?::(\d{2}))?$/);
+            if (!m) return s;
+            let h = parseInt(m[1], 10);
+            const min = m[2];
+            const ampm = h >= 12 ? 'pm' : 'am';
+            h = h % 12;
+            if (h === 0) h = 12;
+            return `${h}:${min} ${ampm}`;
+        }
+
+        function showFeedbackDetail(feedback) {
+            const overlay = document.getElementById('feedbackDetailOverlay');
+            const subjectEl = document.getElementById('detailSubject');
+            const nameEl = document.getElementById('detailName');
+            const usernameEl = document.getElementById('detailUsername');
+            const dateEl = document.getElementById('detailDate');
+            const timeEl = document.getElementById('detailTime');
+            const detailsEl = document.getElementById('detailDetails');
+            const adminReplyRow = document.getElementById('adminReplyRow');
+            const adminReplyEl = document.getElementById('detailAdminReply');
+
+            if (!overlay || !subjectEl || !nameEl || !usernameEl || !dateEl || !timeEl || !detailsEl || !adminReplyRow || !adminReplyEl) return;
+
+            subjectEl.textContent = escapeHTML(feedback.subject || '');
+            nameEl.textContent = escapeHTML(feedback.name || '');
+            usernameEl.textContent = escapeHTML(feedback.username || '');
+            dateEl.textContent = formatDateDisplay(feedback.date);
+            timeEl.textContent = formatTimeDisplay(feedback.time);
+            detailsEl.textContent = escapeHTML(feedback.details || '');
+
+            // Show admin reply if present
+            if (feedback.admin_reply && feedback.admin_reply.trim() !== '') {
+                adminReplyRow.style.display = 'flex';
+                adminReplyEl.style.display = 'block';
+                adminReplyEl.textContent = escapeHTML(feedback.admin_reply);
+            } else {
+                adminReplyRow.style.display = 'none';
+                adminReplyEl.style.display = 'none';
+            }
+
+            overlay.classList.add('active');
+        }
+
+        // Close feedback detail overlay
+        const closeFeedbackDetail = document.getElementById('closeFeedbackDetail');
+        const feedbackDetailOverlay = document.getElementById('feedbackDetailOverlay');
+        if (closeFeedbackDetail && feedbackDetailOverlay) {
+            closeFeedbackDetail.addEventListener('click', () => {
+                feedbackDetailOverlay.classList.remove('active');
+            });
+            // Close on overlay background click
+            feedbackDetailOverlay.addEventListener('click', (e) => {
+                if (e.target === feedbackDetailOverlay) {
+                    feedbackDetailOverlay.classList.remove('active');
+                }
+            });
+        }
+    });
+
+  </script>
+</body>
+
+</html>

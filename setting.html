@@ -1,0 +1,2811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PZSG4NEJST"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-PZSG4NEJST');
+</script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings - Organization Chart</title>
+  <link rel="icon" href="images/favicon.png">
+  <script>
+    (function() {
+      const v = localStorage.getItem('style_css_version') || '';
+      const href = v ? `style.css?v=${v}` : 'style.css';
+      document.write('<link rel="stylesheet" id="mainStylesheet" href="' + href + '">');
+    })();
+  </script>
+  <noscript><link rel="stylesheet" href="style.css"></noscript>
+</head>
+  <body class="settings-page">
+  <script src="navbar.js?v=2"></script>
+
+
+  <!-- Settings Content -->
+  <div class="settings-container">
+    <div class="settings-sidebar">
+      <ul class="settings-nav">
+        <li class="nav-item active" data-tab="profile">
+          <svg class="menu-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          <span>Profile</span>
+        </li>
+        <li class="nav-item" data-tab="security">
+          <svg class="menu-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          <span>Security</span>
+        </li>
+        <li class="nav-item admin-only" data-tab="users" style="display: none;">
+          <svg class="menu-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+          <span>Users</span>
+        </li>
+        <li class="nav-item admin-only" data-tab="statistic" style="display: none;">
+          <svg class="menu-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="20" x2="18" y2="10"></line>
+            <line x1="12" y1="20" x2="12" y2="4"></line>
+            <line x1="6" y1="20" x2="6" y2="14"></line>
+          </svg>
+          <span>Statistic</span>
+        </li>
+        <li class="nav-item admin-only" data-tab="adminFeedback" style="display: none;">
+          <svg class="menu-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A5 5 0 0 0 8 8c0 1 .3 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"></path>
+            <line x1="9" y1="18" x2="15" y2="18"></line>
+            <line x1="10" y1="22" x2="14" y2="22"></line>
+          </svg>
+          <span>Feedback</span> <span id="adminFeedbackBadge" class="admin-feedback-badge" style="display:none;">(0)</span>
+        </li>
+      </ul>
+    </div>
+    
+    <div class="settings-content">
+      <!-- Profile Tab -->
+      <div id="profile" class="tab-content active">
+        <div class="account-section" style="max-width: 520px; margin-top: 20px;">
+          <div class="data-section" style="padding:16px;">
+            <h3 style="margin:0 0 12px; color: var(--accent);">Account Information</h3>
+            <div style="display:grid; gap:16px;">
+              <div>
+                <div style="display:flex; gap:8px; align-items:center;">
+                  <label style="color: var(--muted);">Username :</label>
+                  <span id="profileUsername" style="color: var(--text); flex:1;">Loading...</span>
+                </div>
+              </div>
+              <div>
+                <div style="display:flex; gap:8px; align-items:center;">
+                  <label style="color: var(--muted);">User Role :</label>
+                  <span id="profileUserRole" style="color: var(--text); flex:1;">Loading...</span>
+                </div>
+              </div>
+              <div>
+                <div style="display:flex; gap:8px; align-items:center;">
+                  <label style="color: var(--muted);">Data Access Permission :</label>
+                  <span id="profileDataAccess" style="color: var(--text); flex:1;">Loading...</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Security Tab -->
+      <div id="security" class="tab-content">
+        <!-- Update Username Section -->
+        <div class="security-section" style="max-width: 520px; margin-top: 20px;">
+          <div class="data-section" style="padding:16px;">
+            <h3 style="margin:0 0 12px; color: var(--accent);">Update Username</h3>
+            <form id="usernameForm" style="display:grid; gap:16px;">
+              <div class="security-form-row">
+                <label for="currentUsername">Current Username:</label>
+                <div class="field-wrap">
+                  <input type="text" id="currentUsername" class="input-field" value="Loading..." readonly style="flex:1; min-width:200px; padding:10px; border-radius:8px; border:1px solid rgba(255,255,255,.1); background:rgba(255,255,255,.05); color:var(--text); box-sizing:border-box;">
+                </div>
+              </div>
+              <div class="security-form-row">
+                <label for="newUsername">New Username:</label>
+                <div class="field-wrap">
+                  <input type="text" id="newUsername" class="input-field" placeholder="Enter new username" autocomplete="username" style="flex:1; min-width:200px; padding:10px; border-radius:8px; border:1px solid rgba(255,255,255,.1); background:rgba(255,255,255,.05); color:var(--text); box-sizing:border-box;">
+                </div>
+              </div>
+              <div class="security-form-row">
+                <label for="usernamePassword">Confirm Password:</label>
+                <div class="field-wrap">
+                  <input id="usernamePassword" type="password" class="password-field" placeholder="Enter your password" autocomplete="current-password" style="flex:1; min-width:200px;">
+                  <button id="toggleUsernamePwd" type="button" class="btn ghost" style="min-width:74px; padding:9px 10px; border-radius:10px; border:1px solid rgba(0,247,255,.25); background:transparent; color: var(--accent); cursor:pointer;">Show</button>
+                </div>
+              </div>
+              <div id="usernameMsg" aria-live="polite" style="font-size: 0.95rem;"></div>
+              <div style="display:flex; gap:10px;">
+                <button type="submit" class="btn primary" style="padding:10px 14px; border-radius:10px; border:1px solid rgba(0,247,255,.4); background: linear-gradient(180deg, rgba(0,247,255,.25), rgba(0,247,255,.15)); color: var(--text); cursor:pointer;">Update Username</button>
+                <button type="button" id="resetUsernameForm" class="btn" style="padding:10px 14px; border-radius:10px; border:1px solid rgba(255,255,255,.15); background: transparent; color: var(--muted); cursor:pointer;">Reset</button>
+              </div>
+            </form>
+          </div>
+        </div>
+        
+        <!-- Update Password Section -->
+        <div class="security-section" style="max-width: 520px; margin-top: 30px;">
+          <div class="data-section" style="padding:16px;">
+            <h3 style="margin:0 0 12px; color: var(--accent);">Change Password</h3>
+            <form id="passwordForm" style="display:grid; gap:16px;">
+              <div class="security-form-row">
+                <label for="presentPasswordSec">Current Password:</label>
+                <div class="field-wrap">
+                  <input id="presentPasswordSec" type="password" class="password-field" placeholder="Enter current password" autocomplete="current-password" style="flex:1; min-width:200px;">
+                  <button id="togglePresentPwdSec" type="button" class="btn ghost" style="min-width:74px; padding:9px 10px; border-radius:10px; border:1px solid rgba(0,247,255,.25); background:transparent; color: var(--accent); cursor:pointer;">Show</button>
+                </div>
+              </div>
+              <div class="security-form-row">
+                <label for="newPasswordSec">New Password:</label>
+                <div class="field-wrap">
+                  <input id="newPasswordSec" type="password" class="password-field" placeholder="At least 8 characters" autocomplete="new-password" name="newPassword" style="flex:1; min-width:200px;">
+                  <button id="toggleNewPwdSec" type="button" class="btn ghost" style="min-width:74px; padding:9px 10px; border-radius:10px; border:1px solid rgba(0,247,255,.25); background:transparent; color: var(--accent); cursor:pointer;">Show</button>
+                </div>
+              </div>
+              <div class="security-form-row">
+                <label for="confirmPasswordSec">Confirm Password:</label>
+                <div class="field-wrap">
+                  <input id="confirmPasswordSec" type="password" class="password-field" placeholder="Re-type new password" autocomplete="new-password" name="confirmPassword" style="flex:1; min-width:200px;">
+                  <button id="toggleConfirmPwdSec" type="button" class="btn ghost" style="min-width:74px; padding:9px 10px; border-radius:10px; border:1px solid rgba(0,247,255,.25); background:transparent; color: var(--accent); cursor:pointer;">Show</button>
+                </div>
+              </div>
+              <div id="passwordMsgSec" aria-live="polite" style="font-size: 0.95rem;"></div>
+              <div style="display:flex; gap:10px;">
+                <button type="submit" class="btn primary" style="padding:10px 14px; border-radius:10px; border:1px solid rgba(0,247,255,.4); background: linear-gradient(180deg, rgba(0,247,255,.25), rgba(0,247,255,.15)); color: var(--text); cursor:pointer;">Save Password</button>
+                <button type="button" id="resetPasswordFormSec" class="btn" style="padding:10px 14px; border-radius:10px; border:1px solid rgba(255,255,255,.15); background: transparent; color: var(--muted); cursor:pointer;">Reset</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Users Tab -->
+      <div id="users" class="tab-content">
+        <h2>Users</h2>
+        <div class="data-section" style="padding:16px; max-width:760px;">
+          <div id="usersMsg" style="font-size:0.95rem; color: var(--muted);"></div>
+          <div style="margin-bottom:16px;">
+            <input type="text" id="userSearch" placeholder="Search users..." style="width:50%; max-width:400px; margin:0 auto; padding:10px; border-radius:8px; border:1px solid rgba(255,255,255,.1); background:rgba(255,255,255,.05); color:var(--text); box-shadow: 0 2px 8px rgba(0,0,0,0.3); transition: all 0.3s ease;">
+          </div>
+          <div id="usersList" style="display:flex; flex-direction:column; gap:8px;"></div>
+          <div style="margin-top:16px;">
+            <button id="addUserBtn" class="btn primary" style="padding:10px 14px; border-radius:10px; border:1px solid rgba(0,247,255,.4); background: linear-gradient(180deg, rgba(0,247,255,.25), rgba(0,247,255,.15)); color: var(--text); cursor:pointer;">Add User</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Statistic Tab (Admin only) -->
+      <div id="statistic" class="tab-content">
+        <h2>Statistic</h2>
+        <div class="data-section" style="padding:16px; max-width:980px;">
+          <div class="admin-stat-controls" style="display:flex; gap:10px; align-items:center; justify-content:center; flex-wrap:wrap; margin-bottom:12px;">
+            <label for="statRange" style="color: var(--muted);">Range:</label>
+            <select id="statRange" class="detail-input">
+              <option value="1m">Last 1 month</option>
+              <option value="3m">Last 3 months</option>
+              <option value="6m">Last 6 months</option>
+              <option value="1y">Last 1 year</option>
+              <option value="this_year">This year</option>
+              <option value="last_year">Last year</option>
+              <option value="custom">Custom</option>
+              <option value="lifetime">Lifetime</option>
+            </select>
+
+            <div id="statCustomRange" style="display:none; gap:10px; align-items:center; flex-wrap:wrap; justify-content:center;">
+              <label for="statStartDate" style="color: var(--muted);">From:</label>
+              <input id="statStartDate" type="date" class="detail-input" />
+              <label for="statEndDate" style="color: var(--muted);">To:</label>
+              <input id="statEndDate" type="date" class="detail-input" />
+            </div>
+          </div>
+          <div id="adminStatMsg" style="text-align:center; color: var(--muted); margin-bottom:10px;"></div>
+          <div id="adminStatGrid" class="admin-stat-grid"></div>
+        </div>
+      </div>
+
+      <!-- Feedback Tab (Admin only) -->
+      <div id="adminFeedback" class="tab-content">
+        <h2>Feedback</h2>
+        <div class="data-section" style="padding:16px; max-width:980px;">
+          <div class="admin-feedback-controls" style="display:flex; gap:10px; align-items:center; justify-content:center; flex-wrap:wrap; margin-bottom:12px;">
+            <label for="adminFeedbackFilter" style="color: var(--muted);">View:</label>
+            <select id="adminFeedbackFilter" class="detail-input">
+              <option value="pending">Pending</option>
+              <option value="old">Old</option>
+            </select>
+          </div>
+          <div id="adminFeedbackMsg" style="text-align:center; color: var(--muted); margin-bottom:10px;"></div>
+          <div id="adminFeedbackList" class="admin-feedback-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+
+  <script src="confirm_dialog.js" defer></script>
+  <script>
+    // Load app.js immediately from cached asset version
+    (async function(){
+      try {
+        let v = (typeof window.__getCachedAssetVersion === 'function') ? window.__getCachedAssetVersion('app_js') : '';
+        if (!v) {
+          const versions = (typeof window.__getVersionData === 'function')
+            ? await window.__getVersionData()
+            : await fetch('version.php', { cache: 'no-store' }).then(r => r.json()).then(j => j.versions);
+          v = (versions && versions.app_js) ? String(versions.app_js) : '';
+        }
+        const s = document.createElement('script');
+        s.src = v ? `app.js?v=${v}` : 'app.js';
+        document.body.appendChild(s);
+      } catch (_e) {
+        const s = document.createElement('script');
+        s.src = 'app.js';
+        document.body.appendChild(s);
+      }
+    })();
+  </script>
+  <script>
+    // Function to load username
+
+    async function loadUsername() {
+      try {
+        const response = await fetch('auth.php?action=check');
+        const data = await response.json();
+        
+        if (data.authenticated && data.username) {
+          sessionStorage.setItem('username', data.username);
+          // Update menu header
+          const menuHeaderName = document.getElementById('menuHeaderName');
+          if (menuHeaderName) {
+            menuHeaderName.textContent = data.username;
+          }
+          
+          // Update profile username field
+          const profileUsername = document.getElementById('profileUsername');
+          if (profileUsername) {
+            profileUsername.textContent = data.username;
+          }
+          
+          // Update profile user role
+          const profileUserRole = document.getElementById('profileUserRole');
+          if (profileUserRole) {
+            const userRoleValue = sessionStorage.getItem('user_role') || 'Unknown';
+            const roleLabels = {
+              'admin': 'Admin',
+              'admin_knowledge': 'Admin Knowledge',
+              'co': 'CO',
+              'coy_comd': 'Coy Comd',
+              'clk': 'Clk',
+              'contgt_comd': 'Contgt Comd',
+              'dy_contgt_comd': 'Dy Contgt Comd',
+              'pl_comd': 'Pl Comd',
+              'sp_pl_comd': 'Sp Pl Comd',
+              'mech_pl_comd': 'Mech Pl Comd',
+              'coy_2ic': 'Coy 2IC'
+            };
+            const userRoleLabel = roleLabels[userRoleValue] || userRoleValue;
+            profileUserRole.textContent = userRoleLabel;
+          }
+          
+          // Update profile data access
+          const profileDataAccess = document.getElementById('profileDataAccess');
+          if (profileDataAccess) {
+            fetch('auth.php', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+              body: new URLSearchParams({
+                action: 'get_user_data_access',
+                user_id: data.user_id
+              })
+            })
+            .then(r => r.json())
+            .then(res => {
+              if (res.success) {
+                if (res.data_access_mode === 'node' && res.data_access_anchor) {
+                  profileDataAccess.textContent = `By Army No (${res.data_access_anchor})`;
+                  profileDataAccess.style.color = 'var(--text)';
+                } else if (res.data_access) {
+                  const lastCommaIndex = res.data_access.lastIndexOf(',');
+                  const displayText = lastCommaIndex !== -1 ? res.data_access.substring(lastCommaIndex + 1).trim() : res.data_access;
+                  profileDataAccess.textContent = displayText;
+                  profileDataAccess.style.color = 'var(--text)';
+                } else {
+                  const userRole = sessionStorage.getItem('user_role') || '';
+                  if (userRole === 'admin') {
+                    profileDataAccess.textContent = 'All Data';
+                    profileDataAccess.style.color = '#7ffcff';
+                  } else {
+                    profileDataAccess.textContent = 'No Access';
+                    profileDataAccess.style.color = 'var(--danger)';
+                  }
+                }
+              } else {
+                profileDataAccess.textContent = 'Error loading';
+                profileDataAccess.style.color = 'var(--text)';
+              }
+            })
+            .catch(() => {
+              profileDataAccess.textContent = 'Error loading';
+              profileDataAccess.style.color = 'var(--text)';
+            });
+          }
+          
+          // Update current username field in security tab
+          const currentUsernameField = document.getElementById('currentUsername');
+          if (currentUsernameField) {
+            currentUsernameField.value = data.username;
+          }
+          
+          // Disable username update for admin
+          if (data.username.toLowerCase() === 'admin') {
+            const usernameForm = document.getElementById('usernameForm');
+            if (usernameForm) {
+              usernameForm.style.display = 'none';
+            }
+            const usernameSection = document.querySelector('.security-section h3');
+            if (usernameSection && usernameSection.textContent.includes('Update Username')) {
+              usernameSection.parentElement.parentElement.style.display = 'none';
+            }
+          }
+        } else {
+          window.location.href = 'login.html';
+        }
+      } catch (error) {
+        console.error('Error loading username:', error);
+        window.location.href = 'login.html';
+      }
+    }
+    
+
+
+    
+    // Clear autofill styles
+    function clearAutofillStyles() {
+      const inputs = document.querySelectorAll('.password-field');
+      inputs.forEach(input => {
+        // Force reflow/repaint
+        input.style.webkitTextFillColor = getComputedStyle(input).color;
+        input.style.boxShadow = 'none';
+      });
+    }
+
+    // Check if user is admin using sessionStorage
+    function checkAdminStatus() {
+      const userRole = sessionStorage.getItem('user_role');
+      const isAdmin = userRole === 'admin';
+      
+      if (isAdmin) {
+        // Show Users tab for admin
+        document.querySelectorAll('.admin-only').forEach(el => {
+          el.style.display = 'flex';
+        });
+      }
+      
+      return isAdmin;
+    }
+
+    // Settings Tab Functionality
+    document.addEventListener('DOMContentLoaded', async function() {
+      // Load username
+      loadUsername();
+      
+      // Check admin status and show/hide tabs accordingly
+      const isAdmin = await checkAdminStatus();
+
+      if (isAdmin) {
+        loadAdminFeedbackPendingCount();
+      }
+      
+      // If on Users tab but not admin, redirect to Profile tab
+      const currentTab = window.location.hash.replace('#', '');
+      if ((!isAdmin && currentTab === 'users') || (!isAdmin && !currentTab)) {
+        document.querySelector('.nav-item[data-tab="profile"]').click();
+      }
+      // Clear any autofill styles after a short delay
+      setTimeout(clearAutofillStyles, 100);
+      window.addEventListener('load', clearAutofillStyles);
+      const navItems = document.querySelectorAll('.nav-item');
+      const tabContents = document.querySelectorAll('.tab-content');
+
+      // Tab switching
+      navItems.forEach(item => {
+        item.addEventListener('click', function() {
+          navItems.forEach(nav => nav.classList.remove('active'));
+          tabContents.forEach(content => content.classList.remove('active'));
+          this.classList.add('active');
+          const tabId = this.getAttribute('data-tab');
+          document.getElementById(tabId).classList.add('active');
+          if (tabId === 'users') {
+            loadUsers();
+          }
+          if (tabId === 'statistic') {
+            loadAdminStatistics();
+          }
+          if (tabId === 'adminFeedback') {
+            loadAdminFeedbackPendingCount();
+            loadAdminFeedbackList();
+          }
+        });
+      });
+
+      // Admin-only tab controls
+      const statRange = document.getElementById('statRange');
+      if (statRange) {
+        statRange.addEventListener('change', () => loadAdminStatistics());
+      }
+      const statStartDate = document.getElementById('statStartDate');
+      if (statStartDate) {
+        statStartDate.addEventListener('change', () => {
+          const rangeEl = document.getElementById('statRange');
+          if (rangeEl && rangeEl.value === 'custom') loadAdminStatistics();
+        });
+      }
+      const statEndDate = document.getElementById('statEndDate');
+      if (statEndDate) {
+        statEndDate.addEventListener('change', () => {
+          const rangeEl = document.getElementById('statRange');
+          if (rangeEl && rangeEl.value === 'custom') loadAdminStatistics();
+        });
+      }
+      const adminFeedbackFilter = document.getElementById('adminFeedbackFilter');
+      if (adminFeedbackFilter) {
+        adminFeedbackFilter.addEventListener('change', () => loadAdminFeedbackList());
+      }
+
+      // Add search event listener
+      const userSearch = document.getElementById('userSearch');
+      if (userSearch) {
+        userSearch.addEventListener('input', filterUsers);
+      }
+
+      // Account tab logic
+      const presentPwd = document.getElementById('presentPassword');
+      const newPwd = document.getElementById('newPassword');
+      const confirmPwd = document.getElementById('confirmPassword');
+      const accountForm = document.getElementById('accountForm');
+      const msg = document.getElementById('accountMsg');
+
+      // Password toggle functionality
+      function togglePassword(button, input) {
+        if (!button || !input) return;
+        
+        const isPassword = input.type === 'password';
+        input.type = isPassword ? 'text' : 'password';
+        button.textContent = isPassword ? 'Hide' : 'Show';
+      }
+      
+      // Set up password toggles
+      document.addEventListener('click', (e) => {
+        const target = e.target;
+        
+        if (target.id === 'togglePresentPwd') {
+          togglePassword(target, document.getElementById('presentPassword'));
+        } else if (target.id === 'toggleNewPwd') {
+          togglePassword(target, document.getElementById('newPassword'));
+        } else if (target.id === 'toggleConfirmPwd') {
+          togglePassword(target, document.getElementById('confirmPassword'));
+        }
+      });
+      
+      // Initialize toggle buttons
+      const toggleButtons = document.querySelectorAll('[id^="toggle"]');
+      toggleButtons.forEach(btn => {
+        btn.addEventListener('mousedown', (e) => e.preventDefault());
+      });
+
+      // Custom reset functionality
+      document.getElementById('resetFormBtn')?.addEventListener('click', function() {
+        // Clear only new password and confirm password fields
+        const newPwd = document.getElementById('newPassword');
+        const confirmPwd = document.getElementById('confirmPassword');
+        
+        if (newPwd) newPwd.value = '';
+        if (confirmPwd) confirmPwd.value = '';
+        
+        // Reset any error messages
+        const msg = document.getElementById('accountMsg');
+        if (msg) {
+          msg.textContent = '';
+          msg.style.color = '';
+        }
+      });
+
+      if (accountForm) {
+        accountForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          msg.textContent = '';
+          msg.style.color = '';
+
+          const present = presentPwd?.value?.trim() || '';
+          const np = newPwd?.value?.trim() || '';
+          const cp = confirmPwd?.value?.trim() || '';
+
+          if (!present) { msg.textContent = 'Please enter your present password.'; msg.style.color = 'var(--danger)'; return; }
+          if (np.length < 8) { msg.textContent = 'New password must be at least 8 characters.'; msg.style.color = 'var(--danger)'; return; }
+          if (np !== cp) { msg.textContent = 'New password and confirmation do not match.'; msg.style.color = 'var(--danger)'; return; }
+
+          // Call backend to change password
+          fetch('auth.php', {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: new URLSearchParams({ action: 'change_password', present, newPassword: np })
+          })
+          .then(r => r.json())
+          .then(data => {
+            if (data.success) {
+              msg.textContent = 'Password updated successfully.';
+              msg.style.color = '#7ffcff';
+              accountForm.reset();
+            } else {
+              msg.textContent = data.message || 'Failed to update password.';
+              msg.style.color = 'var(--danger)';
+            }
+          })
+          .catch(() => {
+            msg.textContent = 'Network error. Please try again.';
+            msg.style.color = 'var(--danger)';
+          });
+        });
+      }
+
+      // Security tab logic
+      const usernameForm = document.getElementById('usernameForm');
+      const passwordFormSec = document.getElementById('passwordForm');
+      const usernameMsg = document.getElementById('usernameMsg');
+      const passwordMsgSec = document.getElementById('passwordMsgSec');
+
+      // Password toggle functionality for security tab
+      document.addEventListener('click', (e) => {
+        const target = e.target;
+        
+        if (target.id === 'toggleUsernamePwd') {
+          togglePassword(target, document.getElementById('usernamePassword'));
+        } else if (target.id === 'togglePresentPwdSec') {
+          togglePassword(target, document.getElementById('presentPasswordSec'));
+        } else if (target.id === 'toggleNewPwdSec') {
+          togglePassword(target, document.getElementById('newPasswordSec'));
+        } else if (target.id === 'toggleConfirmPwdSec') {
+          togglePassword(target, document.getElementById('confirmPasswordSec'));
+        }
+      });
+
+      // Reset functionality for username form
+      document.getElementById('resetUsernameForm')?.addEventListener('click', function() {
+        const newUsername = document.getElementById('newUsername');
+        const usernamePassword = document.getElementById('usernamePassword');
+        
+        if (newUsername) newUsername.value = '';
+        if (usernamePassword) usernamePassword.value = '';
+        
+        if (usernameMsg) {
+          usernameMsg.textContent = '';
+          usernameMsg.style.color = '';
+        }
+      });
+
+      // Reset functionality for password form in security
+      document.getElementById('resetPasswordFormSec')?.addEventListener('click', function() {
+        const newPwdSec = document.getElementById('newPasswordSec');
+        const confirmPwdSec = document.getElementById('confirmPasswordSec');
+        
+        if (newPwdSec) newPwdSec.value = '';
+        if (confirmPwdSec) confirmPwdSec.value = '';
+        
+        if (passwordMsgSec) {
+          passwordMsgSec.textContent = '';
+          passwordMsgSec.style.color = '';
+        }
+      });
+
+      // Username update form submission
+      if (usernameForm) {
+        let usernameMsgTimer = null;
+        usernameForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          usernameMsg.textContent = '';
+          usernameMsg.style.color = '';
+
+          const currentUsername = document.getElementById('currentUsername')?.value?.trim() || '';
+          const newUsername = document.getElementById('newUsername')?.value?.trim() || '';
+          const password = document.getElementById('usernamePassword')?.value?.trim() || '';
+
+          if (!newUsername) { usernameMsg.textContent = 'Please enter a new username.'; usernameMsg.style.color = 'var(--danger)'; return; }
+          if (newUsername === currentUsername) { usernameMsg.textContent = 'New username is the same as current.'; usernameMsg.style.color = 'var(--danger)'; return; }
+          if (!password) { usernameMsg.textContent = 'Please enter your password to confirm.'; usernameMsg.style.color = 'var(--danger)'; return; }
+          
+          // Prevent admin username change
+          if (currentUsername.toLowerCase() === 'admin') { usernameMsg.textContent = 'Admin username cannot be changed.'; usernameMsg.style.color = 'var(--danger)'; return; }
+          
+          // Prevent changing to forbidden usernames
+          const forbiddenUsernames = ['admin', 'administrator', 'superuser'];
+          if (forbiddenUsernames.includes(newUsername.toLowerCase())) { usernameMsg.textContent = 'This username is not allowed.'; usernameMsg.style.color = 'var(--danger)'; return; }
+
+          // Ensure only logged-in user can update (already handled by session, but confirm)
+          // Since we load the current username from auth, it's the logged-in user
+
+          // Call backend to update username
+          fetch('auth.php', {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: new URLSearchParams({ action: 'update_username', newUsername, password })
+          })
+          .then(r => r.json())
+          .then(data => {
+            if (data.success) {
+              usernameMsg.textContent = 'Username updated successfully.';
+              usernameMsg.style.color = '#ffd97a';
+              usernameForm.reset();
+              // Update the displayed username
+              loadUsername();
+            } else {
+              usernameMsg.textContent = data.message || 'Failed to update username.';
+              usernameMsg.style.color = '#ffd97a';
+            }
+            if (usernameMsgTimer) clearTimeout(usernameMsgTimer);
+            usernameMsgTimer = setTimeout(()=>{ usernameMsg.textContent = ''; }, 3000);
+          })
+          .catch(() => {
+            usernameMsg.textContent = 'Network error. Please try again.';
+            usernameMsg.style.color = '#ffd97a';
+            if (usernameMsgTimer) clearTimeout(usernameMsgTimer);
+            usernameMsgTimer = setTimeout(()=>{ usernameMsg.textContent = ''; }, 3000);
+          });
+        });
+      }
+
+      // Password update form submission in security
+      if (passwordFormSec) {
+        let passwordMsgTimer = null;
+        passwordFormSec.addEventListener('submit', (e) => {
+          e.preventDefault();
+          passwordMsgSec.textContent = '';
+          passwordMsgSec.style.color = '';
+
+          const present = document.getElementById('presentPasswordSec')?.value?.trim() || '';
+          const np = document.getElementById('newPasswordSec')?.value?.trim() || '';
+          const cp = document.getElementById('confirmPasswordSec')?.value?.trim() || '';
+
+          if (!present) { passwordMsgSec.textContent = 'Please enter your present password.'; passwordMsgSec.style.color = 'var(--danger)'; return; }
+          if (np.length < 8) { passwordMsgSec.textContent = 'New password must be at least 8 characters.'; passwordMsgSec.style.color = 'var(--danger)'; return; }
+          if (np !== cp) { passwordMsgSec.textContent = 'New password and confirmation do not match.'; passwordMsgSec.style.color = 'var(--danger)'; return; }
+
+          // Call backend to change password
+          fetch('auth.php', {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: new URLSearchParams({ action: 'change_password', present, newPassword: np })
+          })
+          .then(r => r.json())
+          .then(data => {
+            if (data.success) {
+              passwordMsgSec.textContent = 'Password updated successfully.';
+              passwordMsgSec.style.color = '#ffd97a';
+              passwordFormSec.reset();
+            } else {
+              passwordMsgSec.textContent = data.message || 'Failed to update password.';
+              passwordMsgSec.style.color = '#ffd97a';
+            }
+            if (passwordMsgTimer) clearTimeout(passwordMsgTimer);
+            passwordMsgTimer = setTimeout(()=>{ passwordMsgSec.textContent = ''; }, 3000);
+          })
+          .catch(() => {
+            passwordMsgSec.textContent = 'Network error. Please try again.';
+            passwordMsgSec.style.color = '#ffd97a';
+            if (passwordMsgTimer) clearTimeout(passwordMsgTimer);
+            passwordMsgTimer = setTimeout(()=>{ passwordMsgSec.textContent = ''; }, 3000);
+          });
+        });
+      }
+
+      // Load users (admin first)
+      let allUsers = [];
+
+      function secondsToPretty(sec) {
+        const s = Math.max(0, Number(sec) || 0);
+        const hrs = Math.floor(s / 3600);
+        const mins = Math.floor((s % 3600) / 60);
+        if (hrs > 0 && mins > 0) return `${hrs}h ${mins}m`;
+        if (hrs > 0) return `${hrs}h`;
+        return `${Math.max(mins, 1)}m`;
+      }
+
+      function renderStatCard(title, items) {
+        const card = document.createElement('div');
+        card.className = 'admin-stat-card';
+        const h = document.createElement('h3');
+        h.textContent = title;
+        card.appendChild(h);
+
+        if (!items || items.length === 0) {
+          const empty = document.createElement('div');
+          empty.className = 'admin-stat-empty';
+          empty.textContent = 'No data';
+          card.appendChild(empty);
+          return card;
+        }
+
+        const list = document.createElement('div');
+        list.className = 'admin-stat-list';
+        items.forEach(it => {
+          const row = document.createElement('div');
+          row.className = 'admin-stat-row';
+          const left = document.createElement('div');
+          left.className = 'admin-stat-left';
+          left.textContent = it.label;
+          const right = document.createElement('div');
+          right.className = 'admin-stat-right';
+          right.textContent = it.value;
+          row.appendChild(left);
+          row.appendChild(right);
+          list.appendChild(row);
+        });
+        card.appendChild(list);
+        return card;
+      }
+
+      async function loadAdminStatistics() {
+        const msgEl = document.getElementById('adminStatMsg');
+        const grid = document.getElementById('adminStatGrid');
+        const rangeEl = document.getElementById('statRange');
+        const customWrap = document.getElementById('statCustomRange');
+        const startEl = document.getElementById('statStartDate');
+        const endEl = document.getElementById('statEndDate');
+        if (!msgEl || !grid || !rangeEl) return;
+
+        if (customWrap && rangeEl.value === 'custom') {
+          customWrap.style.display = 'flex';
+        } else if (customWrap) {
+          customWrap.style.display = 'none';
+        }
+
+        msgEl.textContent = 'Loading statistics...';
+        msgEl.style.color = 'var(--muted)';
+        grid.innerHTML = '';
+
+        try {
+          const bodyParams = new URLSearchParams({ action: 'get_admin_statistics', range: rangeEl.value });
+          if (rangeEl.value === 'custom' && startEl && endEl) {
+            if (startEl.value) bodyParams.set('custom_start', startEl.value);
+            if (endEl.value) bodyParams.set('custom_end', endEl.value);
+          }
+
+          const res = await fetch('auth.php', {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: bodyParams
+          });
+          const data = await res.json();
+          if (!data || !data.success) {
+            msgEl.textContent = (data && data.message) ? data.message : 'Failed to load statistics.';
+            msgEl.style.color = 'var(--danger)';
+            return;
+          }
+          msgEl.textContent = '';
+
+          const active = data.active_now || { count: 0, users: [] };
+          const activeItems = (active.users || []).map(u => ({
+            label: u.username,
+            value: `Active (${u.open_sessions})`
+          }));
+          grid.appendChild(renderStatCard(`Presently Logged In (${active.count || 0})`, activeItems));
+
+          const topLogins = (data.top_logins || []).map(r => ({
+            label: r.username,
+            value: String(r.login_count)
+          }));
+          grid.appendChild(renderStatCard('Most Active (Login Count)', topLogins));
+
+          const topDur = (data.top_duration || []).map(r => ({
+            label: r.username,
+            value: secondsToPretty(r.total_seconds)
+          }));
+          grid.appendChild(renderStatCard('Most Active (Duration)', topDur));
+
+          const topFb = (data.top_feedback_submitters || []).map(r => ({
+            label: r.username,
+            value: String(r.count)
+          }));
+          grid.appendChild(renderStatCard('Most Feedback Submitted', topFb));
+
+          const corr = data.top_correction_submitters || { abbr: [], glossary: [] };
+          const topAbbr = (corr.abbr || []).map(r => ({ label: r.username, value: String(r.count) }));
+          const topGloss = (corr.glossary || []).map(r => ({ label: r.username, value: String(r.count) }));
+          grid.appendChild(renderStatCard('Most Corrections (Abbr)', topAbbr));
+          grid.appendChild(renderStatCard('Most Corrections (Glossary)', topGloss));
+        } catch (err) {
+          msgEl.textContent = 'Network error loading statistics.';
+          msgEl.style.color = 'var(--danger)';
+        }
+      }
+
+      async function loadAdminFeedbackPendingCount() {
+        const badge = document.getElementById('adminFeedbackBadge');
+        if (!badge) return;
+        try {
+          const res = await fetch('save_data.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ action: 'admin_get_pending_feedback_count' })
+          });
+          const data = await res.json();
+          if (!data || !data.success) {
+            badge.style.display = 'none';
+            return;
+          }
+          const n = Number(data.pending || 0);
+          if (n > 0) {
+            badge.textContent = `(${n})`;
+            badge.style.display = 'inline';
+          } else {
+            badge.style.display = 'none';
+          }
+        } catch (_e) {
+          badge.style.display = 'none';
+        }
+      }
+
+      function formatDateDisplay(dateStr) {
+        const s = String(dateStr ?? '').trim();
+        const m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+        if (!m) return s;
+        const y = parseInt(m[1], 10);
+        const mo = parseInt(m[2], 10);
+        const d = parseInt(m[3], 10);
+        const monthNames = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+        const mon = monthNames[Math.min(Math.max(mo, 1), 12) - 1];
+        return `${d} ${mon} ${y}`;
+      }
+
+      function formatTimeDisplay(timeStr) {
+        const s = String(timeStr ?? '').trim();
+        const m = s.match(/^(\d{1,2}):(\d{2})(?::(\d{2}))?$/);
+        if (!m) return s;
+        let h = parseInt(m[1], 10);
+        const min = m[2];
+        const ampm = h >= 12 ? 'pm' : 'am';
+        h = h % 12;
+        if (h === 0) h = 12;
+        return `${h}:${min} ${ampm}`;
+      }
+
+      async function loadAdminFeedbackList() {
+        const msgEl = document.getElementById('adminFeedbackMsg');
+        const listEl = document.getElementById('adminFeedbackList');
+        const filterEl = document.getElementById('adminFeedbackFilter');
+        if (!msgEl || !listEl || !filterEl) return;
+
+        msgEl.textContent = 'Loading feedback...';
+        msgEl.style.color = 'var(--muted)';
+        listEl.innerHTML = '';
+
+        try {
+          const res = await fetch('save_data.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ action: 'admin_get_feedback_list', filter: filterEl.value })
+          });
+          const data = await res.json();
+          if (!data || !data.success) {
+            msgEl.textContent = (data && data.message) ? data.message : 'Failed to load feedback.';
+            msgEl.style.color = 'var(--danger)';
+            return;
+          }
+          const rows = Array.isArray(data.rows) ? data.rows : [];
+          if (rows.length === 0) {
+            msgEl.textContent = '';
+            const empty = document.createElement('div');
+            empty.className = 'admin-feedback-empty';
+            empty.textContent = 'No items.';
+            listEl.appendChild(empty);
+            return;
+          }
+          msgEl.textContent = '';
+
+          rows.forEach(r => {
+            const card = document.createElement('div');
+            card.className = 'admin-feedback-card';
+            card.dataset.serial = r.serial;
+
+            const meta = document.createElement('div');
+            meta.className = 'admin-feedback-meta';
+            const dt = `${formatDateDisplay(r.date)} • ${formatTimeDisplay(r.time)}`;
+            meta.textContent = `#${r.serial} • ${r.username} • ${dt}`;
+
+            const subject = document.createElement('div');
+            subject.className = 'admin-feedback-subject';
+            subject.textContent = r.subject || '';
+
+            const details = document.createElement('div');
+            details.className = 'admin-feedback-details';
+            details.textContent = r.details || '';
+
+            const deleteBtn = document.createElement('button');
+            deleteBtn.className = 'admin-feedback-delete-btn';
+            deleteBtn.innerHTML = '🗑';
+            deleteBtn.title = 'Delete feedback';
+             deleteBtn.addEventListener('click', () => {
+              showCustomConfirm({
+                title: 'Delete Feedback',
+                message: 'Are you sure you want to delete this feedback permanently?',
+                confirmText: 'Delete',
+                cancelText: 'Cancel',
+                isDestructive: true,
+                successMessage: 'Feedback Deleted',
+                async onConfirm() {
+                  try {
+                    const resp = await fetch('save_data.php', {
+                      method: 'POST',
+                      headers: { 'Content-Type': 'application/json' },
+                      body: JSON.stringify({ action: 'admin_delete_feedback', serial: r.serial })
+                    });
+                    const rr = await resp.json();
+                    if (rr && rr.success) {
+                      loadAdminFeedbackPendingCount();
+                      loadAdminFeedbackList();
+                      return true;
+                    } else {
+                      throw new Error((rr && rr.message) ? rr.message : 'Failed to delete feedback');
+                    }
+                  } catch (err) {
+                    throw new Error(err.message || 'Network error');
+                  }
+                }
+              });
+            });
+
+            card.appendChild(meta);
+            card.appendChild(subject);
+            card.appendChild(details);
+            card.appendChild(deleteBtn);
+
+            if (String(filterEl.value) === 'pending') {
+              const replyWrap = document.createElement('div');
+              replyWrap.className = 'admin-feedback-reply-wrap';
+              const ta = document.createElement('textarea');
+              ta.className = 'admin-feedback-reply';
+              ta.rows = 4;
+              ta.placeholder = 'Write reply...';
+              const btn = document.createElement('button');
+              btn.className = 'admin-feedback-reply-btn';
+              btn.textContent = 'Save Reply';
+
+              btn.addEventListener('click', async () => {
+                const v = (ta.value || '').trim();
+                if (!v) return;
+                btn.disabled = true;
+                btn.textContent = 'Saving...';
+                try {
+                  const resp = await fetch('save_data.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ action: 'admin_save_feedback_reply', serial: r.serial, admin_reply: v })
+                  });
+                  const rr = await resp.json();
+                  if (!rr || !rr.success) {
+                    alert((rr && rr.message) ? rr.message : 'Failed to save reply');
+                  } else {
+                    loadAdminFeedbackPendingCount();
+                    loadAdminFeedbackList();
+                  }
+                } catch (err) {
+                  alert('Failed to save reply: ' + err.message);
+                }
+                btn.disabled = false;
+                btn.textContent = 'Save Reply';
+              });
+
+              replyWrap.appendChild(ta);
+              replyWrap.appendChild(btn);
+              card.appendChild(replyWrap);
+            } else {
+              const reply = document.createElement('div');
+              reply.className = 'admin-feedback-reply-view';
+              reply.textContent = r.admin_reply || '';
+              card.appendChild(reply);
+            }
+
+            listEl.appendChild(card);
+          });
+        } catch (err) {
+          msgEl.textContent = 'Network error loading feedback.';
+          msgEl.style.color = 'var(--danger)';
+        }
+      }
+      
+      async function loadUsers() {
+        const listEl = document.getElementById('usersList');
+        const msgEl = document.getElementById('usersMsg');
+        if (!listEl || !msgEl) return;
+        listEl.innerHTML = '';
+        msgEl.textContent = 'Loading users...';
+        try {
+          const res = await fetch('auth.php?action=list_users', { credentials: 'same-origin' });
+          const data = await res.json();
+          if (!data.success) {
+            msgEl.textContent = data.message || 'Failed to load users.';
+            msgEl.style.color = 'var(--danger)';
+            return;
+          }
+          allUsers = Array.isArray(data.users) ? data.users : [];
+          if (allUsers.length === 0) {
+            msgEl.textContent = 'No users found.';
+            return;
+          }
+          msgEl.textContent = '';
+          const isAdmin = sessionStorage.getItem('username') === 'admin';
+          displayUsers(allUsers, isAdmin);
+        } catch (err) {
+          msgEl.textContent = 'Network error loading users.';
+          msgEl.style.color = 'var(--danger)';
+        }
+      }
+
+      function displayUsers(users, isAdmin) {
+        const listEl = document.getElementById('usersList');
+        if (!listEl) return;
+        listEl.innerHTML = '';
+        users.forEach((u, idx) => {
+          listEl.appendChild(renderUserRow(u, idx + 1, isAdmin));
+        });
+      }
+
+      function filterUsers() {
+        const searchTerm = document.getElementById('userSearch')?.value?.toLowerCase() || '';
+        const filteredUsers = allUsers.filter(user => user.username.toLowerCase().includes(searchTerm));
+        const isAdmin = sessionStorage.getItem('username') === 'admin';
+        displayUsers(filteredUsers, isAdmin);
+      }
+
+      // Notification function
+      function showNotification(message, type = 'success') {
+        const notif = document.createElement('div');
+        notif.className = 'notification';
+        if (type === 'error') notif.classList.add('error');
+        notif.textContent = message;
+        document.body.appendChild(notif);
+        setTimeout(() => notif.classList.add('show'), 10);
+        setTimeout(() => {
+          notif.classList.remove('show');
+          setTimeout(() => notif.remove(), 300);
+        }, 3000);
+      }
+
+      // Minimal user settings overlay (shows username at top)
+      function openUserSettings(user) {
+        // Backdrop
+        const backdrop = document.createElement('div');
+        backdrop.style.position = 'fixed';
+        backdrop.style.top = '0';
+        backdrop.style.left = '0';
+        backdrop.style.width = '100vw';
+        backdrop.style.height = '100vh';
+        backdrop.style.background = 'rgba(0,0,0,0.8)';
+        backdrop.style.display = 'flex';
+        backdrop.style.alignItems = 'center';
+        backdrop.style.justifyContent = 'center';
+        backdrop.style.zIndex = '1000';
+
+        // Panel
+        const panel = document.createElement('div');
+        panel.style.width = 'min(560px, 96vw)';
+        panel.style.maxHeight = '80vh';
+        panel.style.overflow = 'auto';
+        panel.style.background = 'linear-gradient(135deg, rgba(35,40,60,.9), rgba(25,30,50,.95))';
+        panel.style.border = '1px solid rgba(0,247,255,.25)';
+        panel.style.borderRadius = '12px';
+        panel.style.boxShadow = '0 8px 30px rgba(0,0,0,.45)';
+        panel.style.padding = '16px';
+        panel.style.position = 'relative';
+
+        let selectedPath = '';
+        const armyMap = new Map();
+        const armyNormMap = new Map();
+        let armyList = [];
+        let dbLoaded = false;
+
+        function normalizeArmyKey(s) {
+          return String(s || '').trim().toLowerCase().replace(/[\s\-_]+/g, '');
+        }
+
+        function findAnchorMatch(raw) {
+          const trimmed = String(raw || '').trim();
+          if (!trimmed) return null;
+          const low = trimmed.toLowerCase();
+          if (armyMap.has(low)) return armyMap.get(low);
+          const norm = normalizeArmyKey(trimmed);
+          if (norm && armyNormMap.has(norm)) {
+            const list = armyNormMap.get(norm);
+            if (list && list.length === 1) return list[0];
+          }
+          return null;
+        }
+
+        function searchAnchorMatches(raw, limit = 10) {
+          const trimmed = String(raw || '').trim();
+          if (!trimmed || !armyList.length) return [];
+          const low = trimmed.toLowerCase();
+          const norm = normalizeArmyKey(trimmed);
+          const scored = [];
+          for (const item of armyList) {
+            const aLow = item.armyNo.toLowerCase();
+            const aNorm = item.normArmy;
+            const nLow = item.name.toLowerCase();
+            let score = 0;
+            if (aLow === low) score = 100;
+            else if (norm && aNorm === norm) score = 95;
+            else if (aLow.startsWith(low)) score = 80;
+            else if (norm && aNorm.startsWith(norm)) score = 70;
+            else if (aLow.includes(low)) score = 55;
+            else if (norm && aNorm.includes(norm)) score = 45;
+            else if (nLow.includes(low)) score = 30;
+            if (score > 0) scored.push({ item, score });
+          }
+          scored.sort((a, b) => b.score - a.score || a.item.armyNo.localeCompare(b.item.armyNo));
+          return scored.slice(0, limit).map(x => x.item);
+        }
+
+        // Header with username
+        const header = document.createElement('div');
+        header.style.display = 'flex';
+        header.style.alignItems = 'center';
+        header.style.justifyContent = 'space-between';
+        header.style.marginBottom = '10px';
+
+        const title = document.createElement('h3');
+        title.textContent = user.username || '';
+        title.style.margin = '0';
+        title.style.fontFamily = 'Inter, sans-serif';
+        title.style.color = 'var(--accent)';
+        title.style.fontSize = '1.1rem';
+        title.style.letterSpacing = '0.5px';
+
+        const titleWrap = document.createElement('div');
+        titleWrap.style.display = 'flex';
+        titleWrap.style.alignItems = 'center';
+
+        const historyBtn = document.createElement('button');
+        historyBtn.textContent = '⌚';
+        historyBtn.className = 'icon-btn';
+        historyBtn.style.marginLeft = '8px';
+        historyBtn.style.fontSize = '16px';
+        historyBtn.style.cursor = 'pointer';
+        historyBtn.title = 'History';
+
+        const closeBtn = document.createElement('button');
+        closeBtn.textContent = '✖';
+        closeBtn.className = 'icon-btn';
+        closeBtn.style.position = 'absolute';
+        closeBtn.style.top = '10px';
+        closeBtn.style.right = '10px';
+        closeBtn.addEventListener('click', () => backdrop.remove());
+
+        titleWrap.appendChild(title);
+        titleWrap.appendChild(historyBtn);
+        header.appendChild(titleWrap);
+        panel.appendChild(header);
+        panel.appendChild(closeBtn);
+
+        historyBtn.addEventListener('click', () => {
+          panel.innerHTML = '';
+          const backBtn = document.createElement('button');
+          backBtn.textContent = '←';
+          backBtn.className = 'icon-btn';
+          backBtn.style.position = 'absolute';
+          backBtn.style.top = '10px';
+          backBtn.style.left = '10px';
+          backBtn.style.cursor = 'pointer';
+          backBtn.addEventListener('click', () => {
+            backdrop.remove();
+            openUserSettings(user);
+          });
+
+          const histTitle = document.createElement('h3');
+          histTitle.textContent = 'History';
+          histTitle.style.margin = '0';
+          histTitle.style.fontFamily = 'Inter, sans-serif';
+          histTitle.style.color = 'var(--accent)';
+          histTitle.style.fontSize = '1.1rem';
+          histTitle.style.letterSpacing = '0.5px';
+          histTitle.style.textAlign = 'center';
+
+          panel.appendChild(backBtn);
+          panel.appendChild(histTitle);
+
+          // Container for total and list
+          const totalEl = document.createElement('div');
+          totalEl.className = 'history-total';
+          totalEl.textContent = 'Loading sessions...';
+
+          const listEl = document.createElement('div');
+          listEl.className = 'history-list';
+
+          panel.appendChild(totalEl);
+          panel.appendChild(listEl);
+
+          // Layout handled via CSS in style.css
+
+          // Helpers: parse UTC DATETIME strings from server and format to GMT+6 (Asia/Dhaka)
+          const parseUtc = (s) => {
+            if (!s) return null;
+            try { return new Date((s.replace(' ', 'T')) + 'Z'); } catch(_) { return null; }
+          };
+          const fmtDateGmt6 = (d) => {
+            try {
+              // Format: DD/MM/YYYY (e.g., 25/10/2025)
+              return new Intl.DateTimeFormat('en-GB', {
+                timeZone: 'Asia/Dhaka', day: '2-digit', month: '2-digit', year: 'numeric'
+              }).format(d);
+            } catch(_) { return d.toDateString(); }
+          };
+          const fmtTimeGmt6 = (d) => {
+            try {
+              return new Intl.DateTimeFormat('en-US', {
+                timeZone: 'Asia/Dhaka', hour: 'numeric', minute: '2-digit', hour12: true
+              }).format(d);
+            } catch(_) { return d.toLocaleTimeString(); }
+          };
+          const fmtDuration = (ms) => {
+            if (!isFinite(ms) || ms < 0) ms = 0;
+            const mins = Math.floor(ms / 60000);
+            const hrs = Math.floor(mins / 60);
+            const rem = mins % 60;
+            if (hrs > 0 && rem > 0) return `${hrs} hour${hrs>1?'s':''} ${rem} min`;
+            if (hrs > 0) return `${hrs} hour${hrs>1?'s':''}`;
+            return `${Math.max(mins,1)} min`;
+          };
+
+          // Fetch sessions for this user
+          fetch('auth.php', {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: new URLSearchParams({ action: 'get_user_sessions', user_id: String(user.id) })
+          })
+          .then(r => r.json())
+          .then(res => {
+            if (!res || !res.success) {
+              totalEl.textContent = res && res.message ? res.message : 'Failed to load sessions';
+              totalEl.style.color = 'var(--danger)';
+              return;
+            }
+            const total = Number(res.total || 0);
+            totalEl.textContent = `Total Sessions: ${total}`;
+            listEl.innerHTML = '';
+            const arr = Array.isArray(res.sessions) ? res.sessions : [];
+            // Serial: latest on top as 1
+            arr.forEach((sess, idx) => {
+              const row = document.createElement('div');
+              row.className = 'history-row';
+              row.style.cursor = 'pointer';
+
+              const serial = document.createElement('div');
+              serial.className = 'history-serial';
+              serial.textContent = String(idx + 1) + '.';
+
+              const start = parseUtc(sess.start_time);
+              const endRef = sess.end_time ? parseUtc(sess.end_time) : parseUtc(sess.last_seen);
+              const dateEl = document.createElement('div');
+              dateEl.className = 'history-date';
+              dateEl.textContent = start ? fmtDateGmt6(start) : '-';
+
+              const timeEl = document.createElement('div');
+              timeEl.className = 'history-time';
+              timeEl.textContent = start ? fmtTimeGmt6(start) : '-';
+
+              const durEl = document.createElement('div');
+              durEl.className = 'history-duration';
+              // Show "Active" using server flag if available, else 7-min cutoff
+              const now = new Date();
+              const lastSeen = parseUtc(sess.last_seen);
+              const isActiveOpen = !sess.end_time;
+              const idleCutoffMs = 7 * 60 * 1000;
+              const recentMs = (lastSeen && isFinite(now - lastSeen)) ? (now - lastSeen) : Infinity;
+              const computedActive = isActiveOpen && recentMs <= idleCutoffMs;
+              const isActive = (typeof sess.active === 'boolean') ? !!sess.active : computedActive;
+              if (isActive) {
+                durEl.textContent = 'Active';
+                durEl.classList.add('active');
+              } else {
+                const durationMs = (endRef && start) ? (endRef - start) : 0;
+                durEl.textContent = fmtDuration(durationMs);
+              }
+
+              row.appendChild(serial);
+              row.appendChild(dateEl);
+              row.appendChild(timeEl);
+              row.appendChild(durEl);
+              listEl.appendChild(row);
+
+              // On click, open a Session Details view within the same overlay
+              row.addEventListener('click', () => {
+                panel.innerHTML = '';
+                const backBtn2 = document.createElement('button');
+                backBtn2.textContent = '←';
+                backBtn2.className = 'icon-btn';
+                backBtn2.style.position = 'absolute';
+                backBtn2.style.top = '10px';
+                backBtn2.style.left = '10px';
+                backBtn2.style.cursor = 'pointer';
+                backBtn2.addEventListener('click', () => {
+                  // Re-render the History list by triggering the original handler
+                  panel.innerHTML = '';
+                  historyBtn.click();
+                });
+
+                const detailsTitle = document.createElement('h3');
+                detailsTitle.textContent = 'Session Details';
+                detailsTitle.className = 'sd-title';
+
+                // Subtitle: Session date-time, centered
+                const subtitle = document.createElement('div');
+                subtitle.className = 'sd-subtitle';
+
+                // Details container
+                const wrap = document.createElement('div');
+                wrap.className = 'session-details';
+
+                // Helpers to build sectioned layout
+                const makeGrid = () => {
+                  const g = document.createElement('div');
+                  g.className = 'sd-grid';
+                  return g;
+                };
+                const addSection = (title) => {
+                  const h = document.createElement('div');
+                  h.className = 'sd-section-title';
+                  h.textContent = title;
+                  wrap.appendChild(h);
+                  const g = makeGrid();
+                  wrap.appendChild(g);
+                  return g;
+                };
+                const addKV = (gridEl, k, v, opts={}) => {
+                  if (!v && v !== 0) return;
+                  const item = document.createElement('div');
+                  item.className = 'sd-item';
+                  const key = document.createElement('div'); key.className = 'sd-key'; key.textContent = k;
+                  const val = document.createElement('div'); val.className = 'sd-val'; val.textContent = String(v);
+                  if (opts.className) val.classList.add(opts.className);
+                  item.appendChild(key); item.appendChild(val);
+                  gridEl.appendChild(item);
+                };
+
+                // Helpers
+                const fmtFullGmt6 = (d) => {
+                  try {
+                    const fmt = new Intl.DateTimeFormat('en-GB', {
+                      timeZone: 'Asia/Dhaka', weekday: 'long', day: '2-digit', month: 'long', year: 'numeric',
+                      hour: '2-digit', minute: '2-digit', hour12: true
+                    });
+                    const parts = fmt.formatToParts(d);
+                    const get = (t) => (parts.find(p => p.type === t) || {}).value || '';
+                    return `${get('weekday')}, ${get('day')} ${get('month')} ${get('year')}, ${get('hour')}:${get('minute')} ${get('dayPeriod')}`;
+                  } catch(_) { return d.toString(); }
+                };
+
+                const durationFrom = (start, endRef) => {
+                  const ms = (start && endRef) ? (endRef - start) : 0;
+                  const mins = Math.floor(ms / 60000);
+                  const hrs = Math.floor(mins / 60);
+                  const rem = mins % 60;
+                  if (hrs > 0 && rem > 0) return `${hrs} hour${hrs>1?'s':''} ${rem} min`;
+                  if (hrs > 0) return `${hrs} hour${hrs>1?'s':''}`;
+                  return `${Math.max(mins,1)} min`;
+                };
+
+                // Render shell
+                panel.appendChild(backBtn2);
+                panel.appendChild(detailsTitle);
+                panel.appendChild(subtitle);
+                // Action buttons row (hidden until data loads)
+                const actions = document.createElement('div');
+                actions.className = 'sd-actions';
+                actions.style.display = 'none';
+                const btnEnd = document.createElement('button');
+                btnEnd.className = 'btn-session';
+                btnEnd.textContent = 'End Session';
+                const btnDelete = document.createElement('button');
+                btnDelete.className = 'btn-session btn-danger-session';
+                btnDelete.textContent = 'Delete Session';
+                actions.appendChild(btnEnd);
+                actions.appendChild(btnDelete);
+                panel.appendChild(actions);
+                panel.appendChild(wrap);
+
+                // Fetch session details
+                fetch('auth.php', {
+                  method: 'POST',
+                  credentials: 'same-origin',
+                  headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                  body: new URLSearchParams({ action: 'get_session_details', session_id: String(sess.id) })
+                })
+                .then(r => r.json())
+                .then(info => {
+                  if (!info || !info.success || !info.session) { subtitle.textContent = 'Failed to load details'; return; }
+                  const s = info.session;
+                  const sStart = parseUtc(s.start_time);
+                  const sLast = parseUtc(s.last_seen);
+                  const sEnd = s.end_time ? parseUtc(s.end_time) : null;
+                  const isActive = !sEnd && sLast && (new Date() - sLast <= 7*60*1000);
+                  // Top subtitle
+                  subtitle.textContent = `Session: ${sStart ? fmtFullGmt6(sStart) : '-'}`;
+
+                  // Summary
+                  const gSummary = addSection('Summary');
+                  addKV(gSummary, 'Status', isActive ? 'Active' : (sEnd ? 'Ended' : 'Inactive'), { className: isActive ? 'sd-status-active' : '' });
+                  addKV(gSummary, 'Duration', durationFrom(sStart, sEnd || sLast));
+                  addKV(gSummary, 'Start', sStart ? fmtFullGmt6(sStart) : '-');
+                  addKV(gSummary, (sEnd ? 'End' : 'Last Seen'), (sEnd ? fmtFullGmt6(sEnd) : (sLast ? fmtFullGmt6(sLast) : '-')));
+
+                  // Wire buttons visibility and behavior
+                  actions.style.display = 'flex';
+                  // End Session visible only if active
+                  btnEnd.style.display = isActive ? 'inline-block' : 'none';
+                  btnEnd.onclick = () => {
+                    showCustomConfirm({
+                      title: 'End Session',
+                      message: 'Are you sure you want to end this session now?',
+                      confirmText: 'End',
+                      cancelText: 'Cancel',
+                      isDestructive: true,
+                      successMessage: 'Session Ended',
+                      async onConfirm() {
+                        try {
+                          const resp = await fetch('auth.php', {
+                            method: 'POST', credentials: 'same-origin',
+                            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                            body: new URLSearchParams({ action: 'end_session_by_id', session_id: String(s.id) })
+                          });
+                          const j = await resp.json();
+                          if (j && j.success) {
+                            subtitle.textContent = 'Refreshing...';
+                            actions.style.display = 'none';
+                            historyBtn.click();
+                            setTimeout(() => { historyBtn.click(); }, 0);
+                            return true;
+                          } else {
+                            throw new Error(j && j.message ? j.message : 'Failed to end session');
+                          }
+                        } catch (err) {
+                          throw new Error(err.message || 'Network error');
+                        }
+                      }
+                    });
+                  };
+
+                  // Delete Session (always allowed for owner/admin)
+                  btnDelete.onclick = () => {
+                    showCustomConfirm({
+                      title: 'Delete Session',
+                      message: 'Delete this session permanently? This action cannot be undone.',
+                      confirmText: 'Delete',
+                      cancelText: 'Cancel',
+                      isDestructive: true,
+                      successMessage: 'Session Deleted',
+                      async onConfirm() {
+                        try {
+                          const resp = await fetch('auth.php', {
+                            method: 'POST', credentials: 'same-origin',
+                            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                            body: new URLSearchParams({ action: 'delete_session', session_id: String(s.id) })
+                          });
+                          const j = await resp.json();
+                          if (j && j.success) {
+                            historyBtn.click();
+                            return true;
+                          } else {
+                            throw new Error(j && j.message ? j.message : 'Failed to delete session');
+                          }
+                        } catch (err) {
+                          throw new Error(err.message || 'Network error');
+                        }
+                      }
+                    });
+                  };
+
+                  // Server
+                  const gServer = addSection('Server');
+                  addKV(gServer, 'IP Address', s.ip || '');
+                  addKV(gServer, 'Entry URL', s.entry_url || '');
+
+                  // Client meta
+                  const m = s.client_meta || {};
+                  const derived = (m.derived || {});
+                  const screen = (m.screen || {});
+                  const view = (m.viewport || {});
+                  const net = (m.network || {});
+                  const hw = (m.hardware || {});
+                  const inputs = (m.inputs || {});
+                  const gDevice = addSection('Device');
+                  addKV(gDevice, 'Device Type', derived.deviceType || '');
+                  addKV(gDevice, 'OS', derived.os || '');
+                  addKV(gDevice, 'Browser', derived.browser || '');
+
+                  const gDisplay = addSection('Display');
+                  const scr = (screen.w && screen.h) ? `${screen.w} x ${screen.h}` : '';
+                  addKV(gDisplay, 'Screen', scr);
+                  const vp = (view.w && view.h) ? `${view.w} x ${view.h}` : '';
+                  addKV(gDisplay, 'Viewport', vp);
+                  if (view.dpr) addKV(gDisplay, 'Device Pixel Ratio', view.dpr);
+
+                  if (net.effectiveType || net.downlink || net.rtt != null || net.saveData != null) {
+                    const gNet = addSection('Network');
+                    const parts = [];
+                    if (net.effectiveType) parts.push(net.effectiveType);
+                    if (net.downlink) parts.push(`${net.downlink} Mbps`);
+                    if (net.rtt) parts.push(`${net.rtt} ms`);
+                    if (typeof net.saveData === 'boolean') parts.push(`saveData:${net.saveData}`);
+                    addKV(gNet, 'Connectivity', parts.join(' · '));
+                  }
+                  const gEnv = addSection('Environment');
+                  if (hw.cores || hw.memory) addKV(gEnv, 'Hardware', [hw.cores?`${hw.cores} cores`:null, hw.memory?`${hw.memory} GB RAM`:null].filter(Boolean).join(' · '));
+                  if (m.timezone) addKV(gEnv, 'Timezone', m.timezone);
+                  if (typeof m.utcOffsetMinutes === 'number') addKV(gEnv, 'UTC Offset (min)', m.utcOffsetMinutes);
+                  addKV(gEnv, 'Language', m.language || '');
+                  if (Array.isArray(m.languages) && m.languages.length) addKV(gEnv, 'Languages', m.languages.join(', '));
+                  addKV(gEnv, 'Platform', m.platform || '');
+                  if (inputs.maxTouchPoints != null) addKV(gEnv, 'Touch Points', inputs.maxTouchPoints);
+                  if (typeof m.cookiesEnabled === 'boolean') addKV(gEnv, 'Cookies Enabled', m.cookiesEnabled ? 'Yes' : 'No');
+
+                  if (s.user_agent) {
+                    const uaTitle = document.createElement('div');
+                    uaTitle.className = 'sd-section-title';
+                    uaTitle.textContent = 'User Agent';
+                    const ua = document.createElement('div');
+                    ua.className = 'sd-ua';
+                    ua.textContent = s.user_agent;
+                    wrap.appendChild(uaTitle);
+                    wrap.appendChild(ua);
+                  }
+                })
+                .catch(() => { subtitle.textContent = 'Network error'; });
+              });
+            });
+            // Responsive layout handled by CSS
+          })
+          .catch(() => {
+            totalEl.textContent = 'Network error loading sessions';
+            totalEl.style.color = 'var(--danger)';
+          });
+        });
+
+        // Role selection
+        const roleContainer = document.createElement('div');
+        roleContainer.style.marginTop = '20px';
+        roleContainer.style.padding = '10px';
+        roleContainer.style.background = 'rgba(0,0,0,0.2)';
+        roleContainer.style.borderRadius = '8px';
+        
+        const roleLabel = document.createElement('label');
+        roleLabel.textContent = 'User Role: ';
+        roleLabel.style.display = 'block';
+        roleLabel.style.marginBottom = '8px';
+        roleLabel.style.fontWeight = '500';
+        
+        const roleSelect = document.createElement('select');
+        roleSelect.id = 'userRoleSelect';
+        roleSelect.className = 'user-role-select';
+        
+        const roles = [
+            { value: 'admin', label: 'Admin' },
+            { value: 'admin_knowledge', label: 'Admin Knowledge' },
+            { value: 'co', label: 'CO' },
+            { value: 'coy_comd', label: 'Coy Comd' },
+            { value: 'clk', label: 'Clk' },
+            { value: 'contgt_comd', label: 'Contgt Comd' },
+            { value: 'dy_contgt_comd', label: 'Dy Contgt Comd' },
+            { value: 'pl_comd', label: 'Pl Comd' },
+            { value: 'sp_pl_comd', label: 'Sp Pl Comd' },
+            { value: 'mech_pl_comd', label: 'Mech Pl Comd' },
+            { value: 'coy_2ic', label: 'Coy 2IC' }
+        ];
+        
+        roles.forEach(role => {
+            const option = document.createElement('option');
+            option.value = role.value;
+            option.textContent = role.label;
+            roleSelect.appendChild(option);
+        });
+        
+        // Save button
+        const saveBtn = document.createElement('button');
+        saveBtn.textContent = 'Save Changes';
+        saveBtn.style.marginTop = '15px';
+        saveBtn.style.padding = '8px 16px';
+        saveBtn.style.background = 'var(--accent)';
+        saveBtn.style.color = 'var(--bg)';
+        saveBtn.style.border = 'none';
+        saveBtn.style.borderRadius = '6px';
+        saveBtn.style.cursor = 'pointer';
+        saveBtn.style.fontWeight = '600';
+        saveBtn.style.transition = 'opacity 0.2s';
+        saveBtn.addEventListener('mouseenter', () => saveBtn.style.opacity = '0.9');
+        saveBtn.addEventListener('mouseleave', () => saveBtn.style.opacity = '1');
+
+        saveBtn.addEventListener('click', async () => {
+            const newRole = roleSelect.value;
+            // Sanitize selectedPath: ensure no HQ tokens sneak in
+            const cleanPath = (selectedPath || '')
+              .split(',')
+              .map(p => p.replace(/\bHQ\b/gi, '').trim())
+              .filter(Boolean)
+              .join(', ');
+            const mode = modeSelect.value;
+            const anchor = anchorInput.value.trim();
+            let finalAnchor = anchor;
+            if (mode === 'node') {
+              if (!anchor) {
+                showNotification('Please provide Anchor ID for Node mode', 'error');
+                return;
+              }
+              const match = findAnchorMatch(anchor);
+              if (!match) {
+                showNotification('No matching Anchor Node ID found in database', 'error');
+                return;
+              }
+              finalAnchor = match.armyNo; // Use canonical casing from database.csv
+            }
+            try {
+                const response = await fetch('auth.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: new URLSearchParams({
+                        action: 'update_user_role',
+                        user_id: user.id,
+                        role: newRole,
+                        data_access: cleanPath,
+                        data_access_mode: mode,
+                        data_access_anchor: finalAnchor
+                    })
+                });
+                const result = await response.json();
+                if (result.success) {
+                    showNotification('Role and data access updated successfully');
+                    setTimeout(() => backdrop.remove(), 1000);
+                } else {
+                    showNotification(result.message || 'Failed to update role and data access', 'error');
+                }
+            } catch (error) {
+                showNotification('Network error', 'error');
+            }
+        });
+        
+        let savedSelections = [];
+        
+        // Load current role and check if admin
+        (async () => {
+            try {
+                const response = await fetch('auth.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: new URLSearchParams({
+                        action: 'get_user_role',
+                        user_id: user.id
+                    })
+                });
+                const result = await response.json();
+                if (result.success && result.role) {
+                    roleSelect.value = result.role;
+                    
+                    // Disable role dropdown for admin user
+                    if (user.username === 'admin') {
+                        roleSelect.disabled = true;
+                        roleSelect.style.opacity = '0.7';
+                        roleSelect.style.cursor = 'not-allowed';
+                        saveBtn.disabled = true;
+                        saveBtn.style.opacity = '0.5';
+                        saveBtn.style.cursor = 'not-allowed';
+                        
+                        // Add tooltip or message
+                        const adminNote = document.createElement('div');
+                        adminNote.textContent = 'Admin role cannot be changed';
+                        adminNote.style.fontSize = '0.85rem';
+                        adminNote.style.marginTop = '8px';
+                        adminNote.style.color = 'var(--muted)';
+                        roleContainer.appendChild(adminNote);
+                    }
+                }
+            } catch (error) {
+                console.error('Error loading user role:', error);
+            }
+        })();
+        
+        // Load current data access
+        (async () => {
+            try {
+                const response = await fetch('auth.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: new URLSearchParams({
+                        action: 'get_user_data_access',
+                        user_id: user.id
+                    })
+                });
+                const result = await response.json();
+                if (result.success) {
+                    // Prefill mode and anchor
+                    const mode = (result.data_access_mode || 'path');
+                    const anchor = (result.data_access_anchor || '');
+                    modeSelect.value = mode;
+                    anchorInput.value = anchor;
+                    anchorWrap.style.display = (mode === 'node') ? 'block' : 'none';
+                    postingWrap.style.display = (mode === 'node') ? 'none' : 'block';
+
+                    if (result.data_access) {
+                        // Sanitize any HQ tokens for safety
+                        selectedPath = result.data_access.split(',').map(p => p.replace(/\bHQ\b/gi, '').trim()).filter(Boolean).join(', ');
+                        savedSelections = selectedPath ? selectedPath.split(', ') : [];
+                        dataAccessLabel.querySelector('strong').textContent = selectedPath;
+                    } else {
+                        savedSelections = [];
+                        dataAccessLabel.querySelector('strong').textContent = '';
+                    }
+                } else {
+                    savedSelections = [];
+                    dataAccessLabel.querySelector('strong').textContent = '';
+                }
+            } catch (error) {
+                console.error('Error loading user data access:', error);
+                savedSelections = [];
+            } finally {
+                // Only initialize dropdowns after saved selections have been resolved
+                initDataAccessDropdowns();
+            }
+        })();
+        
+        roleContainer.appendChild(roleLabel);
+        roleContainer.appendChild(roleSelect);
+        panel.appendChild(roleContainer);
+
+        // Data Access section
+        const dataAccessContainer = document.createElement('div');
+        dataAccessContainer.style.marginTop = '20px';
+        dataAccessContainer.style.padding = '10px';
+        dataAccessContainer.style.background = 'rgba(0,0,0,0.2)';
+        dataAccessContainer.style.borderRadius = '8px';
+        
+        // Mode selector
+        const modeLabel = document.createElement('label');
+        modeLabel.textContent = 'Access Mode:';
+        modeLabel.style.display = 'block';
+        modeLabel.style.marginBottom = '6px';
+        modeLabel.style.fontWeight = '500';
+        const modeSelect = document.createElement('select');
+        modeSelect.className = 'user-role-select';
+        const optPath = document.createElement('option'); optPath.value = 'path'; optPath.textContent = 'By Posting';
+        const optNode = document.createElement('option'); optNode.value = 'node'; optNode.textContent = 'By Army Number';
+        modeSelect.appendChild(optPath); modeSelect.appendChild(optNode);
+        modeSelect.value = 'path';
+        
+        // Anchor input (hidden by default)
+        const anchorWrap = document.createElement('div');
+        anchorWrap.style.marginTop = '10px';
+        anchorWrap.style.display = 'none';
+        anchorWrap.style.position = 'relative';
+        const anchorLbl = document.createElement('label');
+        anchorLbl.textContent = 'Anchor Node ID:';
+        anchorLbl.style.display = 'block';
+        anchorLbl.style.marginBottom = '6px';
+        anchorLbl.style.fontWeight = '500';
+        const anchorInput = document.createElement('input');
+        anchorInput.type = 'text';
+        anchorInput.placeholder = 'Enter Army No or Name of Anchor Person';
+        anchorInput.autocomplete = 'off';
+        anchorInput.className = 'input-field';
+        anchorInput.style.padding = '8px 10px';
+        anchorInput.style.borderRadius = '8px';
+        anchorInput.style.border = '1px solid rgba(255,255,255,.15)';
+        anchorInput.style.background = 'rgba(255,255,255,.05)';
+        anchorInput.style.color = 'var(--text)';
+        anchorInput.style.width = '100%';
+        anchorInput.style.boxSizing = 'border-box';
+
+        const anchorSuggestions = document.createElement('div');
+        anchorSuggestions.style.display = 'none';
+        anchorSuggestions.style.marginTop = '4px';
+        anchorSuggestions.style.maxHeight = '190px';
+        anchorSuggestions.style.overflowY = 'auto';
+        anchorSuggestions.style.background = 'rgba(18, 22, 38, 0.98)';
+        anchorSuggestions.style.border = '1px solid rgba(0,247,255,.28)';
+        anchorSuggestions.style.borderRadius = '8px';
+        anchorSuggestions.style.boxShadow = '0 8px 20px rgba(0,0,0,.45)';
+
+        const feedbackEl = document.createElement('div');
+        feedbackEl.style.fontSize = '0.85rem';
+        feedbackEl.style.marginTop = '6px';
+        feedbackEl.style.color = 'var(--muted)';
+        feedbackEl.style.display = 'none';
+
+        let activeSuggestionIdx = -1;
+        let currentSuggestions = [];
+
+        function hideAnchorSuggestions() {
+            anchorSuggestions.style.display = 'none';
+            anchorSuggestions.innerHTML = '';
+            currentSuggestions = [];
+            activeSuggestionIdx = -1;
+        }
+
+        function highlightSuggestion(idx) {
+            const rows = anchorSuggestions.querySelectorAll('[data-anchor-opt]');
+            rows.forEach((row, i) => {
+                row.style.background = (i === idx) ? 'rgba(0,247,255,.18)' : 'transparent';
+            });
+        }
+
+        function renderAnchorSuggestions(matches) {
+            anchorSuggestions.innerHTML = '';
+            currentSuggestions = matches;
+            activeSuggestionIdx = -1;
+            if (!matches || matches.length === 0) {
+                anchorSuggestions.style.display = 'none';
+                return;
+            }
+            matches.forEach((item, idx) => {
+                const row = document.createElement('div');
+                row.setAttribute('data-anchor-opt', String(idx));
+                row.style.padding = '7px 10px';
+                row.style.cursor = 'pointer';
+                row.style.fontSize = '0.88rem';
+                row.style.color = 'var(--text)';
+                row.style.borderBottom = idx < matches.length - 1 ? '1px solid rgba(255,255,255,.06)' : 'none';
+                row.style.display = 'flex';
+                row.style.justifyContent = 'space-between';
+                row.style.alignItems = 'center';
+                row.style.gap = '8px';
+
+                const left = document.createElement('span');
+                left.style.fontWeight = '600';
+                left.style.color = '#5eeaff';
+                left.textContent = item.armyNo;
+
+                const right = document.createElement('span');
+                right.style.color = 'var(--muted)';
+                right.style.overflow = 'hidden';
+                right.style.textOverflow = 'ellipsis';
+                right.style.whiteSpace = 'nowrap';
+                const labelParts = [item.rank, item.name].filter(Boolean).join(' ');
+                right.textContent = item.appt ? `${labelParts} • ${item.appt}` : labelParts;
+
+                row.appendChild(left);
+                row.appendChild(right);
+                row.addEventListener('mouseenter', () => {
+                    activeSuggestionIdx = idx;
+                    highlightSuggestion(idx);
+                });
+                row.addEventListener('mousedown', (e) => {
+                    e.preventDefault();
+                    anchorInput.value = item.armyNo;
+                    hideAnchorSuggestions();
+                    validateAnchor(false);
+                });
+                anchorSuggestions.appendChild(row);
+            });
+            anchorSuggestions.style.display = 'block';
+        }
+
+        function validateAnchor(showDropdown = true) {
+            const raw = anchorInput.value.trim();
+            if (!raw) {
+                feedbackEl.style.display = 'none';
+                anchorInput.style.borderColor = 'rgba(255,255,255,.15)';
+                hideAnchorSuggestions();
+                return;
+            }
+            if (!dbLoaded) {
+                feedbackEl.style.color = 'var(--muted)';
+                feedbackEl.textContent = `Loading database for validation...`;
+                feedbackEl.style.display = 'block';
+                hideAnchorSuggestions();
+                return;
+            }
+            const exact = findAnchorMatch(raw);
+            if (exact) {
+                feedbackEl.style.color = '#5eeaff';
+                const labelParts = [exact.rank, exact.name].filter(Boolean).join(' ');
+                feedbackEl.textContent = `✅ Matching Anchor Node: ${labelParts} (${exact.armyNo})`;
+                feedbackEl.style.display = 'block';
+                anchorInput.style.borderColor = '#5eeaff';
+                hideAnchorSuggestions();
+                return;
+            }
+            const candidates = searchAnchorMatches(raw, 10);
+            if (showDropdown && candidates.length > 0) {
+                renderAnchorSuggestions(candidates);
+                feedbackEl.style.color = 'var(--muted)';
+                feedbackEl.textContent = `Select a matching node below (${candidates.length}${candidates.length === 10 ? '+' : ''} match${candidates.length > 1 ? 'es' : ''})`;
+                feedbackEl.style.display = 'block';
+                anchorInput.style.borderColor = 'rgba(0,247,255,.45)';
+            } else {
+                hideAnchorSuggestions();
+                feedbackEl.style.color = 'var(--danger)';
+                feedbackEl.textContent = `❌ No matching Anchor Node ID found`;
+                feedbackEl.style.display = 'block';
+                anchorInput.style.borderColor = 'var(--danger)';
+            }
+        }
+
+        anchorInput.addEventListener('input', () => validateAnchor(true));
+        anchorInput.addEventListener('focus', () => {
+            if (anchorInput.value.trim() && !findAnchorMatch(anchorInput.value)) {
+                validateAnchor(true);
+            }
+        });
+        anchorInput.addEventListener('keydown', (e) => {
+            if (anchorSuggestions.style.display !== 'block' || !currentSuggestions.length) return;
+            if (e.key === 'ArrowDown') {
+                e.preventDefault();
+                activeSuggestionIdx = (activeSuggestionIdx + 1) % currentSuggestions.length;
+                highlightSuggestion(activeSuggestionIdx);
+            } else if (e.key === 'ArrowUp') {
+                e.preventDefault();
+                activeSuggestionIdx = (activeSuggestionIdx - 1 + currentSuggestions.length) % currentSuggestions.length;
+                highlightSuggestion(activeSuggestionIdx);
+            } else if (e.key === 'Enter') {
+                e.preventDefault();
+                const pick = currentSuggestions[activeSuggestionIdx >= 0 ? activeSuggestionIdx : 0];
+                if (pick) {
+                    anchorInput.value = pick.armyNo;
+                    hideAnchorSuggestions();
+                    validateAnchor(false);
+                }
+            } else if (e.key === 'Escape') {
+                hideAnchorSuggestions();
+            }
+        });
+        anchorInput.addEventListener('blur', () => {
+            setTimeout(() => {
+                hideAnchorSuggestions();
+                if (anchorInput.value.trim()) validateAnchor(false);
+            }, 150);
+        });
+
+        anchorWrap.appendChild(anchorLbl);
+        anchorWrap.appendChild(anchorInput);
+        anchorWrap.appendChild(anchorSuggestions);
+        anchorWrap.appendChild(feedbackEl);
+
+        const postingWrap = document.createElement('div');
+        postingWrap.style.marginTop = '10px';
+        
+        modeSelect.addEventListener('change', () => {
+          const isNode = modeSelect.value === 'node';
+          anchorWrap.style.display = isNode ? 'block' : 'none';
+          postingWrap.style.display = isNode ? 'none' : 'block';
+          if (isNode && anchorInput.value.trim()) {
+            validateAnchor(false);
+          }
+        });
+        
+        const dataAccessLabel = document.createElement('label');
+        dataAccessLabel.innerHTML = 'Data Access Permission: <strong></strong>';
+        dataAccessLabel.style.display = 'block';
+        dataAccessLabel.style.marginBottom = '8px';
+        dataAccessLabel.style.fontWeight = '500';
+        dataAccessLabel.style.color = 'var(--muted)';
+        postingWrap.appendChild(dataAccessLabel);
+        
+        let selects = [];
+        let allPostings = [];
+        let allPostingsSegs = [];
+        
+        // Initialize and preselect data access dropdowns deterministically
+        async function initDataAccessDropdowns() {
+            try {
+                let parsed = null;
+                try {
+                    const response = await fetch('database.php?v=' + Date.now(), {
+                        credentials: 'same-origin',
+                        cache: 'no-store'
+                    });
+                    if (response.ok) {
+                        const text = await response.text();
+                        const ct = response.headers.get('content-type') || '';
+                        if (!ct.includes('text/html') && !text.trim().startsWith('<!') && !text.trim().startsWith('<html')) {
+                            parsed = parseCSV(text).filter(r => r.length && r.join('').trim() !== '');
+                        }
+                    }
+                } catch (_fetchErr) {
+                    parsed = null;
+                }
+
+                armyMap.clear();
+                armyNormMap.clear();
+                armyList = [];
+                allPostings = [];
+                allPostingsSegs = [];
+
+                const registerPerson = (armyNoRaw, rankRaw, nameRaw, apptRaw, postingRaw) => {
+                    const armyNo = String(armyNoRaw || '').trim();
+                    const rank = String(rankRaw || '').trim();
+                    const name = String(nameRaw || '').trim();
+                    const appt = String(apptRaw || '').trim();
+                    if (armyNo) {
+                        const low = armyNo.toLowerCase();
+                        const normArmy = normalizeArmyKey(armyNo);
+                        const entry = { armyNo, rank, name, appt, normArmy };
+                        if (!armyMap.has(low)) {
+                            armyMap.set(low, entry);
+                            armyList.push(entry);
+                        }
+                        if (normArmy) {
+                            if (!armyNormMap.has(normArmy)) armyNormMap.set(normArmy, []);
+                            const bucket = armyNormMap.get(normArmy);
+                            if (!bucket.some(x => x.armyNo.toLowerCase() === low)) {
+                                bucket.push(entry);
+                            }
+                        }
+                    }
+                    const posting = String(postingRaw || '').trim();
+                    if (posting) {
+                        allPostings.push(posting);
+                        const segs = posting.split(',').map(p => p.replace(/\bHQ\b/gi, '').trim()).filter(Boolean);
+                        if (segs.length) allPostingsSegs.push(segs);
+                    }
+                };
+
+                if (parsed && parsed.length > 1) {
+                    const header = parsed[0].map(h => String(h || '').replace(/^\uFEFF/, '').trim().toLowerCase());
+                    const colIdx = (names, fallback) => {
+                        for (const n of names) {
+                            const idx = header.indexOf(n);
+                            if (idx !== -1) return idx;
+                        }
+                        return fallback;
+                    };
+                    const armyNoIdx = colIdx(['army no', 'army_no', 'armyno'], 1);
+                    const rankIdx = colIdx(['rank'], 2);
+                    const nameIdx = colIdx(['name'], 3);
+                    const apptIdx = colIdx(['appt', 'appointment'], 4);
+                    const postingIdx = colIdx(['posting'], 17);
+
+                    for (let i = 1; i < parsed.length; i++) {
+                        const cols = parsed[i];
+                        if (!cols || cols.length <= 1) continue;
+                        registerPerson(
+                            cols[armyNoIdx],
+                            cols[rankIdx],
+                            cols[nameIdx],
+                            cols[apptIdx],
+                            cols[postingIdx]
+                        );
+                    }
+                } else if (Array.isArray(window.data) && window.data.length > 0) {
+                    for (const n of window.data) {
+                        if (!n) continue;
+                        registerPerson(n['Army No'] || n.ID, n.Rank, n.Name, n.Appt, n.Posting);
+                    }
+                }
+
+                dbLoaded = true;
+                // Reconcile saved path with updated postings using unique 4+ tail-layer matching
+                if (Array.isArray(savedSelections) && savedSelections.length > 0) {
+                  const savedLen = savedSelections.length;
+                  const savedLow = savedSelections.map(x => x.toLowerCase());
+                  let hasExactPrefix = false;
+                  for (const segs of allPostingsSegs) {
+                    if (segs.length >= savedLen) {
+                      let ok = true;
+                      for (let i = 0; i < savedLen; i++) {
+                        if ((segs[i] || '').toLowerCase() !== savedLow[i]) { ok = false; break; }
+                      }
+                      if (ok) { hasExactPrefix = true; break; }
+                    }
+                  }
+                  if (!hasExactPrefix) {
+                    const findCandidatesByTail = (tailLen) => {
+                      const tailLow = savedLow.slice(savedLen - tailLen);
+                      const candidates = new Map();
+                      for (const segs of allPostingsSegs) {
+                        if (segs.length < tailLen) continue;
+                        for (let endIdx = tailLen; endIdx <= segs.length; endIdx++) {
+                          let ok = true;
+                          for (let i = 0; i < tailLen; i++) {
+                            if ((segs[endIdx - tailLen + i] || '').toLowerCase() !== tailLow[i]) {
+                              ok = false;
+                              break;
+                            }
+                          }
+                          if (ok) {
+                            const prefix = segs.slice(0, endIdx);
+                            const key = prefix.map(s => s.toLowerCase()).join('\0');
+                            if (!candidates.has(key)) candidates.set(key, prefix);
+                          }
+                        }
+                      }
+                      return Array.from(candidates.values());
+                    };
+                    const startLen = Math.min(4, savedLen);
+                    for (let k = startLen; k <= savedLen; k++) {
+                      const matches = findCandidatesByTail(k);
+                      if (matches.length === 1) {
+                        savedSelections = matches[0].slice();
+                        break;
+                      }
+                      if (matches.length === 0) break;
+                    }
+                  }
+                }
+
+                // Always build starting from level 0
+                populateLevel(0);
+                // Apply saved selections in order, ensuring each next level is populated after setting previous
+                if (Array.isArray(savedSelections) && savedSelections.length > 0) {
+                  let matchedDepth = 0;
+                  for (let i = 0; i < savedSelections.length; i++) {
+                    if (i > 0) populateLevel(i);
+                    const sel = selects[i];
+                    if (!sel) break;
+                    const targetLow = String(savedSelections[i] || '').toLowerCase();
+                    const optMatch = Array.from(sel.options).find(o => o.value.toLowerCase() === targetLow);
+                    if (optMatch && optMatch.value !== '') {
+                      sel.value = optMatch.value;
+                      matchedDepth = i + 1;
+                    } else {
+                      sel.value = '';
+                      break;
+                    }
+                  }
+                  // After applying saved selections, ensure dependent levels exist
+                  if (matchedDepth > 0) populateLevel(matchedDepth);
+                  // Update selectedPath and label to reflect the applied selections
+                  const pathParts = [];
+                  for (const s of selects) { if (s.value !== '') pathParts.push(s.value); else break; }
+                  selectedPath = pathParts.join(', ');
+                  dataAccessLabel.querySelector('strong').textContent = selectedPath;
+                }
+                validateAnchor(false);
+            } catch (err) {
+                console.error('Error initializing data access dropdowns:', err);
+            }
+        }
+        
+        function populateLevel(level) {
+            // Remove selects from level onwards
+            while (selects.length > level) {
+                selects.pop().remove();
+            }
+            let options = new Set();
+            if (level === 0) {
+                // Unique first parts from sanitized segments
+                allPostingsSegs.forEach(segs => {
+                    const firstPart = (segs[0] || '').trim();
+                    if (firstPart) options.add(firstPart);
+                });
+            } else {
+                // Get selected path
+                const pathSegs = [];
+                for (let l = 0; l < level; l++) { pathSegs.push((selects[l].value || '').trim()); }
+                const filteredSegs = allPostingsSegs.filter(segs => {
+                    if (segs.length < level) return false;
+                    for (let i = 0; i < level; i++) {
+                        if ((segs[i] || '').toLowerCase() !== (pathSegs[i] || '').toLowerCase()) return false;
+                    }
+                    return true;
+                });
+                filteredSegs.forEach(segs => {
+                    if (segs.length > level) {
+                        const part = (segs[level] || '').trim();
+                        if (part) options.add(part);
+                    }
+                });
+            }
+            if (options.size > 0) {
+                const select = document.createElement('select');
+                select.className = 'user-role-select';
+                select.style.marginBottom = '10px';
+                // Add "Select" option at the top for all levels
+                const selectOption = document.createElement('option');
+                selectOption.value = '';
+                selectOption.textContent = 'Select';
+                selectOption.selected = true;
+                select.appendChild(selectOption);
+                Array.from(options).sort().forEach(opt => {
+                    const option = document.createElement('option');
+                    option.value = opt;
+                    option.textContent = opt;
+                    select.appendChild(option);
+                });
+                selects.push(select);
+                postingWrap.appendChild(select);
+                select.addEventListener('change', () => {
+                    if (select.value === '') {
+                        // Remove subsequent selects
+                        while (selects.length > level + 1) {
+                            selects.pop().remove();
+                        }
+                        // Update selectedPath
+                        let pathParts = [];
+                        for (let s of selects) {
+                            if (s.value !== '') {
+                                pathParts.push(s.value);
+                            } else {
+                                break;
+                            }
+                        }
+                        selectedPath = pathParts.join(', ');
+                        dataAccessLabel.querySelector('strong').textContent = selectedPath;
+                    } else {
+                        populateLevel(level + 1);
+                        // Update selectedPath after populating
+                        let pathParts = [];
+                        for (let s of selects) {
+                            if (s.value !== '') {
+                                pathParts.push(s.value);
+                            } else {
+                                break;
+                            }
+                        }
+                        selectedPath = pathParts.join(', ');
+                        dataAccessLabel.querySelector('strong').textContent = selectedPath;
+                    }
+                });
+            }
+        }
+        
+        // RFC-4180 compliant CSV parser (handles quotes, escaped quotes, and multiline fields)
+        function parseCSV(text) {
+            const rows = [];
+            let cur = '';
+            let row = [];
+            let inQ = false;
+            for (let i = 0; i < text.length; i++) {
+                const c = text[i], n = text[i + 1];
+                if (c === '"') {
+                    if (inQ && n === '"') { cur += '"'; i++; } else inQ = !inQ;
+                } else if (c === ',' && !inQ) {
+                    row.push(cur);
+                    cur = '';
+                } else if ((c === '\n' || c === '\r') && !inQ) {
+                    if (c === '\r' && n === '\n') i++;
+                    if (cur !== '' || row.length) {
+                        row.push(cur);
+                        rows.push(row);
+                        row = [];
+                        cur = '';
+                    }
+                } else {
+                    cur += c;
+                }
+            }
+            if (cur !== '' || row.length) {
+                row.push(cur);
+                rows.push(row);
+            }
+            if (rows.length && rows[0].length) {
+                rows[0][0] = rows[0][0].replace(/^\uFEFF/, '');
+            }
+            return rows;
+        }
+        
+        dataAccessContainer.appendChild(modeLabel);
+        dataAccessContainer.appendChild(modeSelect);
+        dataAccessContainer.appendChild(anchorWrap);
+        dataAccessContainer.appendChild(postingWrap);
+        panel.appendChild(dataAccessContainer);
+        panel.appendChild(saveBtn);
+
+        // Close on clicking backdrop (but not when clicking panel)
+        backdrop.addEventListener('click', (e) => { if (e.target === backdrop) backdrop.remove(); });
+
+        backdrop.appendChild(panel);
+        document.body.appendChild(backdrop);
+      }
+
+      function renderUserRow(u, serial, isAdmin = false) {
+        const row = document.createElement('div');
+        row.setAttribute('data-id', u.id);
+        row.style.display = 'grid';
+        row.style.gridTemplateColumns = '48px 1fr 1fr auto auto';
+        row.style.alignItems = 'center';
+        row.style.gap = '8px';
+        row.style.padding = '8px 10px';
+        row.style.border = '1px solid rgba(255,255,255,.1)';
+        row.style.borderRadius = '8px';
+        row.style.background = 'rgba(255,255,255,0.03)';
+        row.style.marginTop = '8px';
+
+        const serialEl = document.createElement('div');
+        serialEl.textContent = serial + '.';
+        serialEl.style.color = 'var(--muted)';
+
+        const userEl = document.createElement('div');
+        userEl.setAttribute('data-field', 'username');
+        userEl.style.maxWidth = '180px';
+        userEl.style.whiteSpace = 'nowrap';
+        userEl.style.overflow = 'hidden';
+        userEl.style.textOverflow = 'ellipsis';
+        
+        // Create clickable username text with hover effect
+        const usernameText = document.createElement('span');
+        usernameText.textContent = u.username;
+        usernameText.style.cursor = 'pointer';
+        usernameText.style.transition = 'color 0.2s';
+        usernameText.style.display = 'inline-block';
+        usernameText.addEventListener('mouseenter', () => {
+          usernameText.style.color = 'var(--accent)';
+        });
+        usernameText.addEventListener('mouseleave', () => {
+          usernameText.style.color = '';
+        });
+        usernameText.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (!editing) openUserSettings(u);
+        });
+        
+        userEl.appendChild(usernameText);
+
+        const headerWrap = document.createElement('div');
+        headerWrap.appendChild(serialEl);
+        headerWrap.appendChild(userEl);
+        row.appendChild(headerWrap);
+
+        const passEl = document.createElement('div');
+        const passWrap = document.createElement('div');
+        passWrap.style.display = 'flex';
+        passWrap.style.alignItems = 'center';
+        passWrap.style.gap = '6px';
+        passWrap.style.maxWidth = '200px';
+        passWrap.style.overflow = 'hidden';
+
+        const passText = document.createElement('span');
+        passText.textContent = '********';
+        passText.setAttribute('data-field', 'password');
+        passWrap.appendChild(passText);
+
+        const toggleBtn = document.createElement('button');
+        toggleBtn.textContent = 'Show';
+        toggleBtn.title = 'Show password (only available when editing)';
+        toggleBtn.className = 'btn ghost';
+        toggleBtn.style.padding = '4px 6px';
+        toggleBtn.style.borderRadius = '6px';
+        toggleBtn.style.border = '1px solid rgba(0,247,255,.15)';
+        toggleBtn.style.background = 'transparent';
+        toggleBtn.style.color = 'var(--muted)';
+        toggleBtn.style.cursor = 'default';
+        toggleBtn.disabled = true;
+        toggleBtn.style.fontSize = '14px';
+        toggleBtn.style.display = 'none'; // Hide in view mode
+        // In view mode we cannot reveal existing passwords (securely hashed).
+        // The toggle becomes active in edit mode and will control the edit input's visibility.
+        
+        passWrap.appendChild(toggleBtn);
+        row.appendChild(passWrap);
+
+        // Keep a reference to the actual password container appended to the row
+        const passContainer = passWrap;
+
+        const editBtn = document.createElement('button');
+        editBtn.innerHTML = '✏️';
+        editBtn.title = 'Edit';
+        editBtn.className = 'btn ghost';
+        editBtn.style.padding = '6px 8px';
+        editBtn.style.borderRadius = '8px';
+        editBtn.style.border = '1px solid rgba(0,247,255,.25)';
+        editBtn.style.background = 'transparent';
+        editBtn.style.color = 'var(--accent)';
+        if (isAdmin || u.username !== 'admin') {
+          row.appendChild(editBtn);
+        }
+
+        let deleteBtn = null;
+        if (serial !== 1) {
+          deleteBtn = document.createElement('button');
+          deleteBtn.innerHTML = '❌';
+          deleteBtn.title = 'Delete';
+          deleteBtn.className = 'btn ghost';
+          deleteBtn.style.padding = '6px 8px';
+          deleteBtn.style.borderRadius = '8px';
+          deleteBtn.style.border = '1px solid rgba(0,247,255,.25)';
+          deleteBtn.style.background = 'transparent';
+          deleteBtn.style.color = 'var(--accent)';
+          row.appendChild(deleteBtn);
+
+          deleteBtn.addEventListener('click', () => {
+            showCustomConfirm({
+              title: 'Delete User',
+              message: `Are you sure you want to delete user "${u.username}"? This action cannot be undone.`,
+              confirmText: 'Delete',
+              cancelText: 'Cancel',
+              isDestructive: true,
+              successMessage: 'User Deleted',
+              async onConfirm() {
+                try {
+                  const res = await fetch('auth.php', {
+                    method: 'POST',
+                    credentials: 'same-origin',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: new URLSearchParams({ action: 'delete_user', id: String(u.id) })
+                  });
+                  const data = await res.json();
+                  if (data.success) {
+                    showNotification('User Deleted');
+                    loadUsers();
+                    return true;
+                  } else {
+                    throw new Error(data.message || 'Deletion Failed');
+                  }
+                } catch (err) {
+                  throw new Error(err.message || 'Network error');
+                }
+              }
+            });
+          });
+        }
+
+        let editing = false;
+        let inputs = {};
+
+        function enterEdit() {
+          if (editing) return;
+          editing = true;
+          userEl.innerHTML = '';
+          passContainer.innerHTML = '';
+          const uInput = document.createElement('input');
+          uInput.type = 'text';
+          uInput.value = u.username;
+          uInput.autocomplete = 'off';
+          uInput.className = 'input-field';
+          uInput.style.padding = '8px 10px';
+          uInput.style.borderRadius = '8px';
+          uInput.style.border = '1px solid rgba(255,255,255,.15)';
+          uInput.style.background = 'rgba(255,255,255,.05)';
+          uInput.style.color = 'var(--text)';
+          uInput.style.width = '100%';
+          uInput.style.boxSizing = 'border-box';
+          uInput.style.fontSize = '14px';
+          if (u.username === 'admin') {
+            uInput.disabled = true;
+            uInput.style.opacity = '0.5';
+            uInput.title = 'Admin username cannot be changed';
+          }
+          userEl.appendChild(uInput);
+
+          // Password input with show/hide toggle in edit mode
+          const pWrap = document.createElement('div');
+          pWrap.style.display = 'flex';
+          pWrap.style.alignItems = 'center';
+          pWrap.style.gap = '6px';
+          pWrap.style.maxWidth = '200px';
+          pWrap.style.width = '100%';
+          const pInput = document.createElement('input');
+          pInput.type = 'password';
+          pInput.placeholder = 'New password (leave blank to keep)';
+          pInput.autocomplete = 'new-password';
+          pInput.name = 'new-password';
+          pInput.className = 'password-field';
+          pInput.style.padding = '8px 10px';
+          pInput.style.borderRadius = '8px';
+          pInput.style.border = '1px solid rgba(255,255,255,.15)';
+          pInput.style.background = 'rgba(255,255,255,.05)';
+          pInput.style.color = 'var(--text)';
+          pInput.style.width = '100%';
+          pInput.style.minWidth = '120px';
+          pInput.style.boxSizing = 'border-box';
+          const pToggle = document.createElement('button');
+          pToggle.textContent = 'Show';
+          pToggle.className = 'btn ghost';
+          pToggle.style.padding = '4px 6px';
+          pToggle.style.borderRadius = '6px';
+          pToggle.style.border = '1px solid rgba(0,247,255,.15)';
+          pToggle.style.background = 'transparent';
+          pToggle.style.color = 'var(--muted)';
+          pToggle.style.cursor = 'pointer';
+          pToggle.style.fontSize = '14px';
+          pToggle.style.display = 'inline-block';
+          pToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (pInput.type === 'password') { pInput.type = 'text'; pToggle.textContent = 'Hide'; }
+            else { pInput.type = 'password'; pToggle.textContent = 'Show'; }
+          });
+          pWrap.appendChild(pInput);
+          pWrap.appendChild(pToggle);
+          passContainer.appendChild(pWrap);
+
+          inputs = { uInput, pInput };
+
+          editBtn.innerHTML = 'Save';
+          editBtn.title = 'Save';
+          // Hide delete button during edit
+          if (deleteBtn) deleteBtn.style.display = 'none';
+          // Remove editBtn from row
+          row.removeChild(editBtn);
+          // Add cancel button
+          const cancelBtn = document.createElement('button');
+          cancelBtn.textContent = 'Cancel';
+          cancelBtn.className = 'btn';
+          cancelBtn.style.padding = '6px 8px';
+          cancelBtn.style.borderRadius = '8px';
+          cancelBtn.style.border = '1px solid rgba(255,255,255,.15)';
+          cancelBtn.style.background = 'transparent';
+          cancelBtn.style.color = 'var(--muted)';
+          // Create button wrapper
+          const buttonWrapper = document.createElement('div');
+          buttonWrapper.className = 'button-wrapper';
+          buttonWrapper.style.display = 'flex';
+          buttonWrapper.style.gap = '6px';
+          buttonWrapper.appendChild(editBtn);
+          buttonWrapper.appendChild(cancelBtn);
+          row.appendChild(buttonWrapper);
+
+          cancelBtn.addEventListener('click', () => {
+            exitEdit();
+          });
+        }
+
+        function exitEdit(updated) {
+          editing = false;
+          // If updated is provided, adjust u
+          if (updated && updated.username) {
+            u.username = updated.username;
+          }
+          // Restore view mode
+          userEl.textContent = u.username;
+          // Restore masked password view and passive toggle button
+          passContainer.innerHTML = '';
+          const pv = document.createElement('span');
+          pv.textContent = '********';
+          passContainer.appendChild(pv);
+          const idleToggle = document.createElement('button');
+          idleToggle.textContent = 'Show';
+          idleToggle.className = 'btn ghost';
+          idleToggle.style.padding = '4px 6px';
+          idleToggle.style.borderRadius = '6px';
+          idleToggle.style.border = '1px solid rgba(0,247,255,.15)';
+          idleToggle.style.background = 'transparent';
+          idleToggle.style.color = 'var(--muted)';
+          idleToggle.style.cursor = 'default';
+          idleToggle.disabled = true;
+          idleToggle.style.display = 'none'; // Hide in view mode
+          passContainer.appendChild(idleToggle);
+          // Remove any trailing buttons except the first three
+          const existingWrapper = row.querySelector('.button-wrapper');
+          if (existingWrapper) existingWrapper.remove();
+          editBtn.innerHTML = '✏️';
+          editBtn.title = 'Edit';
+          // Show delete button again when exiting edit mode
+          if (deleteBtn) deleteBtn.style.display = 'block';
+          // Re-attach only Edit and (if applicable) Delete buttons in view mode
+          if (isAdmin || u.username !== 'admin') {
+            row.appendChild(editBtn);
+          }
+          if (deleteBtn) row.appendChild(deleteBtn);
+        }
+
+        async function saveEdit() {
+          const username = inputs.uInput.value.trim();
+          const password = inputs.pInput.value.trim();
+          const msgEl = document.getElementById('usersMsg');
+          msgEl.textContent = '';
+          if (!username) {
+            msgEl.textContent = 'Username cannot be empty.';
+            msgEl.style.color = 'var(--danger)';
+            return;
+          }
+          try {
+            const res = await fetch('auth.php', {
+              method: 'POST',
+              credentials: 'same-origin',
+              headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+              body: new URLSearchParams({ action: 'update_user', id: String(u.id), username, password })
+            });
+            const data = await res.json();
+            if (data.success) {
+              msgEl.textContent = 'User updated.';
+              msgEl.style.color = '#7ffcff';
+              exitEdit({ username });
+              // Reload to re-apply ordering if username changed
+              loadUsers();
+            } else {
+              msgEl.textContent = data.message || 'Failed to update user.';
+              msgEl.style.color = 'var(--danger)';
+            }
+          } catch (e) {
+            const msgEl = document.getElementById('usersMsg');
+            msgEl.textContent = 'Network error.';
+            msgEl.style.color = 'var(--danger)';
+          }
+        }
+
+        editBtn.addEventListener('click', () => {
+          if (!editing) enterEdit(); else saveEdit();
+        });
+
+        return row;
+      }
+
+      // Add user button logic
+      document.getElementById('addUserBtn')?.addEventListener('click', () => {
+        const listEl = document.getElementById('usersList');
+        const msgEl = document.getElementById('usersMsg');
+        if (!listEl) return;
+        
+        // Clear any existing add user form
+        const existingForm = document.querySelector('.add-user-form');
+        if (existingForm) {
+          existingForm.remove();
+        }
+        
+        msgEl.textContent = '';
+
+        // Create an inline row for new user
+        const row = document.createElement('div');
+        row.className = 'add-user-form';
+        row.style.display = 'grid';
+        row.style.gridTemplateColumns = '48px 180px 200px auto auto';
+        row.style.alignItems = 'center';
+        row.style.gap = '8px';
+        row.style.padding = '8px 10px';
+        row.style.border = '1px solid rgba(255,255,255,.1)';
+        row.style.borderRadius = '8px';
+        row.style.background = 'rgba(255,255,255,0.03)';
+        row.style.marginTop = '8px';
+
+        const serialEl = document.createElement('div');
+        serialEl.textContent = (listEl.children.length + 1) + '.';
+        serialEl.style.color = 'var(--muted)';
+
+        const userWrap = document.createElement('div');
+        userWrap.style.maxWidth = '180px';
+        const uInput = document.createElement('input');
+        uInput.type = 'text';
+        uInput.placeholder = 'Username';
+        uInput.autocomplete = 'off';
+        uInput.value = ''; // Ensure empty
+        uInput.className = 'input-field';
+        uInput.style.padding = '8px 10px';
+        uInput.style.borderRadius = '8px';
+        uInput.style.border = '1px solid rgba(255,255,255,.15)';
+        uInput.style.background = 'rgba(255,255,255,.05)';
+        uInput.style.color = 'var(--text)';
+        uInput.style.width = '100%';
+        uInput.style.boxSizing = 'border-box';
+        userWrap.appendChild(uInput);
+
+        const headerWrap = document.createElement('div');
+        headerWrap.appendChild(serialEl);
+        headerWrap.appendChild(userWrap);
+        row.appendChild(headerWrap);
+
+        const passWrap = document.createElement('div');
+        passWrap.style.display = 'flex';
+        passWrap.style.alignItems = 'center';
+        passWrap.style.gap = '6px';
+        passWrap.style.maxWidth = '200px';
+        const pInput = document.createElement('input');
+        pInput.type = 'password';
+        pInput.placeholder = 'Password';
+        pInput.autocomplete = 'new-password';
+        pInput.name = 'new-password';
+        pInput.value = ''; // Ensure empty
+        pInput.className = 'password-field';
+        pInput.style.padding = '8px 10px';
+        pInput.style.borderRadius = '8px';
+        pInput.style.border = '1px solid rgba(255,255,255,.15)';
+        pInput.style.background = 'rgba(255,255,255,.05)';
+        pInput.style.color = 'var(--text)';
+        pInput.style.width = '100%';
+        pInput.style.boxSizing = 'border-box';
+        const pToggle = document.createElement('button');
+        pToggle.type = 'button';
+        pToggle.textContent = 'Show';
+        pToggle.className = 'btn ghost';
+        pToggle.style.padding = '4px 6px';
+        pToggle.style.borderRadius = '6px';
+        pToggle.style.border = '1px solid rgba(0,247,255,.15)';
+        pToggle.style.background = 'transparent';
+        pToggle.style.color = 'var(--muted)';
+        pToggle.style.cursor = 'pointer';
+        pToggle.style.fontSize = '14px';
+        pToggle.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (pInput.type === 'password') { pInput.type = 'text'; pToggle.textContent = 'Hide'; }
+          else { pInput.type = 'password'; pToggle.textContent = 'Show'; }
+        });
+        passWrap.appendChild(pInput);
+        passWrap.appendChild(pToggle);
+        row.appendChild(passWrap);
+
+        const saveBtn = document.createElement('button');
+        saveBtn.type = 'button';
+        saveBtn.textContent = 'Save';
+        saveBtn.className = 'btn primary';
+        saveBtn.style.padding = '6px 8px';
+        saveBtn.style.borderRadius = '8px';
+        saveBtn.style.border = '1px solid rgba(0,247,255,.25)';
+        saveBtn.style.background = 'transparent';
+        saveBtn.style.color = 'var(--accent)';
+
+        const cancelBtn = document.createElement('button');
+        cancelBtn.type = 'button';
+        cancelBtn.textContent = 'Cancel';
+        cancelBtn.className = 'btn';
+        cancelBtn.style.padding = '6px 8px';
+        cancelBtn.style.borderRadius = '8px';
+        cancelBtn.style.border = '1px solid rgba(255,255,255,.15)';
+        cancelBtn.style.background = 'transparent';
+        cancelBtn.style.color = 'var(--muted)';
+
+        const buttonWrapper = document.createElement('div');
+        buttonWrapper.style.display = 'flex';
+        buttonWrapper.style.gap = '6px';
+        buttonWrapper.appendChild(saveBtn);
+        buttonWrapper.appendChild(cancelBtn);
+        row.appendChild(buttonWrapper);
+
+        listEl.appendChild(row);
+        
+        // Focus the username field for better UX
+        uInput.focus();
+
+        cancelBtn.addEventListener('click', () => {
+          row.remove();
+        });
+
+        saveBtn.addEventListener('click', async () => {
+          const username = uInput.value.trim();
+          const password = pInput.value.trim();
+          if (!username || !password) {
+            msgEl.textContent = 'Username and password are required.';
+            msgEl.style.color = 'var(--danger)';
+            return;
+          }
+          if (password.length < 8) {
+            msgEl.textContent = 'Password must be at least 8 characters.';
+            msgEl.style.color = 'var(--danger)';
+            return;
+          }
+          try {
+            const res = await fetch('auth.php', {
+              method: 'POST',
+              credentials: 'same-origin',
+              headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+              body: new URLSearchParams({ action: 'add_user', username, password })
+            });
+            const data = await res.json();
+            if (data.success) {
+              msgEl.textContent = 'User added.';
+              msgEl.style.color = '#7ffcff';
+              loadUsers();
+            } else {
+              msgEl.textContent = data.message || 'Failed to add user.';
+              msgEl.style.color = 'var(--danger)';
+            }
+          } catch (e) {
+            msgEl.textContent = 'Network error.';
+            msgEl.style.color = 'var(--danger)';
+          }
+        });
+      });
+
+      // If Users tab is initially active, load users
+      const initialActive = document.querySelector('.tab-content.active');
+      if (initialActive && initialActive.id === 'users') {
+        loadUsers();
+      }
+    });
+  </script>
+</body>
+</html>

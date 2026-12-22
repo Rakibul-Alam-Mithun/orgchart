@@ -1,0 +1,61 @@
+# Prevent caching of HTML, CSS, and JS files to force conditional revalidation (Cache-Control: no-cache)
+# This ensures users always get the latest design, styling, and layout updates immediately.
+<IfModule mod_headers.c>
+    <FilesMatch "\.(html|htm|js|css)$">
+        Header set Cache-Control "no-cache, must-revalidate"
+    </FilesMatch>
+</IfModule>
+
+# Prevent directory listing
+Options -Indexes
+
+# Deny direct access to all .csv and .db files for security
+<FilesMatch "\.(csv|db)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order deny,allow
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# Serve index.php by default
+DirectoryIndex index.php index.html
+
+# Custom 404 page
+ErrorDocument 404 /404.html
+
+# Enable rewrite engine
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    
+    # Don't redirect these files/folders (support subdirectory hosting)
+    RewriteCond %{REQUEST_URI} !/login\.html$ [NC]
+    RewriteCond %{REQUEST_URI} !/index\.html$ [NC]
+    RewriteCond %{REQUEST_URI} !/orgchart\.html$ [NC]
+    RewriteCond %{REQUEST_URI} !/dashboard\.html$ [NC]
+    RewriteCond %{REQUEST_URI} !/data\.html$ [NC]
+    RewriteCond %{REQUEST_URI} !/map\.html$ [NC]
+    RewriteCond %{REQUEST_URI} !/navbar\.html$ [NC]
+    RewriteCond %{REQUEST_URI} !/profile\.html$ [NC]
+    RewriteCond %{REQUEST_URI} !/(auth|save_data|version|database)\.php$ [NC]
+    RewriteCond %{REQUEST_URI} !/setup\.php$ [NC]
+    RewriteCond %{REQUEST_URI} !/index\.php$ [NC]
+    RewriteCond %{REQUEST_URI} !/index2\.html$ [NC]
+    RewriteCond %{REQUEST_URI} !/setting\.html$ [NC]
+    RewriteCond %{REQUEST_URI} !/knowledge\.html$ [NC]
+    RewriteCond %{REQUEST_URI} !/feedback\.html$ [NC]
+    RewriteCond %{REQUEST_URI} !/404\.html$ [NC]
+    RewriteCond %{REQUEST_URI} !/images/.*$ [NC]
+    RewriteCond %{REQUEST_URI} !/style\.css$ [NC]
+    # Allow common static assets including CSV and JSON (version.json must be served directly)
+    RewriteCond %{REQUEST_URI} !\.(csv|json|css|js|png|jpg|jpeg|gif|ico|svg|woff|woff2|ttf|eot)$ [NC]
+    
+    # Only redirect if not already going to login or a directory (let DirectoryIndex handle "/…/")
+    RewriteCond %{REQUEST_URI} !/login\.html$ [NC]
+    RewriteCond %{REQUEST_URI} !.*/$ [NC]
+    
+    # Redirect to index.php and let it decide based on session
+    RewriteRule ^(.*)$ index.php [L]
+</IfModule>

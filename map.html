@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <link rel="prefetch" href="profile.html">
+  
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PZSG4NEJST"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-PZSG4NEJST');
+</script>
+
+  <meta charset="utf-8" />
+  <title>Bangladesh Interactive Map</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="icon" type="image/png" href="images/favicon.png" />
+  <script>
+    (function() {
+      const v = localStorage.getItem('style_css_version') || '';
+      const href = v ? `style.css?v=${v}` : 'style.css';
+      document.write('<link rel="stylesheet" id="mainStylesheet" href="' + href + '">');
+    })();
+  </script>
+  <noscript><link rel="stylesheet" href="style.css"></noscript>
+</head>
+<body class="map-page">
+  <script src="navbar.js?v=2"></script>
+
+  <div id="mapWrap">
+    <!-- Floating Minimalist Glass Toolbar -->
+    <div class="map-floating-bar">
+      <!-- Search Input with Auto-complete -->
+      <div class="map-search-wrap">
+        <svg class="map-search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="districtSearchInput" placeholder="Find district..." autocomplete="off" />
+        <button id="clearDistrictSearch" title="Clear Search" style="display:none;">&times;</button>
+        <div id="searchSuggestions" class="search-suggestions" style="display:none;"></div>
+      </div>
+
+      <!-- Division Select Dropdown -->
+      <div class="map-select-wrap">
+        <select id="divisionSelect" aria-label="Select Division">
+          <option value="ALL">All Divisions (64)</option>
+          <option value="Barishal">Barishal (6)</option>
+          <option value="Chattogram">Chattogram (11)</option>
+          <option value="Dhaka">Dhaka (13)</option>
+          <option value="Khulna">Khulna (10)</option>
+          <option value="Mymensingh">Mymensingh (4)</option>
+          <option value="Rajshahi">Rajshahi (8)</option>
+          <option value="Rangpur">Rangpur (8)</option>
+          <option value="Sylhet">Sylhet (4)</option>
+        </select>
+      </div>
+
+      <!-- District Direct Jump Dropdown -->
+      <div class="map-select-wrap">
+        <select id="districtSelect" aria-label="Select District">
+          <option value="">Jump to District...</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Main Map Viewport Container -->
+    <div class="map-viewport-container" id="mapViewportContainer">
+      <!-- Zoom / Navigation HUD Buttons -->
+      <div class="map-hud-controls">
+        <button class="map-hud-btn" id="mapZoomIn" title="Zoom In" aria-label="Zoom in">+</button>
+        <button class="map-hud-btn" id="mapZoomOut" title="Zoom Out" aria-label="Zoom out">−</button>
+        <button class="map-hud-btn" id="mapResetZoom" title="Reset View" aria-label="Reset view">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="1 4 1 10 7 10"></polyline>
+            <polyline points="23 20 23 14 17 14"></polyline>
+            <path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"></path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Vector Map SVG -->
+      <svg id="bangladeshMapSvg" viewBox="0 0 1000 1200" preserveAspectRatio="xMidYMid meet">
+        <defs>
+          <filter id="districtGlow" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="4" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+          <filter id="activeDistrictShadow" x="-20%" y="-20%" width="140%" height="140%">
+            <feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#00f7ff" flood-opacity="0.8" />
+          </filter>
+        </defs>
+        <g id="mapPanZoomLayer">
+          <!-- District Polygons -->
+          <g id="districtsGroup"></g>
+          <!-- Total Country Boundary Outline (Thicker Outer Border) -->
+          <path id="countryBorderPath" class="country-border-path" />
+          <!-- District Labels -->
+          <g id="labelsGroup"></g>
+        </g>
+      </svg>
+
+      <!-- District Inspector Sidebar Drawer -->
+      <div class="district-drawer" id="districtDrawer">
+        <div class="drawer-header">
+          <div class="drawer-title-wrap">
+            <span class="drawer-badge" id="drawerDivisionBadge">Division</span>
+            <h2 class="drawer-title" id="drawerDistrictName">District Name</h2>
+          </div>
+          <button class="drawer-close-btn" id="closeDrawerBtn" title="Close details">&times;</button>
+        </div>
+
+        <div class="drawer-content">
+          <div class="drawer-stats-grid">
+            <div class="stat-card">
+              <span class="stat-label">Division</span>
+              <span class="stat-val" id="statDivision">-</span>
+            </div>
+            <div class="stat-card stat-card-highlight">
+              <span class="stat-label">Users Count</span>
+              <span class="stat-val stat-val-users" id="statUserCount">0</span>
+            </div>
+          </div>
+
+          <!-- District Users List Section -->
+          <div class="drawer-users-section">
+            <div class="drawer-users-header">
+              <span class="drawer-users-title">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="9" cy="7" r="4"></circle>
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+                <span>Personnel List</span>
+              </span>
+              <span class="badge-count" id="drawerUserBadge">0</span>
+            </div>
+            <div class="drawer-users-list" id="drawerUsersList">
+              <div class="drawer-users-empty">No personnel registered in this district.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Choropleth Gradient Legend -->
+      <div class="map-legend" id="mapLegend">
+        <span class="legend-label">Least: <strong id="legendMinCount">0</strong></span>
+        <div class="legend-bar"></div>
+        <span class="legend-label high">Most: <strong id="legendMaxCount">0</strong></span>
+      </div>
+    </div>
+  </div>
+
+  <div id="mapTooltip" class="map-tooltip" style="display:none;"></div>
+
+  <!-- Hidden helper elements for app.js integration -->
+  <div class="hud" id="hud" style="display: none;"></div>
+  <div class="ui" aria-hidden="true" style="display: none;"></div>
+  <div id="saveNotification" class="notification" style="display: none;">&#10003; Success</div>
+
+  <script>
+    // Dynamically load app.js, bangladesh_districts_data.js, and map.js immediately from cached asset versions
+    (async function(){
+      function loadScript(src) {
+        return new Promise((resolve, reject) => {
+          const s = document.createElement('script');
+          s.src = src;
+          s.onload = resolve;
+          s.onerror = reject;
+          document.body.appendChild(s);
+        });
+      }
+      try {
+        let appV = (typeof window.__getCachedAssetVersion === 'function') ? window.__getCachedAssetVersion('app_js') : '';
+        let dataV = (typeof window.__getCachedAssetVersion === 'function') ? window.__getCachedAssetVersion('districts_data_js') : '';
+        let mapV = (typeof window.__getCachedAssetVersion === 'function') ? window.__getCachedAssetVersion('map_js') : '';
+        if (!appV || !dataV || !mapV) {
+          const versions = (typeof window.__getVersionData === 'function')
+            ? await window.__getVersionData()
+            : await fetch('version.php', { cache: 'no-store' }).then(r => r.json()).then(j => j.versions);
+          appV = (versions && versions.app_js) ? String(versions.app_js) : appV;
+          dataV = (versions && versions.districts_data_js) ? String(versions.districts_data_js) : dataV;
+          mapV = (versions && versions.map_js) ? String(versions.map_js) : mapV;
+        }
+        try { await loadScript(appV ? `app.js?v=${appV}` : 'app.js'); } catch(_){}
+        await loadScript(dataV ? 'bangladesh_districts_data.js?v=' + dataV : 'bangladesh_districts_data.js');
+        await loadScript(mapV ? 'map.js?v=' + mapV : 'map.js');
+      } catch (_e) {
+        try { await loadScript('app.js'); } catch(_){}
+        await loadScript('bangladesh_districts_data.js');
+        await loadScript('map.js');
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <link rel="prefetch" href="profile.html">
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PZSG4NEJST"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-PZSG4NEJST');
+</script>
+
+  <meta charset="utf-8" />
+  <title>Dashboard</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="icon" type="image/png" href="images/favicon.png" />
+  <link rel="stylesheet" id="mainStylesheet" href="style.css" />
+  <script>
+    (function() {
+      try {
+        const v = localStorage.getItem('style_css_version') || '';
+        const link = document.getElementById('mainStylesheet');
+        if (v && link) {
+          link.href = 'style.css?v=' + encodeURIComponent(v);
+        }
+      } catch (_) {}
+    })();
+  </script>
+</head>
+<body class="dashboard-page">
+  <script src="navbar.js?v=2"></script>
+
+  <div id="dashboardWrap" style="display: block;">
+    <div class="dashboard-container">
+      <!-- Slim Top Command Bar: Center-Aligned Instant Global Search + Inline Filter Dropdown -->
+      <div id="dashboard-command-bar" class="dashboard-command-bar col-span-full">
+        <div class="dashboard-global-search-wrap" id="dashboard-global-search-wrap">
+          <svg class="dashboard-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            type="text"
+            id="dashboard-global-search"
+            class="dashboard-global-search-input"
+            placeholder="Quick search name, army no, rank, posting, course, remark... (Press /)"
+            autocomplete="off"
+            spellcheck="false"
+            aria-label="Global dashboard search"
+          />
+          <div class="dashboard-search-right-controls">
+            <button type="button" id="dashboard-global-search-clear" class="dashboard-search-clear-btn" title="Clear search (Esc)" style="display: none;">&times;</button>
+            <button type="button" id="dashboard-filter-btn" class="dashboard-search-filter-btn" title="Quick Filters" aria-haspopup="true" aria-expanded="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+              </svg>
+              <span id="dashboard-filter-active-dot" class="dashboard-filter-active-dot" style="display: none;"></span>
+            </button>
+          </div>
+          <div id="dashboard-alert-strip" class="dashboard-filter-dropdown" role="menu" aria-label="Quick Filters" style="display: none;"></div>
+          <div id="dashboard-search-suggestions" class="dashboard-search-suggestions" role="listbox" aria-label="Matching categories" style="display: none;"></div>
+        </div>
+      </div>
+
+      <!-- Top Charts Container: 5 Interactive Donut Charts -->
+      <div id="demographics-chart-content" class="dashboard-top-charts-wrapper"></div>
+
+      <!-- List Card (Consolidated: 1 Category Select + 1 Searchable Combobox + 1 List Area) -->
+      <div class="list-box-container dashboard-card-wrapper">
+        <div class="list-box dashboard-card">
+          <div class="dashboard-card-header-bar">
+            <div class="dashboard-card-header-spacer"></div>
+            <div class="list-box-header dashboard-card-header">
+              <span>LIST</span>
+              <span id="list-count-badge" class="dashboard-count-badge" style="display:none;">0</span>
+            </div>
+            <div class="dashboard-header-actions">
+              <button type="button" id="btn-list-copy" class="dashboard-icon-action" title="Copy list to clipboard">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              </button>
+              <button type="button" id="btn-list-open-data" class="dashboard-icon-action" title="Open filtered view in Data Table">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="list-box-controls dashboard-card-controls">
+            <select id="list-select" class="list-box-first-dropdown dashboard-card-select" aria-label="Filter category">
+              <option value="All">All Personnel</option>
+              <option value="Unit">Unit / Posting</option>
+              <option value="Course" selected>Course</option>
+              <option value="Cadre">Cadre</option>
+              <option value="Specialist">Specialist</option>
+              <option value="Drivers">Drivers</option>
+              <option value="TAV/TBV">TAV/TBV</option>
+              <option value="Cook">Cook</option>
+              <option value="Rank">Rank</option>
+              <option value="Arms">Arms</option>
+              <option value="Gender">Gender</option>
+              <option value="Religion">Religion</option>
+              <option value="Blood Gp">Blood Gp</option>
+              <option value="District">District</option>
+              <option value="Marital Status">Marital Status</option>
+              <option value="Med Cat">Med Cat</option>
+            </select>
+
+            <div id="list-combobox-wrap" class="dashboard-combobox-wrap">
+              <input
+                type="text"
+                id="list-value-input"
+                class="dashboard-combobox-input dashboard-card-select"
+                placeholder="Choose or type..."
+                autocomplete="off"
+                spellcheck="false"
+                aria-label="Filter value"
+              />
+              <button type="button" id="list-value-toggle" class="dashboard-combobox-caret" tabindex="-1" aria-label="Toggle options">&#9662;</button>
+              <div id="list-value-menu" class="dashboard-combobox-menu" role="listbox" style="display:none;"></div>
+            </div>
+          </div>
+
+          <div id="list-active-filters" class="dashboard-active-filters" style="display:none;"></div>
+          <div id="list-content-area" class="list-box-list-content dashboard-card-content"></div>
+        </div>
+      </div>
+
+      <!-- State Card -->
+      <div class="state-box-container dashboard-card-wrapper">
+        <div class="state-box dashboard-card">
+          <div class="dashboard-card-header-bar">
+            <div class="dashboard-card-header-spacer"></div>
+            <div class="state-box-header dashboard-card-header">
+              <span>STATE</span>
+              <span id="state-count-badge" class="dashboard-count-badge" style="display:none;">0</span>
+            </div>
+            <div class="dashboard-header-actions">
+              <button type="button" id="btn-state-expand-toggle" class="dashboard-icon-action" title="Expand / Collapse All" style="display:none;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="7 11 12 6 17 11"></polyline><polyline points="7 18 12 13 17 18"></polyline></svg>
+              </button>
+              <button type="button" id="btn-state-sort-toggle" class="dashboard-icon-action dashboard-sort-btn" title="Toggle sort order (Count / A-Z)" style="display:none;">A-Z</button>
+              <button type="button" id="btn-state-copy" class="dashboard-icon-action" title="Copy state breakdown to clipboard">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="state-box-controls dashboard-card-controls">
+            <label for="state-select">Select :</label>
+            <select id="state-select" class="state-box-select dashboard-card-select">
+              <option value="Parade State" selected>Parade State</option>
+              <option value="Course State">Course State</option>
+              <option value="Cadre State">Cadre State</option>
+              <option value="Specialist State">Specialist State</option>
+              <option value="Dvr State">Dvr State</option>
+              <option value="TAV/TBV State">TAV/TBV State</option>
+              <option value="Cook State">Cook State</option>
+              <option value="Rank State">Rank State</option>
+              <option value="Arms State">Arms State</option>
+              <option value="Gender State">Gender State</option>
+              <option value="Religion State">Religion State</option>
+              <option value="Blood Gp State">Blood Gp State</option>
+              <option value="District State">District State</option>
+              <option value="Marital Status State">Marital Status State</option>
+              <option value="Med Cat State">Med Cat State</option>
+            </select>
+          </div>
+          <div id="list-box-content" class="state-box-list-content dashboard-card-content"></div>
+        </div>
+      </div>
+
+      <!-- Remarks Card -->
+      <div class="right-box-container dashboard-card-wrapper">
+        <div class="remarks-box dashboard-card">
+          <div class="dashboard-card-header-bar">
+            <div class="dashboard-card-header-spacer"></div>
+            <div class="remarks-box-header dashboard-card-header">
+              <span>REMARKS</span>
+              <span id="remarks-count-badge" class="dashboard-count-badge" style="display:none;">0</span>
+            </div>
+            <div class="dashboard-header-actions">
+              <button type="button" id="btn-remark-add" class="dashboard-icon-action dashboard-add-remark-btn" title="Quick add or update a remark">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="remarks-filter-bar">
+            <input
+              type="text"
+              id="remarks-search-input"
+              class="remarks-search-input"
+              placeholder="Filter remarks..."
+              autocomplete="off"
+              spellcheck="false"
+              aria-label="Filter remarks"
+            />
+            <div class="remarks-time-chips" role="group" aria-label="Filter remarks by time">
+              <button type="button" class="remarks-time-chip is-active" data-range="all">All</button>
+              <button type="button" class="remarks-time-chip" data-range="24h">24h</button>
+              <button type="button" class="remarks-time-chip" data-range="7d">7d</button>
+            </div>
+          </div>
+          <div id="remarks-box-content" class="remarks-box-list-content dashboard-card-content"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Add/Edit Remark Modal (Responsive: Desktop Split / Tablet Split / Mobile Full-Screen) -->
+  <div id="quickRemarkModal" class="dashboard-modal-backdrop" style="display:none;" aria-hidden="true">
+    <div id="quickRemarkPanel" class="dashboard-modal-panel qr-workspace" role="dialog" aria-modal="true" aria-labelledby="quickRemarkModalTitle">
+      <div class="dashboard-modal-header">
+        <div class="qr-header-title-wrap">
+          <h3 id="quickRemarkModalTitle">Add / Update Remark</h3>
+          <span id="quickRemarkDirCount" class="dashboard-count-badge" style="display:none;">0</span>
+        </div>
+        <button type="button" id="quickRemarkCloseBtn" class="dashboard-modal-close" aria-label="Close">&times;</button>
+      </div>
+
+      <div class="qr-body-grid">
+        <!-- Left Pane: Live Searchable Personnel Directory -->
+        <div id="quickRemarkPersonPickerWrap" class="qr-picker-pane">
+          <div class="qr-picker-controls">
+            <div class="qr-search-input-wrap">
+              <svg class="qr-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input type="text" id="quickRemarkPersonSearch" class="qr-search-input" placeholder="Search name, army no, rank, unit..." autocomplete="off" spellcheck="false" />
+            </div>
+            <div class="qr-filter-chips" role="group" aria-label="Filter personnel">
+              <button type="button" class="qr-filter-chip is-active" data-qr-filter="all">All</button>
+              <button type="button" class="qr-filter-chip" data-qr-filter="has_remark">With Remark</button>
+            </div>
+          </div>
+          <div id="quickRemarkPersonList" class="qr-person-list" role="listbox" aria-label="Personnel list"></div>
+        </div>
+
+        <!-- Right Pane: Full-Height Remark Editor -->
+        <div class="qr-editor-pane">
+          <div id="quickRemarkSelectedBanner" class="qr-selected-banner">
+            <div class="qr-empty-selection">Select a person to add or edit their remark.</div>
+          </div>
+
+          <div class="qr-editor-toolbar">
+            <label for="quickRemarkTextarea" class="qr-editor-label">Remark</label>
+            <div class="qr-editor-tools">
+              <button type="button" id="quickRemarkInsertDateBtn" class="qr-tool-btn" title="Insert today's date">+ Date</button>
+              <button type="button" id="quickRemarkClearTextBtn" class="qr-tool-btn qr-tool-danger" title="Clear remark text">Clear</button>
+              <span id="quickRemarkCharCount" class="qr-char-count">0 chars</span>
+            </div>
+          </div>
+
+          <textarea id="quickRemarkTextarea" class="qr-textarea" placeholder="Type remark... (leave empty and save to remove existing remark)"></textarea>
+        </div>
+      </div>
+
+      <div class="dashboard-modal-footer qr-footer">
+        <span class="qr-shortcut-hint">Tip: Press Ctrl + Enter to save</span>
+        <div class="qr-footer-actions">
+          <button type="button" id="quickRemarkCancelBtn" class="dashboard-modal-btn secondary">Cancel</button>
+          <button type="button" id="quickRemarkSaveBtn" class="dashboard-modal-btn primary">Save Remark</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Touch Quick Preview Sheet -->
+  <div id="dashboardMobileSheet" class="dashboard-sheet-backdrop" style="display:none;" aria-hidden="true">
+    <div class="dashboard-sheet-panel" role="dialog" aria-modal="true">
+      <div class="dashboard-sheet-handle"></div>
+      <div id="dashboardMobileSheetBody"></div>
+    </div>
+  </div>
+
+  <div class="hud" id="hud" style="display: none;"></div>
+  <div class="ui" aria-hidden="true"></div>
+  <div id="customTooltip" style="position: absolute; display: none; background-color: #333; color: #fff; padding: 5px 8px; border-radius: 4px; font-size: 12px; pointer-events: none; z-index: 1000;"></div>
+  <div id="saveNotification" class="notification">&#10003; Success</div>
+
+  <script src="confirm_dialog.js" defer></script>
+  <script>
+    // Dynamically load app.js and dashboard.js immediately from cached asset versions (parallel preload, ordered execution)
+    (async function(){
+      function loadScript(src) {
+        return new Promise((resolve, reject) => {
+          const s = document.createElement('script');
+          s.src = src;
+          s.async = false;
+          s.onload = resolve;
+          s.onerror = reject;
+          document.body.appendChild(s);
+        });
+      }
+      try {
+        let appV = (typeof window.__getCachedAssetVersion === 'function') ? window.__getCachedAssetVersion('app_js') : '';
+        let dashboardV = (typeof window.__getCachedAssetVersion === 'function') ? window.__getCachedAssetVersion('dashboard_js') : '';
+        if (!appV || !dashboardV) {
+          const versions = (typeof window.__getVersionData === 'function')
+            ? await window.__getVersionData()
+            : await fetch('version.php', { cache: 'no-store' }).then(r => r.json()).then(j => j.versions);
+          appV = (versions && versions.app_js) ? String(versions.app_js) : appV;
+          dashboardV = (versions && versions.dashboard_js) ? String(versions.dashboard_js) : dashboardV;
+        }
+        const appSrc = appV ? `app.js?v=${appV}` : 'app.js';
+        const dashSrc = dashboardV ? `dashboard.js?v=${dashboardV}` : 'dashboard.js';
+        // Kick off both requests immediately with async=false so browser downloads in parallel and executes in order
+        await Promise.all([loadScript(appSrc), loadScript(dashSrc)]);
+      } catch (_e) {
+        await Promise.all([loadScript('app.js'), loadScript('dashboard.js')]);
+      }
+    })();
+  </script>
+</body>
+</html>

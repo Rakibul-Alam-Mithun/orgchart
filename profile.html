@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en" class="profile-page">
+<head>
+  <meta charset="utf-8" />
+  <title>User Profile</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="icon" type="image/png" href="images/favicon.png" />
+  <script>
+    (function() {
+      const v = localStorage.getItem('style_css_version') || '';
+      const href = v ? `style.css?v=${v}` : 'style.css';
+      document.write('<link rel="stylesheet" id="mainStylesheet" href="' + href + '">');
+    })();
+  </script>
+  <noscript><link rel="stylesheet" href="style.css"></noscript>
+</head>
+  <body class="profile-page">
+  <script src="navbar.js?v=2"></script>
+
+  <!-- overlay -->
+  <div id="overlay" aria-hidden="true">
+    <div class="overlay-inner" role="dialog" aria-modal="true">
+      <div class="profile-header">
+        <div class="profile-avatar-section">
+          <div class="avatar-container">
+            <img id="ovPhoto" class="avatar" alt="Profile photo" src="" />
+            <input type="file" id="ovPhotoInput" class="detail-input" accept=".jpg,.jpeg,.png,.heic,.heif,.webp,.dng,.cr2,.nef,.arw,.raf" style="display:none;">
+            <div id="photoUploadPreview" class="photo-preview" style="display:none;">
+              <span id="photoFileName"></span>
+              <button type="button" id="removePhotoBtn" class="remove-photo-btn">×</button>
+            </div>
+          </div>
+          <img id="ovRankBadge" class="rank-badge" alt="Rank badge" style="display:none;" />
+          <div class="profile-name-section">
+            <h1 id="ovName" class="profile-name"></h1>
+            <div class="profile-rank-appt">
+              <span id="ovRank" class="profile-rank"></span>
+              <span id="ovAppt" class="profile-appt"></span>
+              <span id="ovApptIcon" class="profile-appt-icon"></span>
+              <button type="button" id="commitmentCalendarBtn" class="commitment-cal-btn" title="Open My Commitments">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                <span>My Commitments</span>
+              </button>
+              <button id="deleteUserBtn" class="delete-user-btn" style="display:none;">Delete User</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="profile-content">
+        <!-- Personal Data Section -->
+        <div class="data-section">
+          <div class="section-header">
+            <div class="section-icon">👤</div>
+            <h3>Personal Data</h3>
+          </div>
+          <div class="section-content" id="personalData">
+            <div class="detail-box" data-key="ManagerID"><span class="detail-label">Commander</span><span class="detail-value"></span><input class="detail-input"></div>
+            <div class="detail-box" data-key="Army No"><span class="detail-label">Army No</span><span class="detail-value"></span><input class="detail-input" placeholder="BA-xx, BJO-xx, 12345"></div>
+            <div class="detail-box" data-key="Course/Batch"><span class="detail-label">Course/Batch</span><span class="detail-value"></span><input class="detail-input" placeholder="66 BMA, 2017/1 etc"></div>
+            <div class="detail-box" data-key="Date of Birth"><span class="detail-label">Age</span><span class="detail-value"></span><input class="detail-input" placeholder="DD-MM-YYYY"></div>
+            <div class="detail-box" data-key="Gender"><span class="detail-label">Gender</span><span class="detail-value"></span><input class="detail-input" placeholder="Male, Female etc"></div>
+            <div class="detail-box" data-key="Religion"><span class="detail-label">Religion</span><span class="detail-value"></span><input class="detail-input" placeholder="Islam, Hindu etc"></div>
+            <div class="detail-box" data-key="Marital Status"><span class="detail-label">Marital Status</span><span class="detail-value"></span><input class="detail-input"></div>
+            <div class="detail-box" data-key="Children"><span class="detail-label">Children</span><span class="detail-value"></span><input class="detail-input" placeholder="1xSon, 2xDaughter"></div>
+            <div class="detail-box" data-key="Blood Gp"><span class="detail-label">Blood Group</span><span class="detail-value"></span><input class="detail-input"></div>
+            <div class="detail-box" data-key="Pers Mobile"><span class="detail-label">Personal Mobile</span><span class="detail-value"></span><input class="detail-input" placeholder="01xxxxxxxx"></div>
+            <div class="detail-box" data-key="Family Mobile"><span class="detail-label">Family Mobile</span><span class="detail-value"></span><input class="detail-input" placeholder="01xxxxxxxx"></div>
+            <div class="detail-box" data-key="Email"><span class="detail-label">Email</span><span class="detail-value"></span><input class="detail-input" placeholder="name@gmail.com"></div>
+            <div class="detail-box detail-box-readonly leave-link-row" id="profileLeaveBox" data-key="Last Leave" role="button" tabindex="0" title="Click to view full leave history"><span class="detail-label">Leave</span><span class="detail-value" id="profileLastLeaveValue"></span></div>
+            <div class="detail-box detail-box-readonly leave-link-row" id="profileLeaveDaysPassedBox" data-key="Leave Days Passed" role="button" tabindex="0" title="Click to view full leave history"><span class="detail-label">Days Passed</span><span class="detail-value" id="profileLeaveDaysPassedValue"></span></div>
+          </div>
+        </div>
+
+        <!-- Official Data Section -->
+        <div class="data-section">
+          <div class="section-header">
+            <div class="section-icon">🎖️</div>
+            <h3>Official Data</h3>
+          </div>
+          <div class="section-content" id="officialData">
+            <div class="detail-box" data-key="Rank"><span class="detail-label">Rank</span><span class="detail-value"></span><input class="detail-input"></div>
+            <div class="detail-box" data-key="Appt"><span class="detail-label">Appt (TO&amp;E)</span><span class="detail-value"></span><input class="detail-input" placeholder="Pl 1 Comd, Sec 2IC etc"></div>
+            <div class="detail-box" data-key="Unit Appt"><span class="detail-label">Unit Appt</span><span class="detail-value"></span><input class="detail-input" placeholder="Unit appointment"></div>
+            <div class="detail-box" data-key="Prev Unit"><span class="detail-label">Previous Unit</span><span class="detail-value"></span><input class="detail-input"></div>
+            <div class="detail-box" data-key="Arms"><span class="detail-label">Arms/Services</span><span class="detail-value"></span><input class="detail-input"></div>
+            <div class="detail-box" data-key="Joined Army"><span class="detail-label">Svc Length</span><span class="detail-value"></span><input class="detail-input" placeholder="DD-MM-YYYY"></div>
+            <div class="detail-box" data-key="Retd Dt"><span class="detail-label">Svc Left</span><span class="detail-value"></span><input class="detail-input" placeholder="DD-MM-YYYY"></div>
+            <div class="detail-box" data-key="Posting"><span class="detail-label">Posting</span><span class="detail-value"></span><input class="detail-input"></div>
+            <div class="detail-box" data-key="Qual"><span class="detail-label">Qualification</span><span class="detail-value"></span><input class="detail-input"></div>
+            <div class="detail-box" data-key="Course"><span class="detail-label">Course</span><span class="detail-value"></span><input class="detail-input"></div>
+            <div class="detail-box" data-key="Cadre"><span class="detail-label">Cadre</span><span class="detail-value"></span><input class="detail-input"></div>
+            <div class="detail-box" data-key="Specialist"><span class="detail-label">Specialist</span><span class="detail-value"></span><input class="detail-input"></div>
+            <div class="detail-box" data-key="RelationType"><span class="detail-label">Posting Type</span><span class="detail-value"></span>
+              <select class="detail-input">
+                <option value="undercommand">Under Command</option>
+                <option value="staff">Staff</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Other Data Section -->
+        <div class="data-section">
+          <div class="section-header">
+            <div class="section-icon">📋</div>
+            <h3>Other Data</h3>
+          </div>
+          <div class="section-content" id="otherData">
+            <div class="detail-box" data-key="Dist"><span class="detail-label">District</span><span class="detail-value"></span><input class="detail-input"></div>
+            <div class="detail-box" data-key="House"><span class="detail-label">House</span><span class="detail-value"></span><input class="detail-input"></div>
+            <div class="detail-box" data-key="IPFT"><span class="detail-label">IPFT</span><span class="detail-value"></span><input class="detail-input"></div>
+            <div class="detail-box" data-key="RET"><span class="detail-label">RET</span><span class="detail-value"></span><input class="detail-input"></div>
+            <div class="detail-box" data-key="Med"><span class="detail-label">Medical</span><span class="detail-value"></span><input class="detail-input"></div>
+            <div class="detail-box" data-key="Med Cat"><span class="detail-label">Medical Cat</span><span class="detail-value"></span><input class="detail-input"></div>
+            <div class="detail-box" data-key="Passport No"><span class="detail-label">Passport No</span><span class="detail-value"></span><input class="detail-input"></div>
+            <div class="detail-box" data-key="Flt No"><span class="detail-label">Flight No</span><span class="detail-value"></span><input class="detail-input"></div>
+            <div class="detail-box" data-key="Punishment"><span class="detail-label">Punishment</span><span class="detail-value"></span><input class="detail-input" placeholder="Punishment details"></div>
+          </div>
+        </div>
+
+        <!-- Remarks Section -->
+        <div class="data-section">
+          <div class="section-header">
+            <div class="section-icon">💬</div>
+            <h3>Remarks</h3>
+          </div>
+          <div class="section-content" id="remarksData">
+            <div class="detail-box rmk-box" data-key="Rmk">
+              <span class="detail-value rmk-value"></span>
+              <textarea class="detail-input rmk-input" style="display:none;" rows="4"></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Dedicated In-Page Leave History View (replaces main profile content, not an overlay) -->
+      <div id="profileLeaveHistoryView" class="lh-view" style="display:none;">
+        <div class="lh-topbar">
+          <button type="button" id="lhBackBtn" class="lh-back-btn" title="Back to Profile">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            <span>Back</span>
+          </button>
+          <div class="lh-heading">
+            <h2 class="lh-title">Leave History</h2>
+            <div id="lhPersonSubtitle" class="lh-subtitle"></div>
+          </div>
+          <div id="lhTotalBadge" class="lh-total-badge">0 days</div>
+          <button type="button" id="lhAddLeaveBtn" class="lh-add-btn" title="Add new leave record">
+            <span>+ Add Leave</span>
+          </button>
+        </div>
+
+        <div class="lh-filter-bar">
+          <div class="lh-filter-group">
+            <label for="lhYearFilter" class="lh-filter-label">Year</label>
+            <select id="lhYearFilter" class="lh-select">
+              <option value="all">All Years</option>
+            </select>
+          </div>
+          <div class="lh-filter-group">
+            <label for="lhTypeFilter" class="lh-filter-label">Leave Type</label>
+            <select id="lhTypeFilter" class="lh-select">
+              <option value="all">All Types</option>
+            </select>
+          </div>
+          <button type="button" id="lhClearFiltersBtn" class="lh-clear-btn" style="display:none;">Clear</button>
+          <div id="lhFilterStatus" class="lh-filter-status"></div>
+        </div>
+
+        <div class="lh-summary-grid">
+          <div class="lh-card">
+            <div class="lh-card-header">
+              <span class="lh-card-title">Year-wise Summary</span>
+              <span class="lh-card-hint">Click a year to filter</span>
+            </div>
+            <div id="lhYearSummary" class="lh-summary-list"></div>
+          </div>
+
+          <div class="lh-card">
+            <div class="lh-card-header">
+              <span class="lh-card-title">Category-wise Summary</span>
+              <span id="lhCatSummaryScope" class="lh-card-hint">All years</span>
+            </div>
+            <div id="lhCategorySummary" class="lh-summary-list"></div>
+          </div>
+        </div>
+
+        <div class="lh-card lh-records-card">
+          <div class="lh-card-header">
+            <span class="lh-card-title">Leave Records</span>
+            <span id="lhRecordsCount" class="lh-card-hint">0 records</span>
+          </div>
+          <div id="lhRecordsList" class="lh-records-list"></div>
+        </div>
+
+        <div id="lhUpcomingCard" class="lh-card lh-upcoming-card" style="display:none;">
+          <div class="lh-card-header">
+            <span class="lh-card-title">Upcoming Leave</span>
+            <span id="lhUpcomingCount" class="lh-card-hint">0 records</span>
+          </div>
+          <div id="lhUpcomingList" class="lh-records-list"></div>
+        </div>
+      </div>
+
+      <!-- Add / Edit Leave Record Modal (synced with Calendar commitments) -->
+      <div id="lhEditModal" class="lh-modal-backdrop" style="display:none;" aria-hidden="true">
+        <div class="lh-modal" role="dialog" aria-modal="true" aria-labelledby="lhEditModalTitle">
+          <div class="lh-modal-header">
+            <h3 id="lhEditModalTitle" class="lh-modal-title">Add Leave</h3>
+            <button type="button" id="lhEditCloseBtn" class="lh-modal-close" aria-label="Close">&times;</button>
+          </div>
+          <form id="lhEditForm" class="lh-modal-body">
+            <input type="hidden" id="lhEditId" value="" />
+            <div class="lh-form-row">
+              <label for="lhEditType" class="lh-form-label">Leave Type</label>
+              <select id="lhEditType" class="lh-form-input" required>
+                <option value="P Lve">P Lve</option>
+                <option value="C Lve">C Lve</option>
+                <option value="Weekend">Weekend</option>
+                <option value="R Lve">R Lve</option>
+                <option value="Joining Lve">Joining Lve</option>
+              </select>
+            </div>
+            <div class="lh-form-row">
+              <label for="lhEditTitle" class="lh-form-label">Title</label>
+              <input type="text" id="lhEditTitle" class="lh-form-input" placeholder="e.g. 10 Days PL" autocomplete="off" />
+            </div>
+            <div class="lh-form-grid">
+              <div class="lh-form-row lh-date-box" id="lhStartDateBox">
+                <label class="lh-form-label">Start Date</label>
+                <input type="text" id="lhEditStart" class="detail-input" style="display:none;" />
+              </div>
+              <div class="lh-form-row lh-date-box" id="lhEndDateBox">
+                <label class="lh-form-label">End Date</label>
+                <input type="text" id="lhEditEnd" class="detail-input" style="display:none;" />
+              </div>
+            </div>
+            <div class="lh-form-row">
+              <label for="lhEditNotes" class="lh-form-label">Notes</label>
+              <textarea id="lhEditNotes" class="lh-form-input" rows="2" placeholder="Optional notes..."></textarea>
+            </div>
+            <div class="lh-modal-footer">
+              <button type="button" id="lhEditDeleteBtn" class="lh-btn danger" style="display:none;">Delete</button>
+              <div class="lh-modal-footer-right">
+                <button type="button" id="lhEditCancelBtn" class="lh-btn secondary">Cancel</button>
+                <button type="submit" id="lhEditSaveBtn" class="lh-btn primary">Save</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Floating Action Buttons -->
+    <button class="floating-btn floating-close" id="closeOverlay" title="Close Profile">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+        <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </button>
+    
+    <button class="floating-btn floating-edit" id="editPersonBtn" title="Edit Profile">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <path d="m18.5 2.5 3 3L12 15l-4 1 1-4 9.5-9.5z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </button>
+    
+    <button class="floating-btn floating-save" id="savePersonBtn" style="display:none;" title="Save Changes">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+        <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <polyline points="17,21 17,13 7,13 7,21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <polyline points="7,3 7,8 15,8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </button>
+    
+    <button class="floating-btn floating-cancel" id="cancelEditBtn" style="display:none;" title="Cancel Changes">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+        <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </div>
+
+  <div class="hud" id="hud" style="display: none;"></div>
+  <div class="ui" aria-hidden="true"></div>
+
+  <div id="customTooltip" style="position: absolute; display: none; background-color: #333; color: #fff; padding: 5px 8px; border-radius: 4px; font-size: 12px; pointer-events: none; z-index: 1000;"></div>
+
+  <div id="saveNotification" class="notification">&#10003; Success</div>
+
+  <!-- Cropping Modal (hidden by default) -->
+  <div id="cropperModal" style="display:none; position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 10000; align-items: center; justify-content: center;">
+    <div style="background: #1e2337; padding: 16px; border-radius: 8px; width: min(90vw, 600px); max-height: 90vh; display: flex; flex-direction: column; gap: 12px;">
+      <div style="font-weight: 600; color: #cfe9ff; text-align: center;">Crop Profile Photo</div>
+      <div style="flex:1; min-height: 300px; max-height: 60vh; overflow: hidden;">
+        <img id="cropperImage" alt="Crop source" style="max-width: 100%; display:block;">
+      </div>
+      <div id="cropperRotateRow" style="display:flex; gap: 12px; justify-content: center; align-items: center;">
+        <button type="button" id="cropperRotateLeftBtn" class="btn" style="background:#0f1424; color:#cfe9ff; border:1px solid #2a3353; padding: 6px 14px; border-radius: 6px; cursor: pointer;">⟲ Rotate</button>
+        <button type="button" id="cropperRotateRightBtn" class="btn" style="background:#0f1424; color:#cfe9ff; border:1px solid #2a3353; padding: 6px 14px; border-radius: 6px; cursor: pointer;">Rotate ⟳</button>
+      </div>
+      <div style="display:flex; gap: 12px; justify-content: center; align-items: center;">
+        <button id="cropperCancelBtn" class="btn" style="background:#ff4d4f;color:#fff;border:none;">Discard</button>
+        <button id="cropperConfirmBtn" class="btn" style="background:#27c93f;color:#0b1220;border:none;">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Upload Progress Modal -->
+  <div id="uploadProgressModal" style="display:none; position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 10000; align-items: center; justify-content: center;">
+    <div style="background:#1e2337; padding: 16px; border-radius: 8px; width: min(90vw, 420px); display:flex; flex-direction:column; gap:12px;">
+      <div id="uploadProgressTitle" style="font-weight:600; color:#cfe9ff;">Uploading Photo…</div>
+      <div style="height: 12px; background:#0f1424; border-radius: 6px; overflow:hidden;">
+        <div id="uploadProgressBar" style="height:100%; width:0%; background: linear-gradient(90deg,#1aa1b2,#7ffcff); transition: width .15s ease;"></div>
+      </div>
+      <div id="uploadProgressText" style="font-size:12px; color:#93b5d3; text-align:right;">0%</div>
+    </div>
+  </div>
+
+  <!-- Photo View Modal (large view) -->
+  <div id="photoViewModal" style="display:none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 10001; align-items: center; justify-content: center;">
+    <div id="photoViewInner" style="position: relative; max-width: 90vw; max-height: 90vh;">
+      <button id="photoViewCloseBtn" aria-label="Close" style="position:absolute; top:-12px; right:-12px; background:#ff4d4f; color:#fff; border:none; width:32px; height:32px; border-radius:50%; box-shadow:0 2px 8px rgba(0,0,0,0.5); cursor:pointer;">×</button>
+      <img id="photoViewImage" alt="Profile photo" style="max-width: 90vw; max-height: 82vh; display:block; border-radius:8px; margin-bottom: 10px;" />
+      <div style="display:flex; justify-content:center; align-items:center; gap:10px;">
+        <button id="photoDeleteBtn" class="btn" style="background:#ff4d4f; color:#fff; border:none; padding:8px 12px; border-radius:6px; cursor:pointer;">Delete Photo</button>
+        <button id="photoEditBtn" class="btn" style="background:#1aa1b2; color:#0b1220; border:none; padding:8px 12px; border-radius:6px; cursor:pointer;">Edit Photo</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="confirm_dialog.js" defer></script>
+  <script>
+    // Dynamically load profile.js and app.js immediately from cached asset versions
+    (async function(){
+      function loadScript(src) {
+        return new Promise((resolve, reject) => {
+          const s = document.createElement('script');
+          s.src = src;
+          s.onload = resolve;
+          s.onerror = reject;
+          document.body.appendChild(s);
+        });
+      }
+      try {
+        let appV = (typeof window.__getCachedAssetVersion === 'function') ? window.__getCachedAssetVersion('app_js') : '';
+        let profileV = (typeof window.__getCachedAssetVersion === 'function') ? window.__getCachedAssetVersion('profile_js') : '';
+        if (!appV || !profileV) {
+          const versions = (typeof window.__getVersionData === 'function')
+            ? await window.__getVersionData()
+            : await fetch('version.php', { cache: 'no-store' }).then(r => r.json()).then(j => j.versions);
+          appV = (versions && versions.app_js) ? String(versions.app_js) : appV;
+          profileV = (versions && versions.profile_js) ? String(versions.profile_js) : profileV;
+        }
+        await loadScript(appV ? `app.js?v=${appV}` : 'app.js');
+        await loadScript(profileV ? `profile.js?v=${profileV}` : 'profile.js');
+      } catch (_e) {
+        await loadScript('app.js');
+        await loadScript('profile.js');
+      }
+    })();
+  </script>
+</body>
+</html>

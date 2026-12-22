@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en" class="calendar-page">
+<head>
+  <meta charset="utf-8" />
+  <title>Commitment Calendar</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="icon" type="image/png" href="images/favicon.png" />
+  <link rel="stylesheet" id="calendarStylesheet" href="calendar.css" />
+  <script>
+    (function() {
+      try {
+        const v = localStorage.getItem('calendar_css_version') || '';
+        const link = document.getElementById('calendarStylesheet');
+        if (v && link) link.href = 'calendar.css?v=' + encodeURIComponent(v);
+      } catch (_) {}
+    })();
+  </script>
+</head>
+<body class="calendar-page">
+  <!-- Google Calendar-Style Top Header -->
+  <header class="gcal-header">
+    <div class="gcal-header-left">
+      <button type="button" id="calSidebarToggle" class="gcal-icon-btn" title="Toggle sidebar" aria-label="Toggle sidebar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <button type="button" id="calBackBtn" class="gcal-back-btn" title="Go back">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        <span class="gcal-back-label">Back</span>
+      </button>
+      <div class="gcal-brand">
+        <img id="calHeaderAvatar" class="gcal-header-avatar" src="images/default.png" alt="User photo" style="display:none;" onerror="this.onerror=null;this.src='images/default.png';" />
+        <div class="gcal-date-badge" id="calHeaderIconFallback" style="display:none;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </div>
+        <div class="gcal-brand-text">
+          <span class="gcal-brand-title" id="calHeaderTitle">Calendar</span>
+          <span class="gcal-brand-subtitle" id="calHeaderSubtitle"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="gcal-header-center">
+      <button type="button" id="calTodayBtn" class="gcal-today-badge-btn" title="Jump to Today" aria-label="Jump to Today">
+        <span class="gcal-date-badge" id="calTodayBadge">17</span>
+      </button>
+      <div class="gcal-nav-arrows">
+        <button type="button" id="calPrevBtn" class="gcal-icon-btn" title="Previous" aria-label="Previous period">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <button type="button" id="calNextBtn" class="gcal-icon-btn" title="Next" aria-label="Next period">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
+      <div class="gcal-period-wrap">
+        <h1 id="calPeriodTitle" class="gcal-period-title" role="button" tabindex="0" title="Click to jump to month or year">December 2026</h1>
+        <div id="calJumpPopover" class="gcal-jump-popover" style="display:none;" role="dialog" aria-label="Jump to month or year">
+          <div class="gcal-jump-header">
+            <button type="button" id="calJumpPrev" class="gcal-jump-nav" aria-label="Previous">&#8249;</button>
+            <button type="button" id="calJumpModeBtn" class="gcal-jump-mode-btn" title="Switch between months and years">2026</button>
+            <button type="button" id="calJumpNext" class="gcal-jump-nav" aria-label="Next">&#8250;</button>
+          </div>
+          <div id="calJumpGrid" class="gcal-jump-grid"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="gcal-header-right">
+      <div class="gcal-search-wrap" id="calSearchWrap">
+        <svg class="gcal-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" id="calSearchInput" class="gcal-search-input" placeholder="Search commitments..." autocomplete="off" spellcheck="false" />
+        <button type="button" id="calSearchClear" class="gcal-search-clear" style="display:none;" aria-label="Clear search">&times;</button>
+        <div id="calSearchResults" class="gcal-search-results" style="display:none;" role="listbox" aria-label="Search results"></div>
+      </div>
+      <select id="calViewSelect" class="gcal-view-select" aria-label="Calendar view">
+        <option value="month" selected>Month</option>
+        <option value="week">Week</option>
+        <option value="day">Day</option>
+        <option value="schedule">Schedule</option>
+      </select>
+    </div>
+  </header>
+
+  <!-- Main Workspace: Collapsible Left Sidebar + Calendar Grid -->
+  <div class="gcal-workspace" id="calWorkspace">
+    <div id="calSidebarBackdrop" class="gcal-sidebar-backdrop" style="display:none;"></div>
+
+    <aside class="gcal-sidebar" id="calSidebar">
+      <button type="button" id="calCreateBtn" class="gcal-create-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        <span>Create</span>
+      </button>
+
+      <!-- Context Owner Card (Shown when opened from a Profile) -->
+      <div id="calOwnerCard" class="gcal-owner-card" style="display:none;"></div>
+
+      <!-- Mini Month Calendar -->
+      <div class="gcal-mini-cal">
+        <div class="gcal-mini-header">
+          <span id="calMiniTitle" class="gcal-mini-title">December 2026</span>
+          <div class="gcal-mini-arrows">
+            <button type="button" id="calMiniPrev" class="gcal-mini-btn" aria-label="Previous month">&#8249;</button>
+            <button type="button" id="calMiniNext" class="gcal-mini-btn" aria-label="Next month">&#8250;</button>
+          </div>
+        </div>
+        <div class="gcal-mini-weekdays">
+          <span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>
+        </div>
+        <div id="calMiniGrid" class="gcal-mini-grid"></div>
+      </div>
+
+      <!-- Categories / Events Checkboxes -->
+      <div class="gcal-section">
+        <div class="gcal-section-header">
+          <div class="gcal-section-title">Events</div>
+          <button type="button" id="calEventsSettingsBtn" class="gcal-section-gear" title="Customize event view" aria-label="Customize event view">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+          </button>
+        </div>
+        <div id="calCategoryList" class="gcal-category-list"></div>
+      </div>
+    </aside>
+
+    <!-- Main Calendar Surface -->
+    <main class="gcal-main">
+      <!-- Floating + Button (Visible when sidebar is collapsed or on mobile) -->
+      <button type="button" id="calFabCreate" class="gcal-fab-create" title="Create commitment" aria-label="Create commitment">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      </button>
+
+      <div id="calGridContainer" class="gcal-grid-container"></div>
+
+      <!-- Inline Calendar Settings View (Per-User, Extensible) -->
+      <section id="calSettingsView" class="gcal-settings-view" style="display:none;" aria-label="Calendar Settings">
+        <div class="gcal-sv-header">
+          <div class="gcal-sv-header-left">
+            <button type="button" id="calSettingsBackBtn" class="gcal-sv-back-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+              <span>Calendar</span>
+            </button>
+            <div class="gcal-sv-title-group">
+              <h2 class="gcal-sv-title">Calendar Settings</h2>
+              <span class="gcal-sv-hint">Saved only for your account</span>
+            </div>
+          </div>
+          <button type="button" id="calSettingsReset" class="gcal-btn secondary">Reset Default</button>
+        </div>
+        <div id="calSettingsBody" class="gcal-sv-body"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Day Overflow Popover (+N more) -->
+  <div id="calMorePopover" class="gcal-more-popover" style="display:none;">
+    <div class="gcal-more-header">
+      <span id="calMoreDateLabel"></span>
+      <button type="button" id="calMoreClose" class="gcal-icon-btn small">&times;</button>
+    </div>
+    <div id="calMoreList" class="gcal-more-list"></div>
+  </div>
+
+  <!-- Floating Draggable Quick-Create / Edit Commitment Overlay (Google Calendar Style) -->
+  <div id="calEventModal" class="gcal-popover-overlay" style="display:none;" aria-hidden="true">
+    <div id="calEventPanel" class="gcal-popover-panel" role="dialog" aria-modal="true" aria-labelledby="calModalTitle">
+      <div id="calModalDragBar" class="gcal-popover-dragbar" title="Drag to move">
+        <span class="gcal-drag-grip" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="5" y1="9" x2="19" y2="9"/><line x1="5" y1="15" x2="19" y2="15"/></svg>
+        </span>
+        <span id="calModalTitle" class="gcal-popover-drag-title"></span>
+        <button type="button" id="calModalClose" class="gcal-icon-btn small" aria-label="Close">&times;</button>
+      </div>
+
+      <form id="calEventForm" class="gcal-popover-body">
+        <input type="hidden" id="evtId" />
+        <input type="checkbox" id="evtAllDay" checked style="display:none;" />
+
+        <!-- Title -->
+        <div class="gcal-pop-title-wrap">
+          <input type="text" id="evtTitle" class="gcal-title-input" placeholder="Add title" required autocomplete="off" />
+        </div>
+
+        <!-- Date & Time Summary Row -->
+        <div class="gcal-pop-row">
+          <span class="gcal-pop-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </span>
+          <div class="gcal-pop-content">
+            <div class="gcal-pop-datetime-summary">
+              <button type="button" id="evtDateSummaryBtn" class="gcal-date-summary-btn" title="Click to edit dates">Thursday, December 17</button>
+              <button type="button" id="evtToggleTimeBtn" class="gcal-add-time-pill">Add time</button>
+            </div>
+            <div id="evtDatePickersWrap" class="gcal-pop-pickers" style="display:none;">
+              <div class="gcal-date-grid">
+                <input type="date" id="evtStartDate" class="gcal-input" required aria-label="Start date" />
+                <input type="date" id="evtEndDate" class="gcal-input" required aria-label="End date" />
+              </div>
+              <div class="gcal-date-grid" id="evtTimeRow" style="display:none; margin-top:6px;">
+                <input type="time" id="evtStartTime" class="gcal-input" value="09:00" aria-label="Start time" />
+                <input type="time" id="evtEndTime" class="gcal-input" value="10:00" aria-label="End time" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Location Row -->
+        <div class="gcal-pop-row">
+          <span class="gcal-pop-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </span>
+          <div class="gcal-pop-content">
+            <input type="text" id="evtLocation" class="gcal-inline-input" placeholder="Add location" autocomplete="off" />
+          </div>
+        </div>
+
+        <!-- Description / Notes Row -->
+        <div class="gcal-pop-row align-top">
+          <span class="gcal-pop-icon" aria-hidden="true" style="margin-top:6px;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="15" y2="18"/></svg>
+          </span>
+          <div class="gcal-pop-content">
+            <textarea id="evtNotes" class="gcal-inline-textarea" rows="2" placeholder="Add description or notes"></textarea>
+          </div>
+        </div>
+
+        <!-- Category / Calendar Row -->
+        <div class="gcal-pop-row">
+          <span class="gcal-pop-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </span>
+          <div class="gcal-pop-content gcal-pop-cat-row">
+            <span id="evtOwnerLabel" class="gcal-pop-owner"></span>
+            <span id="evtCategoryDot" class="gcal-pop-cat-dot"></span>
+            <select id="evtCategory" class="gcal-inline-select" aria-label="Category"></select>
+          </div>
+        </div>
+
+        <!-- Leave Type Row (Visible only when Category is Leave) -->
+        <div class="gcal-pop-row" id="evtLeaveTypeRow" style="display:none;">
+          <span class="gcal-pop-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          </span>
+          <div class="gcal-pop-content gcal-pop-cat-row">
+            <span class="gcal-pop-owner">Type of Leave</span>
+            <select id="evtLeaveType" class="gcal-inline-select" aria-label="Type of Leave">
+              <option value="P Lve">P Lve</option>
+              <option value="C Lve">C Lve</option>
+              <option value="Weekend">Weekend</option>
+              <option value="R Lve">R Lve</option>
+              <option value="Joining Lve">Joining Lve</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="evtReadonlyNotice" class="gcal-readonly-notice" style="display:none;">
+          This milestone is auto-generated from the personnel profile record.
+        </div>
+
+        <div class="gcal-modal-footer">
+          <button type="button" id="evtDeleteBtn" class="gcal-btn danger" style="display:none;">Delete</button>
+          <div class="gcal-modal-footer-right">
+            <button type="button" id="evtCancelBtn" class="gcal-btn secondary">Cancel</button>
+            <button type="submit" id="evtSaveBtn" class="gcal-btn primary">Save</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="calToast" class="gcal-toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (async function(){
+      function loadScript(src) {
+        return new Promise((resolve, reject) => {
+          const s = document.createElement('script');
+          s.src = src;
+          s.async = false;
+          s.onload = resolve;
+          s.onerror = reject;
+          document.body.appendChild(s);
+        });
+      }
+      try {
+        const res = await fetch('version.php', { cache: 'no-store' });
+        const json = res.ok ? await res.json() : null;
+        const v = (json && json.versions) ? json.versions : {};
+        if (v.calendar_css) {
+          localStorage.setItem('calendar_css_version', String(v.calendar_css));
+          const link = document.getElementById('calendarStylesheet');
+          if (link) link.href = 'calendar.css?v=' + encodeURIComponent(v.calendar_css);
+        }
+        await loadScript('confirm_dialog.js');
+        await loadScript(v.date_time_picker_js ? `date_time_picker.js?v=${v.date_time_picker_js}` : 'date_time_picker.js');
+        await loadScript(v.calendar_js ? `calendar.js?v=${v.calendar_js}` : 'calendar.js');
+      } catch (_) {
+        await loadScript('confirm_dialog.js').catch(() => {});
+        await loadScript('date_time_picker.js').catch(() => {});
+        await loadScript('calendar.js');
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <link rel="prefetch" href="profile.html">
+  
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PZSG4NEJST"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-PZSG4NEJST');
+</script>
+
+  <meta charset="utf-8" />
+  <title>Org Chart</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="icon" type="image/png" href="images/favicon.png" />
+  <script>
+    (function() {
+      const v = localStorage.getItem('style_css_version') || '';
+      const href = v ? `style.css?v=${v}` : 'style.css';
+      document.write('<link rel="stylesheet" id="mainStylesheet" href="' + href + '">');
+    })();
+  </script>
+  <noscript><link rel="stylesheet" href="style.css"></noscript>
+</head>
+<body>
+  <script src="navbar.js?v=2"></script>
+
+
+  <div id="stageWrap">
+    <div style="position: absolute; top: 10px; left: 10px; z-index: 10;">
+      <button class="icon-btn" id="toggleDragBtn" title="Toggle Drag & Drop">⛶</button>
+    </div>
+    <div style="position: absolute; top: 10px; right: 10px; z-index: 10; display: flex; gap: 5px;">
+      <button class="btn ghost" id="expandAllBtn" title="Expand All">+</button>
+      <button class="btn ghost" id="collapseAllBtn" title="Collapse All">−</button>
+    </div>
+    <svg id="stage" viewBox="0 0 1600 900" xmlns="http://www.w3.org/2000/svg" aria-label="organization chart">
+      <defs>
+        <linearGradient id="linkGradient" x1="0" x2="1">
+          <stop offset="0%" stop-color="#1aa1b2" stop-opacity=".7"/>
+          <stop offset="100%" stop-color="#7ffcff" stop-opacity=".95"/>
+        </linearGradient>
+        <filter id="glowLink" x="-50%" y="-50%" width="200%" height="200%">
+          <feDropShadow dx="0" dy="0" stdDeviation="1.5" flood-color="#00f7ff" flood-opacity="0.45"/>
+        </filter>
+        <filter id="glowPanel" x="-50%" y="-50%" width="200%" height="200%">
+          <feDropShadow dx="0" dy="0" stdDeviation="3" flood-color="#00f7ff" flood-opacity=".35"/>
+        </filter>
+        <filter id="glowIcon" x="-50%" y="-50%" width="200%" height="200%">
+          <feDropShadow dx="0" dy="0" stdDeviation="4" flood-color="#ffffff" flood-opacity="0.7"/>
+        </filter>
+        <filter id="glowNode" x="-50%" y="-50%" width="200%" height="200%">
+          <!-- Create a blurred version of the alpha channel -->
+          <feGaussianBlur in="SourceAlpha" stdDeviation="10" result="blur" />
+          <!-- Colorize the blurred alpha to create the glow color -->
+          <feFlood flood-color="#00f7ff" flood-opacity="0.7" result="floodColor" />
+          <feComposite in="floodColor" in2="blur" operator="in" result="coloredBlur" />
+          <!-- Merge the colored blur behind the original graphic -->
+          <feMerge>
+            <feMergeNode in="coloredBlur"/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+      </defs>
+
+      <g id="grid"></g>
+      <g id="links"></g>
+      <g id="nodes"></g>
+      <g id="dragLayer"></g> <!-- used to render floating whole-box during drag -->
+    </svg>
+  </div>
+
+  <div class="hud" id="hud" style="display: none;"></div>
+  <div class="ui" aria-hidden="true"></div>
+
+  <div id="customTooltip" style="position: absolute; display: none; background-color: #333; color: #fff; padding: 5px 8px; border-radius: 4px; font-size: 12px; pointer-events: none; z-index: 1000;"></div>
+
+  <div id="saveNotification" class="notification">&#10003; Success</div>
+  <script src="confirm_dialog.js" defer></script>
+  <script>
+    // Dynamically load app.js and chart.js immediately from cached asset versions (0ms network wait on warm cache)
+    (async function(){
+      function loadScript(src) {
+        return new Promise((resolve, reject) => {
+          const s = document.createElement('script');
+          s.src = src;
+          s.onload = resolve;
+          s.onerror = reject;
+          document.body.appendChild(s);
+        });
+      }
+      try {
+        let appV = (typeof window.__getCachedAssetVersion === 'function') ? window.__getCachedAssetVersion('app_js') : '';
+        let chartV = (typeof window.__getCachedAssetVersion === 'function') ? window.__getCachedAssetVersion('chart_js') : '';
+        if (!appV || !chartV) {
+          const versions = (typeof window.__getVersionData === 'function')
+            ? await window.__getVersionData()
+            : await fetch('version.php', { cache: 'no-store' }).then(r => r.json()).then(j => j.versions);
+          appV = (versions && versions.app_js) ? String(versions.app_js) : appV;
+          chartV = (versions && versions.chart_js) ? String(versions.chart_js) : chartV;
+        }
+        await loadScript(appV ? `app.js?v=${appV}` : 'app.js');
+        await loadScript(chartV ? `chart.js?v=${chartV}` : 'chart.js');
+      } catch (_e) {
+        await loadScript('app.js');
+        await loadScript('chart.js');
+      }
+    })();
+  </script>
+</body>
+</html>

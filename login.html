@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PZSG4NEJST"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-PZSG4NEJST');
+</script>
+
+  <meta charset="utf-8" />
+  <title>Login - Org Chart</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="icon" type="image/png" href="images/favicon.png" />
+  <script>
+    (function() {
+      const v = localStorage.getItem('style_css_version') || '';
+      const href = v ? `style.css?v=${v}` : 'style.css';
+      document.write('<link rel="stylesheet" id="mainStylesheet" href="' + href + '">');
+    })();
+  </script>
+  <noscript><link rel="stylesheet" href="style.css"></noscript>
+</head>
+  <body class="login-page">
+  <div class="login-container" id="loginContainer" hidden>
+    <div class="login-header">
+      <img src="images/favicon.png" alt="Logo">
+      <h1>Org Chart</h1>
+    </div>
+    <form id="loginForm">
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" required>
+      </div>
+      <div class="form-group password-group">
+        <label for="password">Password</label>
+        <div class="password-input-container">
+          <input type="password" id="password" name="password" required>
+          <button type="button" id="passwordToggle" class="password-toggle" aria-label="Toggle password visibility">👁️</button>
+        </div>
+      </div>
+      <button type="submit">Login</button>
+      <div id="errorMessage" class="error"></div>
+    </form>
+  </div>
+
+  <script>
+    // Style cache busting
+    try {
+      const cachedStyleV = localStorage.getItem('style_css_version');
+      if (cachedStyleV) {
+        document.querySelectorAll('link[rel="stylesheet"]').forEach(link => {
+          if (link.href && link.href.includes('style.css') && !link.href.includes('?v=')) {
+            link.href = 'style.css?v=' + cachedStyleV;
+          }
+        });
+      }
+    } catch (_) {}
+
+    (async function checkStyleVersion() {
+      try {
+        const res = await fetch('version.php', { cache: 'no-store' });
+        const json = await res.json();
+        const styleV = json && json.versions && json.versions.style_css ? json.versions.style_css : '';
+        if (styleV) {
+          const localStyleV = localStorage.getItem('style_css_version');
+          if (localStyleV !== String(styleV)) {
+            localStorage.setItem('style_css_version', styleV);
+            document.querySelectorAll('link[rel="stylesheet"]').forEach(link => {
+              if (link.href && link.href.includes('style.css')) {
+                const url = new URL(link.href, window.location.origin);
+                url.searchParams.set('v', styleV);
+                link.href = url.toString();
+              }
+            });
+          }
+        }
+      } catch (_) {}
+    })();
+
+    // Password visibility toggle
+    document.getElementById('passwordToggle').addEventListener('click', function() {
+      const passwordInput = document.getElementById('password');
+      const toggleBtn = this;
+      
+      if (passwordInput.type === 'password') {
+        passwordInput.type = 'text';
+        toggleBtn.textContent = '🙈';
+        toggleBtn.setAttribute('aria-label', 'Hide password');
+      } else {
+        passwordInput.type = 'password';
+        toggleBtn.textContent = '👁️';
+        toggleBtn.setAttribute('aria-label', 'Show password');
+      }
+    });
+
+    // Check if already logged in (avoid flashing the login form)
+    fetch('auth.php?action=check', { credentials: 'same-origin' })
+      .then(response => response.json())
+      .then(data => {
+        if (data.authenticated) {
+          try {
+            if (data.username) sessionStorage.setItem('auth_username', data.username);
+            if (data.role) sessionStorage.setItem('user_role', data.role);
+            sessionStorage.setItem('auth_cache_v1', JSON.stringify({
+              authenticated: true,
+              user_id: data.user_id || null,
+              username: data.username || 'User',
+              role: data.role || null,
+              data_access: (data.data_access || '').trim(),
+              data_access_mode: (data.data_access_mode || 'path').trim() || 'path',
+              data_access_anchor: (data.data_access_anchor || '').trim(),
+              ts: Date.now()
+            }));
+          } catch (_) {}
+          window.location.href = 'index.html';
+        } else {
+          document.getElementById('loginContainer').hidden = false;
+        }
+      })
+      .catch(() => {
+        // On error, show the form so the user can try
+        document.getElementById('loginContainer').hidden = false;
+      });
+
+    document.getElementById('loginForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      
+      const username = document.getElementById('username').value;
+      const password = document.getElementById('password').value;
+      const errorElement = document.getElementById('errorMessage');
+      const submitBtn = this.querySelector('button[type="submit"]');
+      
+      // Disable button during submission
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Logging in...';
+      errorElement.style.display = 'none';
+
+      try {
+        const response = await fetch('auth.php', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/x-www-form-urlencoded',
+          },
+          credentials: 'same-origin',
+          body: `action=login&username=${encodeURIComponent(username)}&password=${encodeURIComponent(password)}`
+        });
+
+        const data = await response.json();
+        
+        if (data.success) {
+          try {
+            const uname = data.username || username || 'User';
+            sessionStorage.setItem('auth_username', uname);
+            if (data.role) {
+              sessionStorage.setItem('user_role', data.role);
+            }
+            sessionStorage.setItem('auth_cache_v1', JSON.stringify({
+              authenticated: true,
+              user_id: data.user_id || null,
+              username: uname,
+              role: data.role || null,
+              data_access: (data.data_access || '').trim(),
+              data_access_mode: (data.data_access_mode || 'path').trim() || 'path',
+              data_access_anchor: (data.data_access_anchor || '').trim(),
+              ts: Date.now()
+            }));
+          } catch (_) {}
+          window.location.href = 'index.html';
+        } else {
+          errorElement.textContent = data.message || 'Login failed';
+          errorElement.style.display = 'block';
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Login';
+        }
+      } catch (error) {
+        console.error('Error:', error);
+        errorElement.textContent = 'An error occurred. Please try again.';
+        errorElement.style.display = 'block';
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Login';
+      }
+    });
+  </script>
+</body>
+</html>

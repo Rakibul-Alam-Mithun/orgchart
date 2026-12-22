@@ -1,0 +1,16 @@
+# Live data / databases (never overwrite on server)
+orgchart_local.db
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+database.csv
+feedback.csv
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.log

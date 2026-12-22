@@ -1,0 +1,203 @@
+{
+    "version": 1,
+    "by_person": {
+        "BA-9587": [
+            {
+                "id": "cmt_25dbeb8d547d",
+                "title": "RL GF Cadre",
+                "category": "course",
+                "color": "#b5563c",
+                "all_day": true,
+                "start_date": "2026-12-14",
+                "end_date": "2026-12-24",
+                "start_time": "",
+                "end_time": "",
+                "location": "",
+                "notes": "",
+                "updated_at": "2026-12-16T19:59:34+00:00",
+                "updated_by": "admin"
+            },
+            {
+                "id": "cmt_0e242f4b5d3f",
+                "title": "CL",
+                "category": "leave",
+                "color": "#2e9b6b",
+                "all_day": true,
+                "start_date": "2026-12-25",
+                "end_date": "2027-01-01",
+                "start_time": "",
+                "end_time": "",
+                "location": "",
+                "notes": "",
+                "updated_at": "2026-12-16T19:59:36+00:00",
+                "updated_by": "admin"
+            }
+        ],
+        "BA-9585": [
+            {
+                "id": "cmt_5d41e95f9dec",
+                "title": "Test",
+                "category": "course",
+                "leave_type": "",
+                "color": "#2563eb",
+                "all_day": true,
+                "start_date": "2041-01-09",
+                "end_date": "2041-01-09",
+                "start_time": "",
+                "end_time": "",
+                "location": "",
+                "notes": "",
+                "updated_at": "2026-12-18T15:44:30+00:00",
+                "updated_by": "admin"
+            },
+            {
+                "id": "cmt_40ddabf66060",
+                "title": "20 Days PL",
+                "category": "leave",
+                "leave_type": "P Lve",
+                "color": "#1f7a4c",
+                "all_day": true,
+                "start_date": "2026-12-21",
+                "end_date": "2026-12-23",
+                "start_time": "",
+                "end_time": "",
+                "location": "",
+                "notes": "",
+                "updated_at": "2026-12-19T05:30:20+00:00",
+                "updated_by": "admin"
+            },
+            {
+                "id": "cmt_a422d75f2dbd",
+                "title": "2 days CL",
+                "category": "leave",
+                "leave_type": "C Lve",
+                "color": "#2e9b6b",
+                "all_day": true,
+                "start_date": "2041-01-12",
+                "end_date": "2041-01-13",
+                "start_time": "",
+                "end_time": "",
+                "location": "",
+                "notes": "",
+                "updated_at": "2026-12-18T15:55:39+00:00",
+                "updated_by": "admin"
+            },
+            {
+                "id": "cmt_77317c90bbd8",
+                "title": "R Leave",
+                "category": "leave",
+                "leave_type": "R Lve",
+                "color": "#48b878",
+                "all_day": true,
+                "start_date": "2026-12-02",
+                "end_date": "2026-12-04",
+                "start_time": "",
+                "end_time": "",
+                "location": "",
+                "notes": "",
+                "updated_at": "2026-12-19T05:31:24+00:00",
+                "updated_by": "admin"
+            }
+        ]
+    },
+    "shared": {
+        "organization": [
+            {
+                "id": "cmt_b54954682bac",
+                "title": "Winter Training (Inside Cantt)",
+                "category": "training",
+                "leave_type": "",
+                "color": "#dc2626",
+                "all_day": true,
+                "start_date": "2026-12-20",
+                "end_date": "2026-12-31",
+                "start_time": "",
+                "end_time": "",
+                "location": "",
+                "notes": "",
+                "updated_at": "2026-12-19T11:43:56+00:00",
+                "updated_by": "admin"
+            }
+        ]
+    },
+    "user_prefs": {
+        "1": {
+            "profile": [
+                "course",
+                "cadre",
+                "training",
+                "personal",
+                "others",
+                "leave"
+            ],
+            "view_settings_profile": {
+                "categories": {
+                    "course": [
+                        "officers",
+                        "jco",
+                        "or"
+                    ],
+                    "cadre": [
+                        "officers",
+                        "jco",
+                        "or"
+                    ],
+                    "training": [
+                        "officers",
+                        "jco",
+                        "or"
+                    ],
+                    "leave": [
+                        "officers",
+                        "jco",
+                        "or"
+                    ],
+                    "personal": [
+                        "officers",
+                        "jco",
+                        "or"
+                    ],
+                    "others": [
+                        "officers",
+                        "jco",
+                        "or"
+                    ]
+                },
+                "leaveTypes": [
+                    "P Lve",
+                    "C Lve",
+                    "Weekend",
+                    "R Lve",
+                    "Joining Lve"
+                ],
+                "milestones": {
+                    "birthday": {
+                        "enabled": true,
+                        "ranks": [
+                            "officers",
+                            "jco",
+                            "or"
+                        ]
+                    },
+                    "joined": {
+                        "enabled": true,
+                        "ranks": [
+                            "officers",
+                            "jco",
+                            "or"
+                        ]
+                    },
+                    "retirement": {
+                        "enabled": true,
+                        "ranks": [
+                            "officers",
+                            "jco",
+                            "or"
+                        ]
+                    }
+                },
+                "defaultView": "month"
+            }
+        }
+    }
+}

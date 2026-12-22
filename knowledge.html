@@ -1,0 +1,3770 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PZSG4NEJST"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+
+    gtag('config', 'G-PZSG4NEJST');
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Knowledge - Organization Chart</title>
+  <link rel="icon" href="images/favicon.png">
+  <script>
+    (function() {
+      const v = localStorage.getItem('style_css_version') || '';
+      const href = v ? `style.css?v=${v}` : 'style.css';
+      document.write('<link rel="stylesheet" id="mainStylesheet" href="' + href + '">');
+    })();
+  </script>
+  <noscript><link rel="stylesheet" href="style.css"></noscript>
+  <script src="confirm_dialog.js"></script>
+</head>
+  <body class="knowledge-page">
+  <script src="navbar.js?v=2"></script>
+
+
+  <!-- Archive Overlay -->
+  <div id="archiveOverlay"
+    style="display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.8); align-items: center; justify-content: center; z-index: 1002;">
+    <div
+      style="width: min(90vw, 1200px); max-height: 80vh; overflow: auto; background: linear-gradient(135deg, rgba(35,40,60,.9), rgba(25,30,50,.95)); border: 1px solid rgba(0,247,255,.25); border-radius: 12px; box-shadow: 0 8px 30px rgba(0,0,0,.45); padding: 16px; position: relative;">
+      <h3 id="archiveOverlayTitle" style="margin: 0 0 20px 0; color: var(--accent); font-family: 'Inter', sans-serif;">Archive</h3>
+      
+      <!-- Edit Archive Tables -->
+      <div id="editArchiveSection">
+        <div class="correction-section">
+          <h3>Abbr Edits Archive :</h3>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Abbreviation</th>
+                <th>Full Form</th>
+                <th>Category</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="archiveAbbrTableBody"></tbody>
+          </table>
+        </div>
+        <div class="correction-section">
+          <h3>Glossary Edits Archive :</h3>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Term</th>
+                <th>Definition</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="archiveGlossaryTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Add Archive Tables -->
+      <div id="addArchiveSection" style="display: none;">
+        <div class="correction-section">
+          <h3>Abbr Additions Archive :</h3>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Abbreviation</th>
+                <th>Full Form</th>
+                <th>Category</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="archiveAddAbbrTableBody"></tbody>
+          </table>
+        </div>
+        <div class="correction-section">
+          <h3>Glossary Additions Archive :</h3>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Term</th>
+                <th>Definition</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="archiveAddGlossaryTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <button
+        style="position: absolute; top: 10px; right: 10px; width: 30px; height: 30px; border-radius: 50%; background: rgba(255,255,255,0.1); border: none; color: var(--text); font-size: 20px; cursor: pointer;"
+        onclick="closeArchiveOverlay()">✖</button>
+    </div>
+  </div>
+
+  <div id="knowledgeNotification" class="notification">Message</div>
+
+  <!-- Knowledge Content -->
+  <div class="knowledge-container">
+    <div class="knowledge-sidebar">
+      <ul class="knowledge-nav">
+        <li class="nav-item active" data-tab="abbr">
+          <svg class="menu-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="4 7 4 4 20 4 20 7"></polyline>
+            <line x1="9" y1="20" x2="15" y2="20"></line>
+            <line x1="12" y1="4" x2="12" y2="20"></line>
+          </svg>
+          <span>Abbr (2022)</span>
+        </li>
+        <li class="nav-item" data-tab="un_abbr">
+          <svg class="menu-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+          <span>UN Abbr</span>
+        </li>
+        <li class="nav-item" data-tab="glossary">
+          <svg class="menu-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          </svg>
+          <span>Glossary</span>
+        </li>
+        <li class="nav-item special-tab" data-tab="review" style="display: none;">
+          <svg class="menu-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 11l3 3L22 4"></path>
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+          </svg>
+          <span>Review Edit</span>
+        </li>
+        <li class="nav-item special-tab" data-tab="review-add" style="display: none;">
+          <svg class="menu-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 5v14M5 12h14"></path>
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+          </svg>
+          <span>Review Add</span>
+        </li>
+        <li class="nav-item" data-tab="correction">
+          <svg class="menu-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+            <path d="M18.5 2.5a2.121 2.121 0 1 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+          </svg>
+          <span>Add/Correction</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="knowledge-content">
+      <!-- Abbrieviation Tab -->
+      <div id="abbr" class="tab-content active">
+        <div class="search-container">
+          <div class="search-box-wrapper has-info">
+            <input type="text" id="abbrSearch" placeholder="Search abbreviations...">
+            <button type="button" class="search-morph-btn" id="abbrClear" aria-label="Search or clear">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle class="morph-circle" cx="10.5" cy="10.5" r="6.5"></circle>
+                <line class="morph-handle" x1="15.5" y1="15.5" x2="20.5" y2="20.5"></line>
+                <line class="morph-x1" x1="6" y1="6" x2="18" y2="18"></line>
+                <line class="morph-x2" x1="18" y1="6" x2="6" y2="18"></line>
+              </svg>
+            </button>
+            <button class="info-btn" id="abbrInfo" title="Information">?</button>
+          </div>
+          <button class="add-btn" id="abbrAdd" title="Add Abbreviation">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+          </button>
+        </div>
+        <div id="abbrTableContainer">
+          <table id="abbrTable">
+            <thead>
+              <tr>
+                <th>Abbr</th>
+                <th>Full Form</th>
+              </tr>
+            </thead>
+            <tbody id="abbrTableBody">
+            </tbody>
+          </table>
+        </div>
+        <button class="floating-btn floating-edit" id="editAbbrBtn" title="Edit Abbr">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" />
+            <path d="m18.5 2.5 3 3L12 15l-4 1 1-4 9.5-9.5z" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" />
+          </svg>
+        </button>
+        <button class="scroll-top-btn" id="scrollTopAbbrBtn" title="Scroll to Top" style="display:none;">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="18 15 12 9 6 15"></polyline>
+          </svg>
+        </button>
+      </div>
+
+      <!-- UN Abbr Tab -->
+      <div id="un_abbr" class="tab-content">
+        <div class="search-container">
+          <div class="search-box-wrapper has-info">
+            <input type="text" id="unAbbrSearch" placeholder="Search UN abbreviations...">
+            <button type="button" class="search-morph-btn" id="unAbbrClear" aria-label="Search or clear">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle class="morph-circle" cx="10.5" cy="10.5" r="6.5"></circle>
+                <line class="morph-handle" x1="15.5" y1="15.5" x2="20.5" y2="20.5"></line>
+                <line class="morph-x1" x1="6" y1="6" x2="18" y2="18"></line>
+                <line class="morph-x2" x1="18" y1="6" x2="6" y2="18"></line>
+              </svg>
+            </button>
+            <button class="info-btn" id="unAbbrInfo" title="Information">?</button>
+          </div>
+          <button class="add-btn" id="unAbbrAdd" title="Add UN Abbreviation">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+          </button>
+        </div>
+        <div id="unAbbrTableContainer">
+          <table id="unAbbrTable">
+            <thead>
+              <tr>
+                <th>Abbr</th>
+                <th>Full Form</th>
+              </tr>
+            </thead>
+            <tbody id="unAbbrTableBody">
+            </tbody>
+          </table>
+        </div>
+        <button class="floating-btn floating-edit" id="editUnAbbrBtn" title="Edit UN Abbr">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" />
+            <path d="m18.5 2.5 3 3L12 15l-4 1 1-4 9.5-9.5z" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" />
+          </svg>
+        </button>
+        <button class="scroll-top-btn" id="scrollTopUnAbbrBtn" title="Scroll to Top" style="display:none;">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="18 15 12 9 6 15"></polyline>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Add/Correction Tab -->
+      <div id="correction" class="tab-content">
+        <div class="review-header-panel">
+          <div class="review-header-title">
+            <span>My Add/Correction Requests</span>
+            <span class="review-badge-counter" id="userCorrectionsCountBadge">0 Requests</span>
+          </div>
+          <div class="review-controls">
+            <div class="review-mode-toggle">
+              <button type="button" class="review-mode-btn active" id="userCorrModeAllBtn" onclick="setUserCorrMode('all')">All</button>
+              <button type="button" class="review-mode-btn" id="userCorrModePendingBtn" onclick="setUserCorrMode('pending')">Pending</button>
+              <button type="button" class="review-mode-btn" id="userCorrModeResolvedBtn" onclick="setUserCorrMode('resolved')">Resolved</button>
+            </div>
+          </div>
+        </div>
+        <div id="userCorrectionsContainer"></div>
+      </div>
+
+      <!-- Glossary Tab -->
+      <div id="glossary" class="tab-content">
+        <div class="search-container">
+          <div class="search-box-wrapper">
+            <input type="text" id="glossarySearch" placeholder="Search glossary...">
+            <button type="button" class="search-morph-btn" id="glossaryClear" aria-label="Search or clear">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle class="morph-circle" cx="10.5" cy="10.5" r="6.5"></circle>
+                <line class="morph-handle" x1="15.5" y1="15.5" x2="20.5" y2="20.5"></line>
+                <line class="morph-x1" x1="6" y1="6" x2="18" y2="18"></line>
+                <line class="morph-x2" x1="18" y1="6" x2="6" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+          <button class="add-btn" id="glossaryAdd" title="Add Term">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+          </button>
+        </div>
+        <div id="glossaryTableContainer">
+          <table id="glossaryTable">
+            <thead>
+              <tr>
+                <th>Term</th>
+                <th>Definition</th>
+              </tr>
+            </thead>
+            <tbody id="glossaryTableBody"></tbody>
+          </table>
+        </div>
+        <button class="floating-btn floating-edit" id="editGlossaryBtn" title="Edit Glossary">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" />
+            <path d="m18.5 2.5 3 3L12 15l-4 1 1-4 9.5-9.5z" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" />
+          </svg>
+        </button>
+        <button class="scroll-top-btn" id="scrollTopGlossaryBtn" title="Scroll to Top" style="display:none;">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="18 15 12 9 6 15"></polyline>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Review Edit Tab -->
+      <div id="review" class="tab-content">
+        <div class="review-header-panel">
+          <div class="review-header-title">
+            <span>Review Edit Requests</span>
+            <span class="review-badge-counter" id="reviewEditPendingBadge">0 Pending</span>
+          </div>
+          <div class="review-controls">
+            <div class="review-mode-toggle">
+              <button type="button" class="review-mode-btn active" id="reviewEditModePendingBtn" onclick="setReviewMode('edit', 'pending')">Pending</button>
+              <button type="button" class="review-mode-btn" id="reviewEditModeArchiveBtn" onclick="setReviewMode('edit', 'archive')">History & Archive</button>
+            </div>
+          </div>
+        </div>
+        <div id="reviewEditContainer"></div>
+      </div>
+
+      <!-- Review Add Tab -->
+      <div id="review-add" class="tab-content">
+        <div class="review-header-panel">
+          <div class="review-header-title">
+            <span>Review Add Requests</span>
+            <span class="review-badge-counter" id="reviewAddPendingBadge">0 Pending</span>
+          </div>
+          <div class="review-controls">
+            <div class="review-mode-toggle">
+              <button type="button" class="review-mode-btn active" id="reviewAddModePendingBtn" onclick="setReviewMode('add', 'pending')">Pending</button>
+              <button type="button" class="review-mode-btn" id="reviewAddModeArchiveBtn" onclick="setReviewMode('add', 'archive')">History & Archive</button>
+            </div>
+          </div>
+        </div>
+        <div id="reviewAddContainer"></div>
+      </div>
+
+
+    </div>
+  </div>
+
+  <!-- Info Overlay -->
+  <div id="infoOverlay" class="info-overlay">
+    <div class="info-overlay-content">
+      <div class="info-overlay-header">
+        <h3>Color Meaning</h3>
+        <button class="info-close-btn" onclick="closeInfoOverlay()">✖</button>
+      </div>
+      <div class="info-overlay-body">
+        <ul>
+          <li><span style="color: #cfe9ff;">Common/All Services</span>: Normal</li>
+          <li><span style="color: #00e3a6;">Army</span>: Green</li>
+          <li><span style="color: #ffffff;">Navy</span>: White</li>
+          <li><span style="color: #14aaf1;">Airforce</span>: Blue</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- UN Abbr Info Overlay -->
+  <div id="unAbbrInfoOverlay" class="info-overlay">
+    <div class="info-overlay-content">
+      <div class="info-overlay-header">
+        <h3>UN Abbreviations</h3>
+        <button class="info-close-btn" onclick="closeUnAbbrInfoOverlay()">✖</button>
+      </div>
+      <div class="info-overlay-body">
+        <p style="margin: 0; color: #cfe9ff; font-size: 1.05rem; line-height: 1.6;">Commonly used abbreviations in various UN documents!</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script>
+    // Load app.js using a stable content version from version.php (avoid unnecessary cache-busts)
+    (async function () {
+      try {
+        const res = await fetch('version.php', { cache: 'no-store' });
+        const json = await res.json();
+        const v = json && json.versions && json.versions.app_js ? json.versions.app_js : '';
+        const s = document.createElement('script');
+        s.src = v ? `app.js?v=${v}` : 'app.js';
+        document.body.appendChild(s);
+      } catch (_e) {
+        const s = document.createElement('script');
+        s.src = 'app.js';
+        document.body.appendChild(s);
+      }
+    })();
+  </script>
+  <script>
+    loadCorrections();
+
+
+    // Add event listener for clickable text
+    document.addEventListener('click', (e) => {
+      const clickable = e.target.closest('.clickable-text');
+      if (clickable) {
+        openSuggestionOverlay(clickable);
+      }
+    });
+
+    // Info Overlay Toggle
+    const abbrInfoBtn = document.getElementById('abbrInfo');
+    const infoOverlay = document.getElementById('infoOverlay');
+
+    if (abbrInfoBtn && infoOverlay) {
+      abbrInfoBtn.addEventListener('click', () => {
+        infoOverlay.style.display = 'flex';
+      });
+    }
+
+    function closeInfoOverlay() {
+      const infoOverlay = document.getElementById('infoOverlay');
+      if (infoOverlay) {
+        infoOverlay.style.display = 'none';
+      }
+    }
+
+    // UN Abbr Info Overlay Toggle
+    const unAbbrInfoBtn = document.getElementById('unAbbrInfo');
+    const unAbbrInfoOverlay = document.getElementById('unAbbrInfoOverlay');
+
+    if (unAbbrInfoBtn && unAbbrInfoOverlay) {
+      unAbbrInfoBtn.addEventListener('click', () => {
+        unAbbrInfoOverlay.style.display = 'flex';
+      });
+    }
+
+    function closeUnAbbrInfoOverlay() {
+      const unAbbrInfoOverlay = document.getElementById('unAbbrInfoOverlay');
+      if (unAbbrInfoOverlay) {
+        unAbbrInfoOverlay.style.display = 'none';
+      }
+    }
+
+    // Add Entry Overlay (+ Button)
+    document.addEventListener('click', (e) => {
+      const addBtn = e.target.closest('.add-btn');
+      if (addBtn) {
+        let type = 'abbr';
+        if (addBtn.id === 'unAbbrAdd') type = 'un_abbr';
+        else if (addBtn.id === 'glossaryAdd') type = 'glossary';
+        openAddOverlay(type);
+      }
+    });
+
+    function openAddOverlay(type) {
+      const isAbbr = type === 'abbr' || type === 'un_abbr';
+      const hasCategory = type === 'abbr';
+      let titleText = 'Add New Abbreviation';
+      if (type === 'un_abbr') titleText = 'Add New UN Abbreviation';
+      else if (type === 'glossary') titleText = 'Add New Glossary Term';
+
+      const firstLabel = isAbbr ? 'Abbreviation' : 'Term';
+      const secondLabel = isAbbr ? 'Full Form' : 'Definition';
+
+      // Backdrop
+      const backdrop = document.createElement('div');
+      backdrop.style.position = 'fixed';
+      backdrop.style.top = '0';
+      backdrop.style.left = '0';
+      backdrop.style.width = '100vw';
+      backdrop.style.height = '100vh';
+      backdrop.style.background = 'rgba(0,0,0,0.8)';
+      backdrop.style.display = 'flex';
+      backdrop.style.alignItems = 'center';
+      backdrop.style.justifyContent = 'center';
+      backdrop.style.zIndex = '1002';
+
+      // Panel
+      const panel = document.createElement('div');
+      panel.style.width = 'min(560px, 96vw)';
+      panel.style.maxHeight = '80vh';
+      panel.style.overflow = 'auto';
+      panel.style.background = 'linear-gradient(135deg, rgba(35,40,60,.9), rgba(25,30,50,.95))';
+      panel.style.border = '1px solid rgba(0,247,255,.25)';
+      panel.style.borderRadius = '12px';
+      panel.style.boxShadow = '0 8px 30px rgba(0,0,0,.45)';
+      panel.style.padding = '16px';
+      panel.style.position = 'relative';
+
+      // Header
+      const header = document.createElement('div');
+      header.style.display = 'flex';
+      header.style.flexDirection = 'column';
+      header.style.alignItems = 'center';
+      header.style.marginBottom = '15px';
+
+      const title = document.createElement('h3');
+      title.textContent = titleText;
+      title.style.margin = '0';
+      title.style.fontFamily = 'Inter, sans-serif';
+      title.style.color = 'var(--accent)';
+      title.style.fontSize = '1.1rem';
+      title.style.letterSpacing = '0.5px';
+      header.appendChild(title);
+
+      // Form
+      const form = document.createElement('div');
+      form.style.display = 'flex';
+      form.style.flexDirection = 'column';
+      form.style.gap = '15px';
+      form.style.marginBottom = '20px';
+
+      // First input
+      const firstGroup = document.createElement('div');
+      firstGroup.style.display = 'flex';
+      firstGroup.style.flexDirection = 'column';
+      firstGroup.style.gap = '5px';
+      const firstLabelEl = document.createElement('label');
+      firstLabelEl.textContent = firstLabel + ':';
+      firstLabelEl.style.color = 'var(--accent)';
+      firstLabelEl.style.fontSize = '0.9rem';
+      firstLabelEl.style.fontWeight = '500';
+      const firstInput = document.createElement('input');
+      firstInput.type = 'text';
+      firstInput.placeholder = isAbbr ? 'e.g. HQ' : 'e.g. Headquarters';
+      firstInput.style.background = 'rgba(0,247,255,.08)';
+      firstInput.style.border = '2px solid rgba(0,247,255,.2)';
+      firstInput.style.borderRadius = '8px';
+      firstInput.style.color = 'var(--text)';
+      firstInput.style.padding = '10px';
+      firstInput.style.fontSize = '1rem';
+      firstInput.style.fontFamily = 'Inter, system-ui, Segoe UI, Roboto, Arial';
+      firstInput.style.width = '100%';
+      firstInput.style.boxSizing = 'border-box';
+      firstGroup.appendChild(firstLabelEl);
+      firstGroup.appendChild(firstInput);
+
+      // Second input
+      const secondGroup = document.createElement('div');
+      secondGroup.style.display = 'flex';
+      secondGroup.style.flexDirection = 'column';
+      secondGroup.style.gap = '5px';
+      const secondLabelEl = document.createElement('label');
+      secondLabelEl.textContent = secondLabel + ':';
+      secondLabelEl.style.color = 'var(--accent)';
+      secondLabelEl.style.fontSize = '0.9rem';
+      secondLabelEl.style.fontWeight = '500';
+      let secondInput;
+      if (!isAbbr) {
+        secondInput = document.createElement('textarea');
+        secondInput.rows = 5;
+        secondInput.style.resize = 'vertical';
+        secondInput.placeholder = 'Enter definition...';
+      } else {
+        secondInput = document.createElement('input');
+        secondInput.type = 'text';
+        secondInput.placeholder = 'e.g. Headquarters';
+      }
+      secondInput.style.background = 'rgba(0,247,255,.08)';
+      secondInput.style.border = '2px solid rgba(0,247,255,.2)';
+      secondInput.style.borderRadius = '8px';
+      secondInput.style.color = 'var(--text)';
+      secondInput.style.padding = '10px';
+      secondInput.style.fontSize = '1rem';
+      secondInput.style.fontFamily = 'Inter, system-ui, Segoe UI, Roboto, Arial';
+      secondInput.style.width = '100%';
+      secondInput.style.boxSizing = 'border-box';
+      secondGroup.appendChild(secondLabelEl);
+      secondGroup.appendChild(secondInput);
+
+      form.appendChild(firstGroup);
+      form.appendChild(secondGroup);
+
+      // Category for abbreviations (only abbr has category)
+      let categorySelect;
+      if (hasCategory) {
+        const catGroup = document.createElement('div');
+        catGroup.style.display = 'flex';
+        catGroup.style.flexDirection = 'column';
+        catGroup.style.gap = '5px';
+        const catLabelEl = document.createElement('label');
+        catLabelEl.textContent = 'Category:';
+        catLabelEl.style.color = 'var(--accent)';
+        catLabelEl.style.fontSize = '0.9rem';
+        catLabelEl.style.fontWeight = '500';
+
+        categorySelect = document.createElement('select');
+        categorySelect.style.background = 'rgba(0,247,255,.08)';
+        categorySelect.style.border = '2px solid rgba(0,247,255,.2)';
+        categorySelect.style.borderRadius = '8px';
+        categorySelect.style.color = 'var(--text)';
+        categorySelect.style.padding = '10px';
+        categorySelect.style.fontSize = '1rem';
+        categorySelect.style.width = '100%';
+        categorySelect.style.boxSizing = 'border-box';
+
+        const categories = Array.from(new Set(allAbbrData.map(r => r[4]).filter(c => c))).sort();
+        if (!categories.includes('All Svc')) categories.unshift('All Svc');
+        categories.forEach(cat => {
+          const opt = document.createElement('option');
+          opt.value = cat;
+          opt.textContent = cat;
+          opt.style.background = '#050f4e';
+          categorySelect.appendChild(opt);
+        });
+
+        catGroup.appendChild(catLabelEl);
+        catGroup.appendChild(categorySelect);
+        form.appendChild(catGroup);
+      }
+
+      // Check user role for admin direct add capability
+      const currentUserRole = (sessionStorage.getItem('user_role') || window.currentUserRole || '').trim();
+      const isAdminDirect = (currentUserRole === 'admin' || currentUserRole === 'admin_knowledge');
+
+      // Submit button
+      const submitBtn = document.createElement('button');
+      submitBtn.textContent = isAdminDirect ? 'Add' : 'Submit for Review';
+      submitBtn.style.background = 'linear-gradient(145deg, rgba(0,247,255,.9), rgba(127,252,255,.9))';
+      submitBtn.style.border = '2px solid rgba(0,247,255,.5)';
+      submitBtn.style.borderRadius = '8px';
+      submitBtn.style.color = '#000';
+      submitBtn.style.padding = '10px 20px';
+      submitBtn.style.fontSize = '1rem';
+      submitBtn.style.fontWeight = '500';
+      submitBtn.style.cursor = 'pointer';
+      submitBtn.style.display = 'block';
+      submitBtn.style.margin = '0 auto';
+
+      submitBtn.addEventListener('click', async () => {
+        const val1 = firstInput.value.trim();
+        const val2 = secondInput.value.trim();
+        const cat = categorySelect ? categorySelect.value.trim() : '';
+
+        if (!val1 || !val2) {
+          alert('Please fill out both ' + firstLabel + ' and ' + secondLabel + '.');
+          return;
+        }
+
+        // Check if already exists in active live list
+        if (type === 'abbr' && Array.isArray(allAbbrData)) {
+          const exists = allAbbrData.some(r => (r[0] || '').toString().trim().toLowerCase() === val1.toLowerCase());
+          if (exists) {
+            const cont = confirm('An abbreviation with "' + val1 + '" already exists in the list. Do you still want to ' + (isAdminDirect ? 'add' : 'suggest adding') + ' it?');
+            if (!cont) return;
+          }
+        } else if (type === 'un_abbr' && Array.isArray(allUnAbbrData)) {
+          const exists = allUnAbbrData.some(r => (r[0] || '').toString().trim().toLowerCase() === val1.toLowerCase());
+          if (exists) {
+            const cont = confirm('A UN abbreviation with "' + val1 + '" already exists in the list. Do you still want to ' + (isAdminDirect ? 'add' : 'suggest adding') + ' it?');
+            if (!cont) return;
+          }
+        } else if (type === 'glossary' && Array.isArray(allGlossaryData)) {
+          const exists = allGlossaryData.some(r => (r[0] || '').toString().trim().toLowerCase() === val1.toLowerCase());
+          if (exists) {
+            const cont = confirm('A glossary term with "' + val1 + '" already exists in the list. Do you still want to ' + (isAdminDirect ? 'add' : 'suggest adding') + ' it?');
+            if (!cont) return;
+          }
+        }
+
+        const username = sessionStorage.getItem('username') || 'guest';
+
+        // Direct Live Add for Admin / Admin Knowledge
+        if (isAdminDirect) {
+          submitBtn.disabled = true;
+          try {
+            // First record the addition request in correction.csv so it shows in Add/Correction and archive
+            await fetch('save_data.php', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                action: 'save_correction',
+                type: type + '_add',
+                first: val1,
+                second: val2,
+                serial: 'ADD',
+                status: 'Pending',
+                username: username,
+                category: cat
+              })
+            });
+
+            // Directly approve and make it live in the target CSV
+            const approveRes = await fetch('save_data.php', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                action: 'approve_addition',
+                type: type,
+                first: val1,
+                second: val2,
+                username: username,
+                category: cat || 'All Svc'
+              })
+            });
+            const approveData = await approveRes.json();
+            if (approveData.message && approveData.message.indexOf('success') !== -1) {
+              // Reload datasets and UI
+              loadCorrections(false);
+              loadReviewCorrections();
+              loadReviewAdditions();
+              if (type === 'abbr') loadAbbrData();
+              else if (type === 'un_abbr') loadUnAbbrData();
+              else if (type === 'glossary') loadGlossaryData();
+
+              // Determine target section name for feedback
+              let sectionName = 'Abbr';
+              if (type === 'un_abbr') sectionName = 'UN Abbr';
+              else if (type === 'glossary') sectionName = 'Glossary';
+
+              const feedbackMsg = `Added ${val1} in ${sectionName}`;
+              showNotification(feedbackMsg);
+
+              panel.removeChild(form);
+              panel.removeChild(submitBtn);
+              panel.removeChild(header);
+              const message = document.createElement('p');
+              message.textContent = feedbackMsg;
+              message.style.textAlign = 'center';
+              message.style.fontSize = '1.2rem';
+              message.style.color = 'var(--accent)';
+              panel.appendChild(message);
+              setTimeout(() => { backdrop.remove(); }, 2500);
+            } else {
+              submitBtn.disabled = false;
+              alert('Add failed: ' + (approveData.message || 'Error'));
+            }
+          } catch (err) {
+            submitBtn.disabled = false;
+            alert('Error: ' + err.message);
+          }
+          return;
+        }
+
+        try {
+          const res = await fetch('save_data.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              action: 'save_correction',
+              type: type + '_add',
+              first: val1,
+              second: val2,
+              serial: 'ADD',
+              status: 'Pending',
+              username: username,
+              category: cat
+            })
+          });
+          const data = await res.json();
+          if (data.message === 'Correction saved successfully!') {
+            loadCorrections(false);
+            loadReviewCorrections();
+            loadReviewAdditions();
+            panel.removeChild(form);
+            panel.removeChild(submitBtn);
+            panel.removeChild(header);
+            const message = document.createElement('p');
+            message.textContent = 'Submitted for Review !';
+            message.style.textAlign = 'center';
+            message.style.fontSize = '1.2rem';
+            message.style.color = 'var(--accent)';
+            panel.appendChild(message);
+            setTimeout(() => { backdrop.remove(); }, 3000);
+          } else {
+            alert('Save failed: ' + (data.message || 'Error'));
+          }
+        } catch (err) {
+          alert('Error: ' + err.message);
+        }
+      });
+
+      // Close button
+      const closeBtn = document.createElement('button');
+      closeBtn.textContent = '✖';
+      closeBtn.style.position = 'absolute';
+      closeBtn.style.top = '10px';
+      closeBtn.style.right = '10px';
+      closeBtn.style.width = '30px';
+      closeBtn.style.height = '30px';
+      closeBtn.style.borderRadius = '50%';
+      closeBtn.style.background = 'rgba(255,255,255,0.1)';
+      closeBtn.style.border = 'none';
+      closeBtn.style.color = 'var(--text)';
+      closeBtn.style.fontSize = '20px';
+      closeBtn.style.cursor = 'pointer';
+      closeBtn.style.display = 'flex';
+      closeBtn.style.alignItems = 'center';
+      closeBtn.style.justifyContent = 'center';
+      closeBtn.addEventListener('click', () => backdrop.remove());
+      closeBtn.addEventListener('mouseenter', () => { closeBtn.style.color = 'red'; });
+      closeBtn.addEventListener('mouseleave', () => { closeBtn.style.color = 'var(--text)'; });
+
+      panel.appendChild(header);
+      panel.appendChild(form);
+      panel.appendChild(submitBtn);
+      panel.appendChild(closeBtn);
+      backdrop.addEventListener('click', (e) => { if (e.target === backdrop) backdrop.remove(); });
+      backdrop.appendChild(panel);
+      document.body.appendChild(backdrop);
+    }
+
+    // Function to open suggestion overlay
+    function openSuggestionOverlay(clickable) {
+      // Find the row and get data
+      if (!clickable) return;
+      const row = clickable.closest('tr');
+      const cells = row.querySelectorAll('td');
+      const firstData = (cells[0].dataset.orig || cells[0].textContent).trim();
+      const secondData = (cells[1].dataset.orig || cells[1].textContent).trim();
+      // Determine labels based on active tab (and use it for serial fallback too)
+      const activeTab = document.querySelector('.nav-item.active')?.dataset.tab;
+      let serialData = (row && row.dataset.serial) ? row.dataset.serial.trim() : (clickable.dataset.serial || '').trim();
+      // Fallback: if serial missing, resolve from loaded datasets by matching first column
+      if (!serialData) {
+        if (activeTab === 'abbr' && Array.isArray(allAbbrData)) {
+          const found = allAbbrData.find(r => (r[0] || '').toString().trim() === firstData);
+          if (found && found.length >= 3) serialData = (found[2] || '').toString().trim();
+        } else if (activeTab === 'un_abbr' && Array.isArray(allUnAbbrData)) {
+          const found = allUnAbbrData.find(r => (r[0] || '').toString().trim() === firstData);
+          if (found && found.length >= 3) serialData = (found[2] || '').toString().trim();
+        } else if (activeTab === 'glossary' && Array.isArray(allGlossaryData)) {
+          const found = allGlossaryData.find(r => (r[0] || '').toString().trim() === firstData);
+          if (found && found.length >= 3) serialData = (found[2] || '').toString().trim();
+        }
+      }
+
+      function getOriginalRow() {
+        if (activeTab === 'abbr' && Array.isArray(allAbbrData)) {
+          return allAbbrData.find(r => (r[2] || '').toString().trim() === serialData);
+        }
+        if (activeTab === 'un_abbr' && Array.isArray(allUnAbbrData)) {
+          return allUnAbbrData.find(r => (r[2] || '').toString().trim() === serialData);
+        }
+        if (activeTab === 'glossary' && Array.isArray(allGlossaryData)) {
+          return allGlossaryData.find(r => (r[2] || '').toString().trim() === serialData);
+        }
+        return null;
+      }
+
+      const firstLabel = (activeTab === 'abbr' || activeTab === 'un_abbr') ? 'Abbreviation' : 'Term';
+      const secondLabel = (activeTab === 'abbr' || activeTab === 'un_abbr') ? 'Full Form' : 'Definition';
+
+      // Backdrop
+      const backdrop = document.createElement('div');
+      backdrop.style.position = 'fixed';
+      backdrop.style.top = '0';
+      backdrop.style.left = '0';
+      backdrop.style.width = '100vw';
+      backdrop.style.height = '100vh';
+      backdrop.style.background = 'rgba(0,0,0,0.8)';
+      backdrop.style.display = 'flex';
+      backdrop.style.alignItems = 'center';
+      backdrop.style.justifyContent = 'center';
+      backdrop.style.zIndex = '1002';
+
+      // Panel
+      const panel = document.createElement('div');
+      panel.style.width = 'min(560px, 96vw)';
+      panel.style.maxHeight = '80vh';
+      panel.style.overflow = 'auto';
+      panel.style.background = 'linear-gradient(135deg, rgba(35,40,60,.9), rgba(25,30,50,.95))';
+      panel.style.border = '1px solid rgba(0,247,255,.25)';
+      panel.style.borderRadius = '12px';
+      panel.style.boxShadow = '0 8px 30px rgba(0,0,0,.45)';
+      panel.style.padding = '16px';
+      panel.style.position = 'relative';
+
+      // Header with "Suggest Correction"
+      const header = document.createElement('div');
+      header.style.display = 'flex';
+      header.style.flexDirection = 'column';
+      header.style.alignItems = 'center';
+      header.style.marginBottom = '10px';
+
+      const title = document.createElement('h3');
+      title.textContent = 'Suggest Correction';
+      title.style.margin = '0';
+      title.style.fontFamily = 'Inter, sans-serif';
+      title.style.color = 'var(--accent)';
+      title.style.fontSize = '1.1rem';
+      title.style.letterSpacing = '0.5px';
+
+      header.appendChild(title);
+
+      // Star icon (top-left). Visible only in Suggest Correction view.
+      // Defaults: stroke shown, no fill. If current row's star column contains the logged-in username, fill gold.
+      const starIcon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      starIcon.setAttribute('id', 'suggestStarIcon');
+      starIcon.setAttribute('viewBox', '0 0 24 24');
+      starIcon.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+      // Match close button size (30x30) and enforce via CSS to avoid external overrides
+      starIcon.setAttribute('width', '30');
+      starIcon.setAttribute('height', '30');
+      starIcon.style.width = '30px';
+      starIcon.style.height = '30px';
+      starIcon.style.position = 'absolute';
+      starIcon.style.top = '10px';
+      starIcon.style.left = '10px';
+      starIcon.style.zIndex = '1';
+      // Make clickable
+      starIcon.style.pointerEvents = 'auto';
+      starIcon.style.cursor = 'pointer';
+      starIcon.setAttribute('title', 'Toggle star');
+      const starPath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      starPath.setAttribute('d', 'M12 2l2.95 6.1 6.73.98-4.87 4.75 1.15 6.71L12 17.77 6.04 20.54l1.15-6.71L2.32 9.08l6.73-.98L12 2z');
+      // Default: white stroke, no fill
+      starPath.setAttribute('stroke', '#ffffff');
+      starPath.setAttribute('stroke-width', '2');
+      starPath.setAttribute('fill', 'none');
+      starIcon.appendChild(starPath);
+      panel.appendChild(starIcon);
+
+      // Determine whether to fill the star (gold) based on star column content for this row
+      try {
+        let starCell = '';
+        if (activeTab === 'abbr' && Array.isArray(allAbbrData)) {
+          const found = allAbbrData.find(r => (r[2] || '').toString().trim() === serialData);
+          if (found && found.length >= 4) starCell = (found[3] || '').toString();
+        } else if (activeTab === 'un_abbr' && Array.isArray(allUnAbbrData)) {
+          const found = allUnAbbrData.find(r => (r[2] || '').toString().trim() === serialData);
+          if (found && found.length >= 4) starCell = (found[3] || '').toString();
+        } else if (activeTab === 'glossary' && Array.isArray(allGlossaryData)) {
+          const found = allGlossaryData.find(r => (r[2] || '').toString().trim() === serialData);
+          if (found && found.length >= 4) starCell = (found[3] || '').toString();
+        }
+        const username = sessionStorage.getItem('username') || '';
+        const tokens = starCell.split(',').map(s => s.trim()).filter(Boolean);
+        const hasStar = !!username && tokens.some(t => t.toLowerCase() === username.toLowerCase());
+        if (hasStar) {
+          starPath.setAttribute('fill', '#FFD700');
+          starPath.setAttribute('stroke', '#FFD700');
+        } else {
+          starPath.setAttribute('fill', 'none');
+          starPath.setAttribute('stroke', '#ffffff');
+        }
+      } catch (e) {
+        // fail safe: keep no fill
+        starPath.setAttribute('fill', 'none');
+        starPath.setAttribute('stroke', '#ffffff');
+      }
+
+      // Mild hover glow
+      starIcon.addEventListener('mouseenter', () => {
+        const filled = starPath.getAttribute('fill') && starPath.getAttribute('fill') !== 'none';
+        starIcon.style.filter = filled
+          ? 'drop-shadow(0 0 4px rgba(255,215,0,0.45))'
+          : 'drop-shadow(0 0 4px rgba(255,255,255,0.35))';
+      });
+      starIcon.addEventListener('mouseleave', () => {
+        starIcon.style.filter = 'none';
+      });
+
+      // Click to toggle username in star column for this row
+      starIcon.addEventListener('click', async (e) => {
+        e.stopPropagation();
+        const username = (sessionStorage.getItem('username') || '').trim();
+        if (!username) { return; }
+        try {
+          const res = await fetch('save_data.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              action: 'toggle_star',
+              type: activeTab,
+              serial: serialData,
+              username: username
+            })
+          });
+          if (!res.ok) throw new Error('Network error');
+          const data = await res.json();
+          if (!data.success) throw new Error(data.message || 'Failed to toggle');
+          // Update visual state based on server result
+          const tokens = (data.star || '').split(',').map(s => s.trim()).filter(Boolean);
+          const has = tokens.some(t => t.toLowerCase() === username.toLowerCase());
+          if (has) {
+            starPath.setAttribute('fill', '#FFD700');
+            starPath.setAttribute('stroke', '#FFD700');
+          } else {
+            starPath.setAttribute('fill', 'none');
+            starPath.setAttribute('stroke', '#ffffff');
+          }
+          // Also update in-memory dataset so next overlay reflects it
+          if (activeTab === 'abbr') {
+            const idx = allAbbrData.findIndex(r => (r[2] || '').toString().trim() === serialData);
+            if (idx >= 0) allAbbrData[idx][3] = data.star || '';
+            const input = document.getElementById('abbrSearch');
+            if (input && input.value.trim()) {
+              filterAbbr(input.value);
+            } else {
+              renderAbbr(allAbbrData);
+            }
+          } else if (activeTab === 'un_abbr') {
+            const idx = allUnAbbrData.findIndex(r => (r[2] || '').toString().trim() === serialData);
+            if (idx >= 0) allUnAbbrData[idx][3] = data.star || '';
+            const input = document.getElementById('unAbbrSearch');
+            if (input && input.value.trim()) {
+              filterUnAbbr(input.value);
+            } else {
+              renderUnAbbr(allUnAbbrData);
+            }
+          } else if (activeTab === 'glossary') {
+            const idx = allGlossaryData.findIndex(r => (r[2] || '').toString().trim() === serialData);
+            if (idx >= 0) allGlossaryData[idx][3] = data.star || '';
+            const input = document.getElementById('glossarySearch');
+            if (input && input.value.trim()) {
+              filterGlossary(input.value);
+            } else {
+              renderGlossary(allGlossaryData);
+            }
+          }
+        } catch (err) {
+          console.error('Toggle star failed:', err);
+        }
+      });
+
+      // Form container
+      const form = document.createElement('div');
+      form.style.display = 'flex';
+      form.style.flexDirection = 'column';
+      form.style.gap = '15px';
+      form.style.marginBottom = '20px';
+
+      // First input
+      const firstGroup = document.createElement('div');
+      firstGroup.style.display = 'flex';
+      firstGroup.style.flexDirection = 'column';
+      firstGroup.style.gap = '5px';
+      const firstLabelEl = document.createElement('label');
+      firstLabelEl.textContent = firstLabel + ':';
+      firstLabelEl.style.color = 'var(--accent)';
+      firstLabelEl.style.fontSize = '0.9rem';
+      firstLabelEl.style.fontWeight = '500';
+      const firstInput = document.createElement('input');
+      firstInput.type = 'text';
+      firstInput.value = firstData;
+      firstInput.style.background = 'rgba(0,247,255,.08)';
+      firstInput.style.border = '2px solid rgba(0,247,255,.2)';
+      firstInput.style.borderRadius = '8px';
+      firstInput.style.color = 'var(--text)';
+      firstInput.style.padding = '10px';
+      firstInput.style.fontSize = '1rem';
+      firstInput.style.fontFamily = 'Inter, system-ui, Segoe UI, Roboto, Arial';
+      firstInput.style.width = '100%';
+      firstInput.style.boxSizing = 'border-box';
+      firstGroup.appendChild(firstLabelEl);
+      firstGroup.appendChild(firstInput);
+
+      // Second input
+      const secondGroup = document.createElement('div');
+      secondGroup.style.display = 'flex';
+      secondGroup.style.flexDirection = 'column';
+      secondGroup.style.gap = '5px';
+      const secondLabelEl = document.createElement('label');
+      secondLabelEl.textContent = secondLabel + ':';
+      secondLabelEl.style.color = 'var(--accent)';
+      secondLabelEl.style.fontSize = '0.9rem';
+      secondLabelEl.style.fontWeight = '500';
+      let secondInput;
+      if (activeTab === 'glossary') {
+        secondInput = document.createElement('textarea');
+        secondInput.rows = 6;
+        secondInput.style.resize = 'vertical';
+      } else {
+        secondInput = document.createElement('input');
+        secondInput.type = 'text';
+      }
+      secondInput.value = secondData;
+      secondInput.style.background = 'rgba(0,247,255,.08)';
+      secondInput.style.border = '2px solid rgba(0,247,255,.2)';
+      secondInput.style.borderRadius = '8px';
+      secondInput.style.color = 'var(--text)';
+      secondInput.style.padding = '10px';
+      secondInput.style.fontSize = '1rem';
+      secondInput.style.fontFamily = 'Inter, system-ui, Segoe UI, Roboto, Arial';
+      secondInput.style.width = '100%';
+      secondInput.style.boxSizing = 'border-box';
+      secondGroup.appendChild(secondLabelEl);
+      secondGroup.appendChild(secondInput);
+
+      form.appendChild(firstGroup);
+      form.appendChild(secondGroup);
+
+      // Category selection for abbreviations (only abbr has category)
+      let categorySelect;
+      if (activeTab === 'abbr') {
+        const catGroup = document.createElement('div');
+        catGroup.style.display = 'flex';
+        catGroup.style.flexDirection = 'column';
+        catGroup.style.gap = '5px';
+        const catLabelEl = document.createElement('label');
+        catLabelEl.textContent = 'Category:';
+        catLabelEl.style.color = 'var(--accent)';
+        catLabelEl.style.fontSize = '0.9rem';
+        catLabelEl.style.fontWeight = '500';
+        
+        categorySelect = document.createElement('select');
+        categorySelect.style.background = 'rgba(0,247,255,.08)';
+        categorySelect.style.border = '2px solid rgba(0,247,255,.2)';
+        categorySelect.style.borderRadius = '8px';
+        categorySelect.style.color = 'var(--text)';
+        categorySelect.style.padding = '10px';
+        categorySelect.style.fontSize = '1rem';
+        categorySelect.style.width = '100%';
+        categorySelect.style.boxSizing = 'border-box';
+        
+        // Find existing categories from the current dataset
+        const categories = Array.from(new Set(allAbbrData.map(r => r[4]).filter(c => c))).sort();
+        categories.forEach(cat => {
+          const opt = document.createElement('option');
+          opt.value = cat;
+          opt.textContent = cat;
+          opt.style.background = '#050f4e';
+          categorySelect.appendChild(opt);
+        });
+        
+        // Get current category
+        const currentRow = allAbbrData.find(r => (r[2] || '').toString().trim() === serialData);
+        if (currentRow && currentRow[4]) {
+          categorySelect.value = currentRow[4].trim();
+        }
+        
+        catGroup.appendChild(catLabelEl);
+        catGroup.appendChild(categorySelect);
+        form.appendChild(catGroup);
+      }
+
+      // Action buttons container
+      const buttonContainer = document.createElement('div');
+      buttonContainer.style.display = 'flex';
+      buttonContainer.style.justifyContent = 'center';
+      buttonContainer.style.alignItems = 'center';
+      buttonContainer.style.gap = '14px';
+      buttonContainer.style.margin = '20px auto 0';
+
+      // Submit button
+      const submitBtn = document.createElement('button');
+      submitBtn.textContent = 'Submit';
+      submitBtn.style.background = 'linear-gradient(145deg, rgba(0,247,255,.9), rgba(127,252,255,.9))';
+      submitBtn.style.border = '2px solid rgba(0,247,255,.5)';
+      submitBtn.style.borderRadius = '8px';
+      submitBtn.style.color = '#000';
+      submitBtn.style.padding = '10px 20px';
+      submitBtn.style.fontSize = '1rem';
+      submitBtn.style.fontWeight = '500';
+      submitBtn.style.cursor = 'pointer';
+      submitBtn.style.transition = 'all 0.3s ease';
+
+      // Delete button (visible only to admin and admin_knowledge)
+      const userRole = (sessionStorage.getItem('user_role') || '').trim();
+      const canDelete = (userRole === 'admin' || userRole === 'admin_knowledge');
+      const deleteBtn = document.createElement('button');
+      deleteBtn.textContent = 'Delete';
+      deleteBtn.type = 'button';
+      deleteBtn.style.background = 'linear-gradient(145deg, rgba(255, 77, 79, 0.85), rgba(200, 30, 30, 0.85))';
+      deleteBtn.style.border = '2px solid rgba(255, 77, 79, 0.5)';
+      deleteBtn.style.borderRadius = '8px';
+      deleteBtn.style.color = '#fff';
+      deleteBtn.style.padding = '10px 22px';
+      deleteBtn.style.fontSize = '1rem';
+      deleteBtn.style.fontWeight = '500';
+      deleteBtn.style.cursor = 'pointer';
+      deleteBtn.style.transition = 'all 0.3s ease';
+      deleteBtn.addEventListener('mouseenter', () => {
+        deleteBtn.style.background = 'linear-gradient(145deg, rgba(255, 77, 79, 1), rgba(220, 20, 20, 1))';
+        deleteBtn.style.boxShadow = '0 0 12px rgba(255, 77, 79, 0.4)';
+      });
+      deleteBtn.addEventListener('mouseleave', () => {
+        deleteBtn.style.background = 'linear-gradient(145deg, rgba(255, 77, 79, 0.85), rgba(200, 30, 30, 0.85))';
+        deleteBtn.style.boxShadow = 'none';
+      });
+
+      deleteBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        let itemTypeLabel = 'Glossary Term';
+        if (activeTab === 'abbr') itemTypeLabel = 'Abbreviation';
+        else if (activeTab === 'un_abbr') itemTypeLabel = 'UN Abbreviation';
+
+        if (typeof window.showCustomConfirm === 'function') {
+          window.showCustomConfirm({
+            title: `Delete ${itemTypeLabel}`,
+            message: `Are you sure you want to delete "${firstData}"? This will permanently remove it from the knowledge base.`,
+            confirmText: 'Delete',
+            cancelText: 'Cancel',
+            isDestructive: true,
+            progressText: 'Deleting...',
+            successMessage: `${itemTypeLabel} deleted successfully!`,
+            onConfirm: async () => {
+              const resp = await fetch('save_data.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  action: 'delete_knowledge',
+                  type: activeTab,
+                  serial: serialData,
+                  first: firstData
+                })
+              });
+              const resData = await resp.json();
+              if (!resp.ok || (resData.success === false && resData.message)) {
+                throw new Error(resData.message || 'Failed to delete');
+              }
+              backdrop.remove();
+              if (activeTab === 'abbr') {
+                loadAbbrData();
+              } else if (activeTab === 'un_abbr') {
+                loadUnAbbrData();
+              } else {
+                loadGlossaryData();
+              }
+              loadCorrections(false);
+              loadReviewCorrections();
+              return true;
+            }
+          });
+        } else {
+          if (confirm(`Are you sure you want to delete "${firstData}"?`)) {
+            fetch('save_data.php', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                action: 'delete_knowledge',
+                type: activeTab,
+                serial: serialData,
+                first: firstData
+              })
+            })
+            .then(r => r.json())
+            .then(res => {
+              if (res.success || res.message === 'Deleted successfully') {
+                backdrop.remove();
+                if (activeTab === 'abbr') {
+                  loadAbbrData();
+                } else if (activeTab === 'un_abbr') {
+                  loadUnAbbrData();
+                } else {
+                  loadGlossaryData();
+                }
+                loadCorrections(false);
+                loadReviewCorrections();
+              } else {
+                alert('Delete failed: ' + res.message);
+              }
+            })
+            .catch(err => alert('Delete failed: ' + err.message));
+          }
+        }
+      });
+
+      buttonContainer.appendChild(submitBtn);
+      if (canDelete) {
+        buttonContainer.appendChild(deleteBtn);
+      }
+
+      submitBtn.addEventListener('click', () => {
+        const isModify = title.textContent === 'Modify Correction' || title.textContent === 'Suggest Better Correction';
+        if (isModify) {
+          // Check if no change from previous
+          const prevCat = pendingRow[6] ? pendingRow[6].trim() : '';
+          const currentCat = categorySelect ? categorySelect.value.trim() : '';
+          const noChange = firstInput.value.trim() === pendingRow[1].trim() && 
+                           secondInput.value.trim() === pendingRow[2].trim() &&
+                           currentCat === prevCat;
+                           
+          if (noChange) {
+            // No modification
+            panel.removeChild(form);
+            if (panel.contains(buttonContainer)) panel.removeChild(buttonContainer);
+            panel.removeChild(header);
+            const message = document.createElement('p');
+            message.textContent = 'No modification made !';
+            message.style.textAlign = 'center';
+            message.style.fontSize = '1.2rem';
+            message.style.color = 'var(--accent)';
+            panel.appendChild(message);
+            setTimeout(() => {
+              backdrop.remove();
+            }, 4000);
+            return;
+          }
+          // Check if matches original
+          const originalRow = getOriginalRow();
+          const originalCat = originalRow && originalRow[4] ? (originalRow[4] || '').trim() : '';
+          const matchesOriginal = firstInput.value.trim() === firstData.trim() && 
+                                  secondInput.value.trim() === secondData.trim() &&
+                                  currentCat === originalCat;
+
+          if (matchesOriginal) {
+            // Remove correction
+            fetch('save_data.php', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                action: 'remove_correction',
+                type: activeTab,
+                serial: serialData
+              })
+            })
+              .then(r => r.json())
+              .then(data => {
+                if (data.message === 'Correction removed successfully!') {
+                  panel.removeChild(form);
+                  if (panel.contains(buttonContainer)) panel.removeChild(buttonContainer);
+                  panel.removeChild(header);
+                  const message = document.createElement('p');
+                  message.textContent = 'This correction is applied !';
+                  message.style.textAlign = 'center';
+                  message.style.fontSize = '1.2rem';
+                  message.style.color = '#00ff00';
+                  panel.appendChild(message);
+                  setTimeout(() => {
+                    backdrop.remove();
+                  }, 4000);
+                } else {
+                  alert('Remove failed: ' + data.message);
+                }
+              })
+              .catch(err => alert('Remove failed: ' + err.message));
+            return;
+          }
+        } else {
+          // Check if no changes were made
+          const currentCat = categorySelect ? categorySelect.value.trim() : '';
+          const originalRow = getOriginalRow();
+          const originalCat = originalRow && originalRow[4] ? (originalRow[4] || '').trim() : '';
+          
+          if (firstInput.value.trim() === firstData.trim() && 
+              secondInput.value.trim() === secondData.trim() &&
+              currentCat === originalCat) {
+            // Clear overlay except heading
+            panel.removeChild(form);
+            if (panel.contains(buttonContainer)) panel.removeChild(buttonContainer);
+            panel.removeChild(header); // Hide the heading
+            // Add no changes message
+            const message = document.createElement('p');
+            message.textContent = 'No Changes Made';
+            message.style.textAlign = 'center';
+            message.style.fontSize = '1.2rem';
+            message.style.color = 'var(--accent)';
+            panel.appendChild(message);
+            // Auto-close after 4 seconds
+            setTimeout(() => {
+              backdrop.remove();
+            }, 4000);
+            return;
+          }
+        }
+        const action = isModify ? 'modify_correction' : 'save_correction';
+        const newFirst = firstInput.value.trim();
+        const newSecond = secondInput.value.trim();
+        const newCat = categorySelect ? categorySelect.value.trim() : '';
+        const username = sessionStorage.getItem('username') || 'guest';
+        const userRole = (sessionStorage.getItem('user_role') || window.currentUserRole || '').trim();
+        const isAdminDirect = (userRole === 'admin' || userRole === 'admin_knowledge');
+
+        // Admin / Admin Knowledge Direct Live Edit
+        if (isAdminDirect) {
+          submitBtn.disabled = true;
+          // Step 1: Save correction row to correction.csv with Pending status first
+          fetch('save_data.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              action: action,
+              type: activeTab,
+              first: newFirst,
+              second: newSecond,
+              serial: serialData,
+              old_serial: isModify ? serialData : undefined,
+              status: 'Pending',
+              username: username,
+              category: newCat
+            })
+          })
+          .then(r => r.json())
+          .then(async (data) => {
+            if (data.message === 'Correction saved successfully!' || data.message === 'Correction modified successfully!') {
+              // Step 2: Immediately approve correction so it writes to the live dataset CSV
+              try {
+                const approveRes = await fetch('save_data.php', {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({
+                    action: 'approve_correction',
+                    type: activeTab,
+                    first: newFirst,
+                    second: newSecond,
+                    serial: serialData,
+                    username: username,
+                    category: newCat
+                  })
+                });
+                const approveData = await approveRes.json();
+                if (approveData.message && approveData.message.indexOf('success') !== -1) {
+                  // Reload datasets
+                  if (activeTab === 'abbr') loadAbbrData();
+                  else if (activeTab === 'un_abbr') loadUnAbbrData();
+                  else if (activeTab === 'glossary') loadGlossaryData();
+                  loadCorrections(false);
+                  loadReviewCorrections();
+
+                  // Accurate feedback message: "Glossary xxx Edited Successfully" or "Abbr xxx Edited Successfully"
+                  let sectionName = 'Abbr';
+                  if (activeTab === 'un_abbr') sectionName = 'UN Abbr';
+                  else if (activeTab === 'glossary') sectionName = 'Glossary';
+
+                  const feedbackMsg = `${sectionName} ${newFirst} Edited Successfully`;
+                  showNotification(feedbackMsg);
+
+                  panel.removeChild(form);
+                  if (panel.contains(buttonContainer)) panel.removeChild(buttonContainer);
+                  panel.removeChild(header);
+                  const message = document.createElement('p');
+                  message.textContent = feedbackMsg;
+                  message.style.textAlign = 'center';
+                  message.style.fontSize = '1.2rem';
+                  message.style.color = 'var(--accent)';
+                  panel.appendChild(message);
+                  setTimeout(() => {
+                    backdrop.remove();
+                  }, 2500);
+                } else {
+                  submitBtn.disabled = false;
+                  alert('Approve failed: ' + (approveData.message || 'Error'));
+                }
+              } catch (err) {
+                submitBtn.disabled = false;
+                alert('Approve error: ' + err.message);
+              }
+            } else {
+              submitBtn.disabled = false;
+              alert('Save failed: ' + data.message);
+            }
+          })
+          .catch(err => {
+            submitBtn.disabled = false;
+            alert('Save failed: ' + err.message);
+          });
+          return;
+        }
+
+        fetch('save_data.php', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: action,
+            type: activeTab,
+            first: newFirst,
+            second: newSecond,
+            serial: serialData,
+            old_serial: isModify ? serialData : undefined, // for modify, pass old_serial
+            status: 'Pending',
+            username: username,
+            category: newCat
+          })
+        })
+          .then(r => r.json())
+          .then(data => {
+            if (data.message === 'Correction saved successfully!' || data.message === 'Correction modified successfully!') {
+              loadCorrections(false); // refresh user's Correction tab
+              loadReviewCorrections(); // refresh Review pending list immediately
+              // Clear overlay except heading
+              panel.removeChild(form);
+              if (panel.contains(buttonContainer)) panel.removeChild(buttonContainer);
+              panel.removeChild(header); // Hide the heading
+              // Add success message
+              const message = document.createElement('p');
+              message.textContent = isModify ? 'Correction modified successfully!' : 'Submitted for Approval !';
+              message.style.textAlign = 'center';
+              message.style.fontSize = '1.2rem';
+              message.style.color = 'var(--accent)';
+              panel.appendChild(message);
+              // Auto-close after 4 seconds
+              setTimeout(() => {
+                backdrop.remove();
+              }, 4000);
+            } else {
+              alert('Save failed: ' + data.message);
+            }
+          })
+          .catch(err => {
+            alert('Save failed: ' + err.message);
+          });
+      });
+
+      // Close button
+      const closeBtn = document.createElement('button');
+      closeBtn.textContent = '✖';
+      closeBtn.style.position = 'absolute';
+      closeBtn.style.top = '10px';
+      closeBtn.style.right = '10px';
+      closeBtn.style.width = '30px';
+      closeBtn.style.height = '30px';
+      closeBtn.style.borderRadius = '50%';
+      closeBtn.style.background = 'rgba(255,255,255,0.1)';
+      closeBtn.style.border = 'none';
+      closeBtn.style.color = 'var(--text)';
+      closeBtn.style.fontSize = '20px';
+      closeBtn.style.cursor = 'pointer';
+      closeBtn.style.display = 'flex';
+      closeBtn.style.alignItems = 'center';
+      closeBtn.style.justifyContent = 'center';
+      closeBtn.addEventListener('click', () => backdrop.remove());
+      closeBtn.addEventListener('mouseenter', () => {
+        closeBtn.style.color = 'red';
+      });
+      closeBtn.addEventListener('mouseleave', () => {
+        closeBtn.style.color = 'var(--text)';
+      });
+
+      panel.appendChild(header);
+      panel.appendChild(form);
+      panel.appendChild(buttonContainer);
+      panel.appendChild(closeBtn);
+
+      // Check for existing pending correction
+      var pendingRow = null;
+      fetch('save_data.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'get_corrections' })
+      })
+        .then(r => r.text())
+        .then(text => {
+          const rows = parseCSV(text);
+          const pending = rows.slice(1).find(row => {
+            const [type, f, s, status] = [row[0], row[1], row[2], row[4]];
+            const match = type.trim() === activeTab && row[3].trim() === serialData.trim() && status.trim() === 'Pending';
+            return match ? row : null;
+          });
+          pendingRow = pending;  // Store for later use
+          if (pending) {
+            const username = sessionStorage.getItem('username') || 'guest';
+            const isOwn = pending[5] && pending[5].trim() === username;
+            const warningText = isOwn ? 'You made a correction earlier. It\'s pending !' : 'Found Pending Correction !';
+            const warning = document.createElement('p');
+            warning.textContent = warningText;
+            warning.style.color = 'yellow';
+            warning.style.textAlign = 'center';
+            warning.style.fontSize = '1rem';
+            warning.style.cursor = 'pointer';
+            warning.addEventListener('click', () => {
+              // Clear overlay except heading and close button
+              panel.removeChild(form);
+              if (panel.contains(buttonContainer)) panel.removeChild(buttonContainer);
+              header.removeChild(warning);
+              // Change heading
+              title.textContent = 'Pending Correction';
+              // Hide star in non-suggest views
+              if (starIcon) starIcon.style.display = 'none';
+              // Add waiting text
+              const waitingText = document.createElement('p');
+              waitingText.textContent = 'Waiting for approval !';
+              waitingText.style.color = 'yellow';
+              waitingText.style.textAlign = 'center';
+              waitingText.style.fontSize = '1rem';
+              waitingText.style.margin = '5px 0';
+              header.appendChild(waitingText);
+              // Show pending correction details
+              const details = document.createElement('div');
+              details.style.textAlign = 'left';
+              details.style.fontSize = '1rem';
+              details.style.color = 'var(--text)';
+              const firstLabel = (activeTab === 'abbr' || activeTab === 'un_abbr') ? 'Abbreviation' : 'Term';
+              const secondLabel = (activeTab === 'abbr' || activeTab === 'un_abbr') ? 'Full Form' : 'Definition';
+              const firstLine = firstData.trim() !== pending[1].trim() ? `<strong>${firstLabel}:</strong> <span style="color: #ffcccc;">${firstData}</span> → <span style="color: #ccffcc;">${pending[1]}</span>` : `<strong>${firstLabel}:</strong> ${firstData}`;
+              const secondLine = secondData.trim() !== pending[2].trim() ? `<strong>${secondLabel}:</strong> <span style="color: #ffcccc;">${secondData}</span> → <span style="color: #ccffcc;">${pending[2]}</span>` : `<strong>${secondLabel}:</strong> ${secondData}`;
+              let catLine = '';
+              if (activeTab === 'abbr') {
+                const originalRow = getOriginalRow();
+                const originalCat = originalRow ? (originalRow[4] || '').trim() : '';
+                const suggestedCat = (pending[6] || '').trim();
+                catLine = originalCat !== suggestedCat ? `<p><strong>Category:</strong> <span style="color: #ffcccc;">${originalCat}</span> → <span style="color: #ccffcc;">${suggestedCat}</span></p>` : `<p><strong>Category:</strong> ${originalCat}</p>`;
+              }
+              details.innerHTML = `
+                <p>${firstLine}</p>
+                <p>${secondLine}</p>
+                ${catLine}
+              `;
+              panel.appendChild(details);
+              // Add modify/suggest better button
+              const modifyBtn = document.createElement('button');
+              modifyBtn.textContent = isOwn ? 'Modify Correction' : 'Suggest Better';
+              modifyBtn.style.background = 'linear-gradient(145deg, rgba(0,247,255,.9), rgba(127,252,255,.9))';
+              modifyBtn.style.border = '2px solid rgba(0,247,255,.5)';
+              modifyBtn.style.borderRadius = '8px';
+              modifyBtn.style.color = '#000';
+              modifyBtn.style.padding = '10px 20px';
+              modifyBtn.style.fontSize = '1rem';
+              modifyBtn.style.fontWeight = '500';
+              modifyBtn.style.cursor = 'pointer';
+              modifyBtn.style.transition = 'all 0.3s ease';
+              modifyBtn.style.display = 'block';
+              modifyBtn.style.margin = '20px auto 0';
+              modifyBtn.addEventListener('click', () => {
+                // Clear overlay except heading and close button
+                panel.removeChild(details);
+                header.removeChild(waitingText);
+                panel.removeChild(modifyBtn);
+                // Change heading
+                title.textContent = isOwn ? 'Modify Correction' : 'Suggest Better Correction';
+                // Hide star in non-suggest views
+                if (starIcon) starIcon.style.display = 'none';
+                // Show form with pending data
+                firstInput.value = pending[1];
+                secondInput.value = pending[2];
+                if (categorySelect && pending[6]) {
+                  categorySelect.value = pending[6].trim();
+                }
+                firstInput.disabled = false;
+                secondInput.disabled = false;
+                submitBtn.disabled = false;
+                firstInput.style.opacity = '1';
+                secondInput.style.opacity = '1';
+                submitBtn.style.opacity = '1';
+                panel.appendChild(form);
+                panel.appendChild(buttonContainer);
+              });
+              panel.appendChild(modifyBtn);
+            });
+
+            header.appendChild(warning);
+            // Disable inputs and submit button
+            firstInput.disabled = true;
+            secondInput.disabled = true;
+            submitBtn.disabled = true;
+            firstInput.style.opacity = '0.5';
+            secondInput.style.opacity = '0.5';
+            submitBtn.style.opacity = '0.5';
+          }
+        })
+        .catch(err => console.error('Error checking pending:', err));
+
+      // Close on backdrop click
+      backdrop.addEventListener('click', (e) => { if (e.target === backdrop) backdrop.remove(); });
+
+      backdrop.appendChild(panel);
+      document.body.appendChild(backdrop);
+    }
+
+    // Function to load corrections and additions for user's Add/Correction tab and archives
+    function loadCorrections(all = false, tbodyAbbrId = 'abbrCorrectionsTableBody', tbodyGlossaryId = 'glossaryCorrectionsTableBody', isReview = false, statusFilter = 'all') {
+      const username = sessionStorage.getItem('username');
+      if (!all && !username) return;
+      fetch('save_data.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'get_corrections' })
+      })
+        .then(r => {
+          if (!r.ok) throw new Error('Failed to fetch corrections');
+          return r.text();
+        })
+        .then(text => {
+          const rows = parseCSV(text);
+          if (rows.length < 1) return;
+          const headers = rows[0].map(h => (h || '').toString().trim());
+          const idx = {
+            type: headers.indexOf('type'),
+            first: headers.indexOf('first'),
+            second: headers.indexOf('second'),
+            serial: headers.indexOf('serial'),
+            status: headers.indexOf('status'),
+            username: headers.indexOf('username'),
+            category: headers.indexOf('category')
+          };
+          const data = rows.slice(1).filter(r => r && r.length > 0 && (r.join('').trim() !== '')).map(row => ({
+            type: idx.type >= 0 ? row[idx.type] : row[0],
+            first: idx.first >= 0 ? row[idx.first] : row[1],
+            second: idx.second >= 0 ? row[idx.second] : row[2],
+            serial: idx.serial >= 0 ? row[idx.serial] : '',
+            status: idx.status >= 0 ? row[idx.status] : row[3],
+            username: idx.username >= 0 ? row[idx.username] : row[4],
+            category: idx.category >= 0 ? row[idx.category] : (row[6] || '')
+          }));
+          let filtered = all ? data : data.filter(c => c.username === username);
+          if (statusFilter === 'pending') {
+            filtered = filtered.filter(c => c.status === 'Pending');
+          } else if (statusFilter === 'resolved') {
+            filtered = filtered.filter(c => c.status !== 'Pending');
+          }
+
+          // If this is the user's Add/Correction tab, populate modern card UI
+          if (!all && !isReview) {
+            userCorrState.items = filtered;
+            const badge = document.getElementById('userCorrectionsCountBadge');
+            if (badge) badge.textContent = `${filtered.length} Requests`;
+            renderUserCorrections();
+          }
+
+          // Filter for regular edit corrections (Abbr and Glossary archive fallback)
+          const abbrCorrections = filtered.filter(c => c.type === 'abbr' && c.serial !== 'ADD');
+          const glossaryCorrections = filtered.filter(c => c.type === 'glossary' && c.serial !== 'ADD');
+          const abbrTbody = document.getElementById(tbodyAbbrId);
+          if (abbrTbody) {
+            abbrTbody.innerHTML = '';
+            abbrCorrections.forEach(c => {
+              const original = allAbbrData.find(row => (row[2] || '').toString().trim() === (c.serial || '').toString().trim());
+              const firstDisplay = original ? (original[0] === c.first ? escapeHTML(c.first) : `<span style="color: #ffcccc;">${escapeHTML(original[0])}</span> → <span style="color: #ccffcc;">${escapeHTML(c.first)}</span>`) : escapeHTML(c.first);
+              const secondDisplay = original ? (original[1] === c.second ? escapeHTML(c.second) : `<span style="color: #ffcccc;">${escapeHTML(original[1])}</span> → <span style="color: #ccffcc;">${escapeHTML(c.second)}</span>`) : escapeHTML(c.second);
+              const originalCat = original ? (original[4] || '').trim() : '';
+              const categoryDisplay = originalCat === c.category.trim() ? escapeHTML(c.category) : `<span style="color: #ffcccc;">${escapeHTML(originalCat)}</span> → <span style="color: #ccffcc;">${escapeHTML(c.category)}</span>`;
+              const tr = document.createElement('tr');
+              tr.innerHTML = `<td>${firstDisplay}</td><td>${secondDisplay}</td><td>${categoryDisplay}</td><td style="color: ${getStatusColor(c.status)};">${c.status}</td>`;
+              abbrTbody.appendChild(tr);
+            });
+          }
+          const glossaryTbody = document.getElementById(tbodyGlossaryId);
+          if (glossaryTbody) {
+            glossaryTbody.innerHTML = '';
+            glossaryCorrections.forEach(c => {
+              const original = allGlossaryData.find(row => (row[2] || '').toString().trim() === (c.serial || '').toString().trim());
+              const firstDisplay = original ? (original[0] === c.first ? escapeHTML(c.first) : `<span style="color: #ffcccc;">${escapeHTML(original[0])}</span> → <span style="color: #ccffcc;">${escapeHTML(c.first)}</span>`) : escapeHTML(c.first);
+              const secondDisplay = original ? (original[1] === c.second ? escapeHTML(c.second) : `<span style="color: #ffcccc;">${escapeHTML(original[1])}</span> → <span style="color: #ccffcc;">${escapeHTML(c.second)}</span>`) : escapeHTML(c.second);
+              const tr = document.createElement('tr');
+              tr.innerHTML = `<td>${firstDisplay}</td><td>${secondDisplay}</td><td style="color: ${getStatusColor(c.status)};">${c.status}</td>`;
+              glossaryTbody.appendChild(tr);
+            });
+          }
+        })
+        .catch(err => {
+          console.error('Error loading corrections:', err);
+        });
+    }
+
+    // Modern User Add/Correction State & Handlers
+    const userCorrState = {
+      mode: 'all',
+      expandedSection: null,
+      search: '',
+      items: []
+    };
+
+    function setUserCorrMode(mode) {
+      userCorrState.mode = mode;
+      userCorrState.expandedSection = null;
+      ['all', 'pending', 'resolved'].forEach(m => {
+        const btn = document.getElementById('userCorrMode' + m.charAt(0).toUpperCase() + m.slice(1) + 'Btn');
+        if (btn) {
+          if (m === mode) btn.classList.add('active');
+          else btn.classList.remove('active');
+        }
+      });
+      renderUserCorrections();
+    }
+
+    function handleUserCorrSearch(value) {
+      userCorrState.search = (value || '').trim().toLowerCase();
+      renderUserCorrections();
+    }
+
+    function userCorrBackToOverview() {
+      userCorrState.expandedSection = null;
+      renderUserCorrections();
+    }
+
+    function showAllUserCorrSection(sectionKey) {
+      userCorrState.expandedSection = sectionKey;
+      renderUserCorrections();
+    }
+
+    function renderUserCorrections() {
+      const container = document.getElementById('userCorrectionsContainer');
+      if (!container) return;
+      container.innerHTML = '';
+
+      let items = userCorrState.items;
+      if (userCorrState.mode === 'pending') {
+        items = items.filter(c => c.status === 'Pending');
+      } else if (userCorrState.mode === 'resolved') {
+        items = items.filter(c => c.status !== 'Pending');
+      }
+
+      if (userCorrState.search) {
+        const q = userCorrState.search;
+        items = items.filter(c =>
+          (c.first || '').toLowerCase().includes(q) ||
+          (c.second || '').toLowerCase().includes(q) ||
+          (c.category || '').toLowerCase().includes(q) ||
+          (c.status || '').toLowerCase().includes(q)
+        );
+      }
+
+      const sections = [
+        {
+          key: 'abbr_add',
+          title: 'Abbreviation Additions',
+          tabType: 'add',
+          badgeClass: 'type-abbr',
+          badgeText: 'Abbr',
+          items: items.filter(c => c.type === 'abbr_add' || (c.type === 'abbr' && c.serial === 'ADD'))
+        },
+        {
+          key: 'un_abbr_add',
+          title: 'UN Abbreviation Additions',
+          tabType: 'add',
+          badgeClass: 'type-un-abbr',
+          badgeText: 'UN Abbr',
+          items: items.filter(c => c.type === 'un_abbr_add' || (c.type === 'un_abbr' && c.serial === 'ADD'))
+        },
+        {
+          key: 'glossary_add',
+          title: 'Glossary Additions',
+          tabType: 'add',
+          badgeClass: 'type-glossary',
+          badgeText: 'Glossary',
+          items: items.filter(c => c.type === 'glossary_add' || (c.type === 'glossary' && c.serial === 'ADD'))
+        },
+        {
+          key: 'abbr',
+          title: 'Abbreviation Edits',
+          tabType: 'edit',
+          badgeClass: 'type-abbr',
+          badgeText: 'Abbr',
+          items: items.filter(c => c.type === 'abbr' && c.serial !== 'ADD')
+        },
+        {
+          key: 'un_abbr',
+          title: 'UN Abbreviation Edits',
+          tabType: 'edit',
+          badgeClass: 'type-un-abbr',
+          badgeText: 'UN Abbr',
+          items: items.filter(c => c.type === 'un_abbr' && c.serial !== 'ADD')
+        },
+        {
+          key: 'glossary',
+          title: 'Glossary Edits',
+          tabType: 'edit',
+          badgeClass: 'type-glossary',
+          badgeText: 'Glossary',
+          items: items.filter(c => c.type === 'glossary' && c.serial !== 'ADD')
+        }
+      ];
+
+      // Expanded single-section view
+      if (userCorrState.expandedSection) {
+        const sec = sections.find(s => s.key === userCorrState.expandedSection);
+        if (!sec) {
+          userCorrState.expandedSection = null;
+          renderUserCorrections();
+          return;
+        }
+
+        const backBtn = document.createElement('button');
+        backBtn.type = 'button';
+        backBtn.className = 'review-back-btn';
+        backBtn.innerHTML = `&larr; Back to Overview`;
+        backBtn.onclick = () => userCorrBackToOverview();
+        container.appendChild(backBtn);
+
+        const secEl = document.createElement('div');
+        secEl.className = 'review-section';
+        secEl.innerHTML = `
+          <div class="review-section-header">
+            <div class="review-section-title">
+              <span>${sec.title}</span>
+              <span class="review-badge-counter">${sec.items.length}</span>
+            </div>
+          </div>
+        `;
+
+        if (sec.items.length === 0) {
+          secEl.innerHTML += `<div class="review-empty">No requests in this section.</div>`;
+        } else {
+          const grid = document.createElement('div');
+          grid.className = 'review-cards-grid';
+          [...sec.items].reverse().forEach(item => {
+            grid.appendChild(createReviewCard(sec.tabType, item, sec, false));
+          });
+          secEl.appendChild(grid);
+        }
+        container.appendChild(secEl);
+        return;
+      }
+
+      // Overview view: show max 5 per section
+      let totalVisible = 0;
+      sections.forEach(sec => {
+        totalVisible += sec.items.length;
+        const isLimit = !userCorrState.search && sec.items.length > 5;
+        const displayItems = isLimit ? sec.items.slice(-5).reverse() : [...sec.items].reverse();
+
+        const secEl = document.createElement('div');
+        secEl.className = 'review-section';
+
+        let headerRight = '';
+        if (isLimit) {
+          headerRight = `<button type="button" class="review-show-all-btn" onclick="showAllUserCorrSection('${sec.key}')">Show all (${sec.items.length}) &rarr;</button>`;
+        }
+
+        secEl.innerHTML = `
+          <div class="review-section-header">
+            <div class="review-section-title">
+              <span>${sec.title}</span>
+              <span class="review-badge-counter">${sec.items.length}</span>
+            </div>
+            ${headerRight}
+          </div>
+        `;
+
+        if (sec.items.length === 0) {
+          secEl.innerHTML += `<div class="review-empty">No ${userCorrState.mode === 'all' ? '' : userCorrState.mode} requests.</div>`;
+        } else {
+          const grid = document.createElement('div');
+          grid.className = 'review-cards-grid';
+          displayItems.forEach(item => {
+            grid.appendChild(createReviewCard(sec.tabType, item, sec, false));
+          });
+          secEl.appendChild(grid);
+        }
+        container.appendChild(secEl);
+      });
+
+      if (totalVisible === 0) {
+        container.innerHTML = `<div class="review-empty" style="margin-top: 15px;">No requests match your current view/filter.</div>`;
+      }
+    }
+
+    // Modern Review State Management
+    const reviewState = {
+      edit: {
+        mode: 'pending',
+        expandedSection: null,
+        search: '',
+        items: []
+      },
+      add: {
+        mode: 'pending',
+        expandedSection: null,
+        search: '',
+        items: []
+      }
+    };
+
+    function setReviewMode(tab, mode) {
+      if (!reviewState[tab]) return;
+      reviewState[tab].mode = mode;
+      reviewState[tab].expandedSection = null;
+      const pendingBtn = document.getElementById(tab === 'edit' ? 'reviewEditModePendingBtn' : 'reviewAddModePendingBtn');
+      const archiveBtn = document.getElementById(tab === 'edit' ? 'reviewEditModeArchiveBtn' : 'reviewAddModeArchiveBtn');
+      if (pendingBtn && archiveBtn) {
+        if (mode === 'pending') {
+          pendingBtn.classList.add('active');
+          archiveBtn.classList.remove('active');
+        } else {
+          pendingBtn.classList.remove('active');
+          archiveBtn.classList.add('active');
+        }
+      }
+      renderReviewTab(tab);
+    }
+
+    function handleReviewSearch(tab, value) {
+      if (!reviewState[tab]) return;
+      reviewState[tab].search = (value || '').trim().toLowerCase();
+      renderReviewTab(tab);
+    }
+
+    function reviewBackToOverview(tab) {
+      if (!reviewState[tab]) return;
+      reviewState[tab].expandedSection = null;
+      renderReviewTab(tab);
+    }
+
+    function showAllSection(tab, sectionKey) {
+      if (!reviewState[tab]) return;
+      reviewState[tab].expandedSection = sectionKey;
+      renderReviewTab(tab);
+    }
+
+    function loadReviewCorrections() {
+      fetch('save_data.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'get_corrections' })
+      })
+        .then(r => r.text())
+        .then(text => {
+          const rows = parseCSV(text);
+          if (rows.length < 1) return;
+          const headers = rows[0].map(h => (h || '').toString().trim());
+          const idx = {
+            type: headers.indexOf('type'),
+            first: headers.indexOf('first'),
+            second: headers.indexOf('second'),
+            serial: headers.indexOf('serial'),
+            status: headers.indexOf('status'),
+            username: headers.indexOf('username'),
+            category: headers.indexOf('category')
+          };
+          const data = rows.slice(1).filter(r => r && r.length > 0 && (r.join('').trim() !== '')).map(row => ({
+            type: idx.type >= 0 ? row[idx.type] : row[0],
+            first: idx.first >= 0 ? row[idx.first] : row[1],
+            second: idx.second >= 0 ? row[idx.second] : row[2],
+            serial: idx.serial >= 0 ? row[idx.serial] : '',
+            status: idx.status >= 0 ? row[idx.status] : row[3],
+            username: idx.username >= 0 ? row[idx.username] : row[4],
+            category: idx.category >= 0 ? row[idx.category] : (row[6] || '')
+          }));
+
+          const edits = data.filter(c => c.serial !== 'ADD' && !c.type.endsWith('_add'));
+          reviewState.edit.items = edits;
+
+          const pendingCount = edits.filter(c => c.status === 'Pending').length;
+          const badge = document.getElementById('reviewEditPendingBadge');
+          if (badge) badge.textContent = `${pendingCount} Pending`;
+
+          renderReviewTab('edit');
+        })
+        .catch(err => console.error('Error loading review corrections:', err));
+    }
+
+    function loadReviewAdditions() {
+      fetch('save_data.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'get_corrections' })
+      })
+        .then(r => r.text())
+        .then(text => {
+          const rows = parseCSV(text);
+          if (rows.length < 1) return;
+          const headers = rows[0].map(h => (h || '').toString().trim());
+          const idx = {
+            type: headers.indexOf('type'),
+            first: headers.indexOf('first'),
+            second: headers.indexOf('second'),
+            serial: headers.indexOf('serial'),
+            status: headers.indexOf('status'),
+            username: headers.indexOf('username'),
+            category: headers.indexOf('category')
+          };
+          const data = rows.slice(1).filter(r => r && r.length > 0 && (r.join('').trim() !== '')).map(row => ({
+            type: idx.type >= 0 ? row[idx.type] : row[0],
+            first: idx.first >= 0 ? row[idx.first] : row[1],
+            second: idx.second >= 0 ? row[idx.second] : row[2],
+            serial: idx.serial >= 0 ? row[idx.serial] : '',
+            status: idx.status >= 0 ? row[idx.status] : row[3],
+            username: idx.username >= 0 ? row[idx.username] : row[4],
+            category: idx.category >= 0 ? row[idx.category] : (row[6] || '')
+          }));
+
+          const adds = data.filter(c => c.serial === 'ADD' || c.type.endsWith('_add'));
+          reviewState.add.items = adds;
+
+          const pendingCount = adds.filter(c => c.status === 'Pending').length;
+          const badge = document.getElementById('reviewAddPendingBadge');
+          if (badge) badge.textContent = `${pendingCount} Pending`;
+
+          renderReviewTab('add');
+        })
+        .catch(err => console.error('Error loading review additions:', err));
+    }
+
+    function renderReviewTab(tab) {
+      const state = reviewState[tab];
+      if (!state) return;
+      const container = document.getElementById(tab === 'edit' ? 'reviewEditContainer' : 'reviewAddContainer');
+      if (!container) return;
+      container.innerHTML = '';
+
+      let items = state.items;
+      if (state.mode === 'pending') {
+        items = items.filter(c => c.status === 'Pending');
+      } else {
+        items = items.filter(c => c.status !== 'Pending');
+      }
+
+      if (state.search) {
+        const q = state.search;
+        items = items.filter(c => 
+          (c.first || '').toLowerCase().includes(q) ||
+          (c.second || '').toLowerCase().includes(q) ||
+          (c.username || '').toLowerCase().includes(q) ||
+          (c.category || '').toLowerCase().includes(q) ||
+          (c.status || '').toLowerCase().includes(q)
+        );
+      }
+
+      const sections = [
+        {
+          key: 'abbr',
+          title: tab === 'edit' ? 'Abbreviation Edits' : 'Abbreviation Additions',
+          badgeClass: 'type-abbr',
+          badgeText: 'Abbr',
+          items: items.filter(c => c.type === 'abbr' || c.type === 'abbr_add')
+        },
+        {
+          key: 'un_abbr',
+          title: tab === 'edit' ? 'UN Abbreviation Edits' : 'UN Abbreviation Additions',
+          badgeClass: 'type-un-abbr',
+          badgeText: 'UN Abbr',
+          items: items.filter(c => c.type === 'un_abbr' || c.type === 'un_abbr_add')
+        },
+        {
+          key: 'glossary',
+          title: tab === 'edit' ? 'Glossary Edits' : 'Glossary Additions',
+          badgeClass: 'type-glossary',
+          badgeText: 'Glossary',
+          items: items.filter(c => c.type === 'glossary' || c.type === 'glossary_add')
+        }
+      ];
+
+      // Expanded single-section view
+      if (state.expandedSection) {
+        const sec = sections.find(s => s.key === state.expandedSection);
+        if (!sec) {
+          state.expandedSection = null;
+          renderReviewTab(tab);
+          return;
+        }
+
+        const backBtn = document.createElement('button');
+        backBtn.type = 'button';
+        backBtn.className = 'review-back-btn';
+        backBtn.innerHTML = `&larr; Back to Overview`;
+        backBtn.onclick = () => reviewBackToOverview(tab);
+        container.appendChild(backBtn);
+
+        const secEl = document.createElement('div');
+        secEl.className = 'review-section';
+        secEl.innerHTML = `
+          <div class="review-section-header">
+            <div class="review-section-title">
+              <span>${sec.title}</span>
+              <span class="review-badge-counter">${sec.items.length} Pending</span>
+            </div>
+          </div>
+        `;
+
+        if (sec.items.length === 0) {
+          secEl.innerHTML += `<div class="review-empty">No pending requests in this section.</div>`;
+        } else {
+          const grid = document.createElement('div');
+          grid.className = 'review-cards-grid';
+          // All pending items
+          [...sec.items].reverse().forEach(item => {
+            grid.appendChild(createReviewCard(tab, item, sec));
+          });
+          secEl.appendChild(grid);
+        }
+        container.appendChild(secEl);
+        return;
+      }
+
+      // Overview view: show max 5 per section
+      let totalVisible = 0;
+      sections.forEach(sec => {
+        totalVisible += sec.items.length;
+        const isLimit = state.mode === 'pending' && !state.search && sec.items.length > 5;
+        const displayItems = isLimit ? sec.items.slice(-5).reverse() : [...sec.items].reverse();
+
+        const secEl = document.createElement('div');
+        secEl.className = 'review-section';
+
+        let headerRight = '';
+        if (isLimit) {
+          headerRight = `<button type="button" class="review-show-all-btn" onclick="showAllSection('${tab}', '${sec.key}')">Show all (${sec.items.length} pending) &rarr;</button>`;
+        }
+
+        secEl.innerHTML = `
+          <div class="review-section-header">
+            <div class="review-section-title">
+              <span>${sec.title}</span>
+              <span class="review-badge-counter">${sec.items.length}</span>
+            </div>
+            ${headerRight}
+          </div>
+        `;
+
+        if (sec.items.length === 0) {
+          secEl.innerHTML += `<div class="review-empty">No ${state.mode === 'pending' ? 'pending' : 'archived'} requests.</div>`;
+        } else {
+          const grid = document.createElement('div');
+          grid.className = 'review-cards-grid';
+          displayItems.forEach(item => {
+            grid.appendChild(createReviewCard(tab, item, sec));
+          });
+          secEl.appendChild(grid);
+        }
+        container.appendChild(secEl);
+      });
+
+      if (totalVisible === 0) {
+        container.innerHTML = `<div class="review-empty" style="margin-top: 15px;">No requests match your current view/filter.</div>`;
+      }
+    }
+
+    function createReviewCard(tab, item, sec, allowActions = true) {
+      const card = document.createElement('div');
+      card.className = 'review-card';
+      const isPending = item.status === 'Pending';
+      const isEdit = tab === 'edit';
+
+      // Header: only display User name in admin review tabs where allowActions is true.
+      // In the Add/Correction tab (allowActions is false), the user only views their own requests so User name is omitted.
+      const userMetaHtml = allowActions ? `
+        <div class="review-card-meta">
+          <span class="review-card-user">User: ${escapeHTML(item.username || 'guest')}</span>
+        </div>
+      ` : `<div></div>`;
+
+      const header = document.createElement('div');
+      header.className = 'review-card-header';
+      header.innerHTML = `
+        ${userMetaHtml}
+        <div style="display: flex; gap: 6px; align-items: center;">
+          <span class="review-card-badge ${sec.badgeClass}">${sec.badgeText}</span>
+          ${(!isPending || !allowActions) ? `<span class="review-status-badge ${item.status.toLowerCase()}">${escapeHTML(item.status)}</span>` : ''}
+        </div>
+      `;
+      card.appendChild(header);
+
+      // Body
+      const body = document.createElement('div');
+      body.className = 'review-card-body';
+
+      if (isEdit) {
+        let original = null;
+        if (sec.key === 'abbr' && Array.isArray(allAbbrData)) {
+          original = allAbbrData.find(row => (row[2] || '').toString().trim() === (item.serial || '').toString().trim());
+        } else if (sec.key === 'un_abbr' && Array.isArray(allUnAbbrData)) {
+          original = allUnAbbrData.find(row => (row[2] || '').toString().trim() === (item.serial || '').toString().trim());
+        } else if (sec.key === 'glossary' && Array.isArray(allGlossaryData)) {
+          original = allGlossaryData.find(row => (row[2] || '').toString().trim() === (item.serial || '').toString().trim());
+        }
+
+        const firstLabel = (sec.key === 'abbr' || sec.key === 'un_abbr') ? 'Abbreviation' : 'Term';
+        const secondLabel = (sec.key === 'abbr' || sec.key === 'un_abbr') ? 'Full Form' : 'Definition';
+
+        let firstCompare = `<span class="review-diff-same">${escapeHTML(item.first)}</span>`;
+        if (original && original[0] !== item.first) {
+          firstCompare = `<span class="review-diff-old">${escapeHTML(original[0])}</span> <span class="review-diff-arrow">&rarr;</span> <span class="review-diff-new">${escapeHTML(item.first)}</span>`;
+        }
+
+        let secondCompare = `<span class="review-diff-same">${escapeHTML(item.second)}</span>`;
+        if (original && original[1] !== item.second) {
+          secondCompare = `<span class="review-diff-old">${escapeHTML(original[1])}</span> <span class="review-diff-arrow">&rarr;</span> <span class="review-diff-new">${escapeHTML(item.second)}</span>`;
+        }
+
+        let catHtml = '';
+        if (sec.key === 'abbr') {
+          const originalCat = original ? (original[4] || '').trim() : '';
+          const newCat = (item.category || '').trim();
+          let catCompare = `<span class="review-diff-same">${escapeHTML(newCat || originalCat || 'All Svc')}</span>`;
+          if (originalCat && originalCat !== newCat) {
+            catCompare = `<span class="review-diff-old">${escapeHTML(originalCat)}</span> <span class="review-diff-arrow">&rarr;</span> <span class="review-diff-new">${escapeHTML(newCat)}</span>`;
+          }
+          catHtml = `
+            <div class="review-diff-row">
+              <span class="review-diff-label">Category</span>
+              <div class="review-diff-compare">${catCompare}</div>
+            </div>
+          `;
+        }
+
+        body.innerHTML = `
+          <div class="review-diff-row">
+            <span class="review-diff-label">${firstLabel}</span>
+            <div class="review-diff-compare">${firstCompare}</div>
+          </div>
+          <div class="review-diff-row">
+            <span class="review-diff-label">${secondLabel}</span>
+            <div class="review-diff-compare">${secondCompare}</div>
+          </div>
+          ${catHtml}
+        `;
+      } else {
+        const catBadge = (sec.key === 'abbr' && item.category) ? `<div class="review-add-cat">Category: ${escapeHTML(item.category)}</div>` : '';
+        body.innerHTML = `
+          <div class="review-add-term">${escapeHTML(item.first)}</div>
+          <div class="review-add-def">${escapeHTML(item.second)}</div>
+          ${catBadge}
+        `;
+      }
+      card.appendChild(body);
+
+      // Footer
+      if (isPending && allowActions) {
+        const footer = document.createElement('div');
+        footer.className = 'review-card-footer';
+        if (isEdit) {
+          footer.innerHTML = `
+            <button type="button" class="review-btn-approve" onclick="approveCorrection(this)" data-type="${item.type}" data-username="${escapeHTML(item.username)}" data-first="${escapeHTML(item.first)}" data-second="${escapeHTML(item.second)}" data-serial="${escapeHTML(item.serial || '')}" data-category="${escapeHTML(item.category || '')}">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Accept
+            </button>
+            <button type="button" class="review-btn-reject" onclick="denyCorrection(this)" data-type="${item.type}" data-username="${escapeHTML(item.username)}" data-first="${escapeHTML(item.first)}" data-second="${escapeHTML(item.second)}" data-serial="${escapeHTML(item.serial || '')}" data-category="${escapeHTML(item.category || '')}">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg> Reject
+            </button>
+          `;
+        } else {
+          const rawType = item.type.replace('_add', '');
+          footer.innerHTML = `
+            <button type="button" class="review-btn-approve" onclick="approveAddition(this)" data-type="${rawType}" data-username="${escapeHTML(item.username)}" data-first="${escapeHTML(item.first)}" data-second="${escapeHTML(item.second)}" data-category="${escapeHTML(item.category || 'All Svc')}">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Accept
+            </button>
+            <button type="button" class="review-btn-reject" onclick="denyAddition(this)" data-type="${rawType}" data-username="${escapeHTML(item.username)}" data-first="${escapeHTML(item.first)}" data-second="${escapeHTML(item.second)}">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg> Reject
+            </button>
+          `;
+        }
+        card.appendChild(footer);
+      }
+
+      return card;
+    }
+
+    function getStatusColor(status) {
+      switch ((status || '').toLowerCase()) {
+        case 'pending': return 'yellow';
+        case 'approved': return 'green';
+        case 'denied': return 'red';
+        default: return 'black';
+      }
+    }
+
+    // Knowledge Tab Functionality
+    async function loadUsername() {
+      try {
+        const timeoutPromise = new Promise((_, reject) =>
+          setTimeout(() => reject(new Error('Authentication timeout')), 5000)
+        );
+
+        const authPromise = fetch('auth.php?action=check').then(res => res.json());
+        const data = await Promise.race([authPromise, timeoutPromise]);
+
+        if (data.authenticated && data.username) {
+          sessionStorage.setItem('username', data.username);
+          if (data.role) {
+            sessionStorage.setItem('user_role', data.role);
+            window.currentUserRole = data.role;
+          }
+          const menuHeaderName = document.getElementById('menuHeaderName');
+          if (menuHeaderName) {
+            menuHeaderName.textContent = data.username;
+          }
+          const userRole = sessionStorage.getItem('user_role') || (data && data.role) || '';
+          if (userRole === 'admin' || userRole === 'admin_knowledge') {
+            const editAbbrBtn = document.getElementById('editAbbrBtn');
+            const editUnAbbrBtn = document.getElementById('editUnAbbrBtn');
+            const editGlossaryBtn = document.getElementById('editGlossaryBtn');
+            if (editAbbrBtn) {
+              editAbbrBtn.style.display = 'block';
+              const abbrTab = document.getElementById('abbr');
+              if (abbrTab) abbrTab.classList.add('has-edit-btn');
+            }
+            if (editUnAbbrBtn) {
+              editUnAbbrBtn.style.display = 'block';
+              const unAbbrTab = document.getElementById('un_abbr');
+              if (unAbbrTab) unAbbrTab.classList.add('has-edit-btn');
+            }
+            if (editGlossaryBtn) {
+              editGlossaryBtn.style.display = 'block';
+              const glossaryTab = document.getElementById('glossary');
+              if (glossaryTab) glossaryTab.classList.add('has-edit-btn');
+            }
+            // Show Review Edit tab
+            const reviewNav = document.querySelector('li[data-tab="review"]');
+            if (reviewNav) reviewNav.style.display = 'flex';
+            loadReviewCorrections();
+            // Show Review Add tab
+            const reviewAddNav = document.querySelector('li[data-tab="review-add"]');
+            if (reviewAddNav) reviewAddNav.style.display = 'flex';
+            loadReviewAdditions();
+          }
+        } else {
+          window.location.href = 'login.html';
+        }
+      } catch (error) {
+        console.error('Error loading username:', error);
+        const cachedUsername = sessionStorage.getItem('username');
+        if (cachedUsername) {
+          console.log('Using cached username due to auth timeout');
+          const menuHeaderName = document.getElementById('menuHeaderName');
+          if (menuHeaderName) {
+            menuHeaderName.textContent = cachedUsername;
+          }
+        } else {
+          window.location.href = 'login.html';
+        }
+      }
+    }
+
+    // Knowledge Tab Functionality
+    document.addEventListener('DOMContentLoaded', async function () {
+      // Wait for authentication to complete before loading data
+      await loadUsername();
+
+      // Load datasets only after authentication is complete
+      loadAbbrData();
+      loadUnAbbrData();
+      loadGlossaryData();
+
+      // Helper to wire smooth morphing search icon <-> clear (X) button
+      function setupMorphSearch(inputEl, btnEl, filterFn) {
+        if (!inputEl || !btnEl) return;
+        const wrapper = inputEl.closest('.search-box-wrapper');
+        if (!wrapper) return;
+
+        const updateState = () => {
+          const isFocused = document.activeElement === inputEl;
+          const hasText = inputEl.value.trim().length > 0;
+          wrapper.classList.toggle('is-active', isFocused || hasText);
+        };
+
+        inputEl.addEventListener('focus', updateState);
+        inputEl.addEventListener('blur', updateState);
+        inputEl.addEventListener('input', updateState);
+
+        // Prevent blur from firing before click when clicking the X button
+        btnEl.addEventListener('mousedown', (e) => {
+          if (wrapper.classList.contains('is-active')) {
+            e.preventDefault();
+          }
+        });
+
+        btnEl.addEventListener('click', () => {
+          if (wrapper.classList.contains('is-active')) {
+            inputEl.value = '';
+            filterFn('');
+            inputEl.blur();
+            wrapper.classList.remove('is-active');
+          } else {
+            inputEl.focus();
+          }
+        });
+
+        updateState();
+      }
+
+      // Setup Abbr search
+      const searchInput = document.getElementById('abbrSearch');
+      if (searchInput) {
+        const debounced = debounce(() => filterAbbr(searchInput.value), 250);
+        searchInput.addEventListener('input', debounced);
+        searchInput.addEventListener('keyup', debounced);
+        filterAbbr(searchInput.value);
+      }
+      setupMorphSearch(searchInput, document.getElementById('abbrClear'), filterAbbr);
+
+      // Setup UN Abbr search
+      const unAbbrSearch = document.getElementById('unAbbrSearch');
+      if (unAbbrSearch) {
+        const debouncedUN = debounce(() => filterUnAbbr(unAbbrSearch.value), 250);
+        unAbbrSearch.addEventListener('input', debouncedUN);
+        unAbbrSearch.addEventListener('keyup', debouncedUN);
+        filterUnAbbr(unAbbrSearch.value);
+      }
+      setupMorphSearch(unAbbrSearch, document.getElementById('unAbbrClear'), filterUnAbbr);
+
+      // Setup Glossary search
+      const glossarySearch = document.getElementById('glossarySearch');
+      if (glossarySearch) {
+        const debouncedG = debounce(() => filterGlossary(glossarySearch.value), 250);
+        glossarySearch.addEventListener('input', debouncedG);
+        glossarySearch.addEventListener('keyup', debouncedG);
+        filterGlossary(glossarySearch.value);
+      }
+      setupMorphSearch(glossarySearch, document.getElementById('glossaryClear'), filterGlossary);
+      
+      // Setup Abbr scroll-to-top handler
+      const abbrContainer = document.getElementById('abbrTableContainer');
+      const scrollTopAbbrBtn = document.getElementById('scrollTopAbbrBtn');
+      if (abbrContainer && scrollTopAbbrBtn) {
+        abbrContainer.addEventListener('scroll', () => {
+          scrollTopAbbrBtn.style.display = abbrContainer.scrollTop > 100 ? 'flex' : 'none';
+        });
+        scrollTopAbbrBtn.addEventListener('click', () => {
+          abbrContainer.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+
+      // Setup UN Abbr scroll-to-top handler
+      const unAbbrContainer = document.getElementById('unAbbrTableContainer');
+      const scrollTopUnAbbrBtn = document.getElementById('scrollTopUnAbbrBtn');
+      if (unAbbrContainer && scrollTopUnAbbrBtn) {
+        unAbbrContainer.addEventListener('scroll', () => {
+          scrollTopUnAbbrBtn.style.display = unAbbrContainer.scrollTop > 100 ? 'flex' : 'none';
+        });
+        scrollTopUnAbbrBtn.addEventListener('click', () => {
+          unAbbrContainer.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+
+      // Setup Glossary scroll-to-top handler
+      const glossaryContainer = document.getElementById('glossaryTableContainer');
+      const scrollTopGlossaryBtn = document.getElementById('scrollTopGlossaryBtn');
+      if (glossaryContainer && scrollTopGlossaryBtn) {
+        glossaryContainer.addEventListener('scroll', () => {
+          scrollTopGlossaryBtn.style.display = glossaryContainer.scrollTop > 100 ? 'flex' : 'none';
+        });
+        scrollTopGlossaryBtn.addEventListener('click', () => {
+          glossaryContainer.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+
+      // Edit button event listeners
+      const editAbbrBtn = document.getElementById('editAbbrBtn');
+      if (editAbbrBtn) editAbbrBtn.addEventListener('click', toggleAbbrEdit);
+
+      const editUnAbbrBtn = document.getElementById('editUnAbbrBtn');
+      if (editUnAbbrBtn) editUnAbbrBtn.addEventListener('click', toggleUnAbbrEdit);
+
+      const editGlossaryBtn = document.getElementById('editGlossaryBtn');
+      if (editGlossaryBtn) editGlossaryBtn.addEventListener('click', toggleGlossaryEdit);
+
+      const navItems = document.querySelectorAll('.nav-item');
+      const tabContents = document.querySelectorAll('.tab-content');
+
+      // Setup drag-to-scroll for horizontal navigation on touch and desktop
+      let isNavDragging = false;
+      const knowledgeNav = document.querySelector('.knowledge-nav');
+      if (knowledgeNav) {
+        let isDown = false;
+        let startX = 0;
+        let scrollStart = 0;
+        let moveDistance = 0;
+
+        // Desktop mouse drag
+        knowledgeNav.addEventListener('mousedown', (e) => {
+          isDown = true;
+          isNavDragging = false;
+          moveDistance = 0;
+          knowledgeNav.classList.add('is-dragging');
+          startX = e.pageX - knowledgeNav.offsetLeft;
+          scrollStart = knowledgeNav.scrollLeft;
+        });
+
+        window.addEventListener('mousemove', (e) => {
+          if (!isDown) return;
+          const x = e.pageX - knowledgeNav.offsetLeft;
+          const walk = x - startX;
+          moveDistance += Math.abs(walk);
+          if (Math.abs(walk) > 5) {
+            isNavDragging = true;
+          }
+          knowledgeNav.scrollLeft = scrollStart - walk;
+        });
+
+        window.addEventListener('mouseup', () => {
+          if (!isDown) return;
+          isDown = false;
+          knowledgeNav.classList.remove('is-dragging');
+          // Short delay before resetting isNavDragging so click event can check it
+          setTimeout(() => {
+            isNavDragging = false;
+          }, 60);
+        });
+
+        // Mobile touch drag distance tracking to avoid accidental tap selection
+        let touchStartX = 0;
+        knowledgeNav.addEventListener('touchstart', (e) => {
+          if (e.touches && e.touches.length > 0) {
+            touchStartX = e.touches[0].pageX;
+            isNavDragging = false;
+          }
+        }, { passive: true });
+
+        knowledgeNav.addEventListener('touchmove', (e) => {
+          if (e.touches && e.touches.length > 0) {
+            const currentX = e.touches[0].pageX;
+            if (Math.abs(currentX - touchStartX) > 8) {
+              isNavDragging = true;
+            }
+          }
+        }, { passive: true });
+
+        knowledgeNav.addEventListener('touchend', () => {
+          setTimeout(() => {
+            isNavDragging = false;
+          }, 60);
+        });
+      }
+
+      // Tab switching with auto-save if editing
+      navItems.forEach(item => {
+        item.addEventListener('click', function (e) {
+          if (isNavDragging) {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            return;
+          }
+
+          const menuOverlay = document.getElementById('menuOverlay');
+          const menuBtn = document.getElementById('menuBtn');
+          if (menuOverlay) menuOverlay.classList.remove('active');
+          if (menuBtn) menuBtn.classList.remove('active');
+
+          const currentTab = document.querySelector('.nav-item.active');
+          if (currentTab) {
+            const currentTabId = currentTab.getAttribute('data-tab');
+            if (currentTabId === 'abbr' && isEditingAbbr) {
+              saveAbbrData();
+            } else if (currentTabId === 'un_abbr' && isEditingUnAbbr) {
+              saveUnAbbrData();
+            } else if (currentTabId === 'glossary' && isEditingGlossary) {
+              saveGlossaryData();
+            }
+          }
+          navItems.forEach(nav => nav.classList.remove('active'));
+          tabContents.forEach(content => content.classList.remove('active'));
+          this.classList.add('active');
+          const tabId = this.getAttribute('data-tab');
+          const contentEl = document.getElementById(tabId);
+          if (contentEl) {
+            contentEl.classList.add('active');
+          } else {
+            console.warn('Tab content not found for id:', tabId);
+          }
+          // Refresh data for tabs on activation
+          if (tabId === 'review') {
+            loadReviewCorrections();
+          } else if (tabId === 'review-add') {
+            loadReviewAdditions();
+          } else if (tabId === 'correction') {
+            loadCorrections(false);
+          } else if (tabId === 'un_abbr') {
+            loadUnAbbrData();
+          }
+        });
+      });
+    });
+
+    // Global variable for abbr data
+    let allAbbrData = [];
+    // Current search term for highlighting (empty means no highlight)
+    let abbrHighlight = '';
+
+    // Global variable for UN abbr data
+    let allUnAbbrData = [];
+    let unAbbrHighlight = '';
+
+    // Global variable for glossary data
+    let allGlossaryData = [];
+    let glossaryHighlight = '';
+
+    async function loadAbbrData() {
+      try {
+        // Version-aware caching
+        let serverVersion = '';
+        try {
+          const vres = await fetch('version.php', { cache: 'no-store' });
+          const vjson = await vres.json();
+          serverVersion = (vjson && vjson.versions && vjson.versions.abbr_csv) ? String(vjson.versions.abbr_csv) : '';
+        } catch (_) { }
+
+        const cachedVersion = localStorage.getItem('abbr_csv_version') || '';
+        let cachedText = localStorage.getItem('abbr_csv_text') || '';
+        
+        // Self-healing: if cached content is HTML (meaning a past session redirect/error was cached), clear it
+        if (cachedText && (cachedText.trim().startsWith('<!') || cachedText.trim().startsWith('<html'))) {
+          cachedText = '';
+          localStorage.removeItem('abbr_csv_text');
+          localStorage.removeItem('abbr_csv_version');
+        }
+
+        let text = '';
+        if (serverVersion && cachedVersion === serverVersion && cachedText) {
+          text = cachedText;
+        } else {
+          const response = await fetch('database.php?file=abbr', { cache: 'no-store' });
+          if (!response.ok) {
+            throw new Error(`Failed to fetch abbreviations CSV: ${response.status} ${response.statusText}`);
+          }
+          text = await response.text();
+          
+          // Verify that we did not receive HTML (e.g. login redirect or error page)
+          const contentType = response.headers.get('content-type') || '';
+          if (contentType.includes('text/html') || text.trim().startsWith('<!') || text.trim().startsWith('<html')) {
+            throw new Error('Received HTML response instead of valid CSV data');
+          }
+          
+          try {
+            localStorage.setItem('abbr_csv_text', text);
+            if (serverVersion) localStorage.setItem('abbr_csv_version', serverVersion);
+          } catch (_) { }
+        }
+        const rows = parseCSV(text);
+        allAbbrData = rows.slice(1);
+        renderAbbr(allAbbrData);
+
+        // Ensure table is visible on mobile after rendering
+        setTimeout(() => {
+          const tableContainer = document.getElementById('abbrTableContainer');
+          if (tableContainer) {
+            tableContainer.style.display = 'block';
+            tableContainer.style.visibility = 'visible';
+          }
+        }, 100);
+      } catch (error) {
+        console.error('Error loading abbreviations:', error);
+        // Fallback: show empty table with error message
+        const tbody = document.querySelector('#abbrTableBody');
+        if (tbody) {
+          tbody.innerHTML = '<tr><td colspan="2" style="text-align: center; color: #ff6b6b;">Error loading data. Please refresh the page.</td></tr>';
+        }
+      }
+    }
+
+    function renderAbbr(data) {
+      const tbody = document.querySelector('#abbrTableBody');
+      if (!tbody) return;
+      tbody.innerHTML = '';
+      const starred = data.filter(row => isUserInStar(row));
+      const others = data.filter(row => !isUserInStar(row));
+      const ordered = [...starred, ...others];
+      const categoryColors = {
+        'Army': '#00e3a6',
+        'Navy': '#ffffff',
+        'Airforce': '#14aaf1'
+      };
+
+      ordered.forEach(row => {
+        if (row.length >= 2) {
+          const tr = document.createElement('tr');
+          const abbr = (row[0] || '').toString();
+          const full = (row[1] || '').toString();
+          const serial = (row[2] || '').toString();
+          const category = (row[4] || '').toString().trim();
+
+          const td1 = document.createElement('td');
+          const td2 = document.createElement('td');
+          td1.dataset.orig = abbr;
+          td2.dataset.orig = full;
+          tr.dataset.serial = serial;
+
+          // Apply category color if defined
+          const rowColor = categoryColors[category];
+          if (rowColor) {
+            td1.style.color = rowColor;
+            td2.style.color = rowColor;
+          }
+
+          if (isUserInStar(row)) {
+            tr.style.backgroundColor = 'rgba(255,215,0,0.05)';
+          }
+          td1.innerHTML = `<span class="clickable-text" data-value="${escapeHTML(abbr)}" data-serial="${escapeHTML(serial)}">${abbrHighlight ? highlightNormalized(abbr, abbrHighlight) : escapeHTML(abbr)}</span>`;
+          td2.innerHTML = abbrHighlight ? highlightNormalized(full, abbrHighlight) : escapeHTML(full);
+          tr.appendChild(td1);
+          tr.appendChild(td2);
+          tbody.appendChild(tr);
+        }
+      });
+    }
+
+    // DOM-based filtering with safe highlighting that preserves entities
+    function filterAbbr(searchTerm) {
+      // Store term for highlighting during render
+      abbrHighlight = (searchTerm || '').trim();
+
+      // Get fuzzy‑matched rows
+      const filtered = performSearch(allAbbrData, abbrHighlight);
+      // Rank rows: exact > substring > fuzzy
+      const scored = filtered.map(row => ({ row, score: matchScore(row, abbrHighlight) }));
+      scored.sort((a, b) => b.score - a.score);
+      const ranked = scored.map(item => item.row);
+
+      // Keep starred rows on top while preserving ranking order
+      const ordered = applyRowOrder(ranked);
+      renderAbbr(ordered);
+    }
+
+    function highlightPlain(text, query) {
+      if (!query) return escapeHTML(text);
+      var src = String(text);
+
+      const queryWords = query.trim().toLowerCase().split(/\s+/).filter(word => word.length > 0);
+      if (queryWords.length === 0) return escapeHTML(text);
+
+      // Escape first, then inject <mark> without escaping again
+      var escaped = escapeHTML(src);
+      // Avoid highlighting inside any existing HTML tags (defensive)
+      var parts = escaped.split(/(<[^>]*>)/g);
+
+      // Highlight each word using a safe regex on the escaped output
+      queryWords.forEach(w => {
+        if (!w) return;
+        var escapedWord = w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        var re = new RegExp('\\b' + escapedWord.replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&') + '\\b', 'ig');
+        parts = parts.map(p => {
+          if (!p || p[0] === '<') return p;
+          return p.replace(re, '<mark>$&</mark>');
+        });
+      });
+
+      return parts.join('');
+    }
+
+    function highlightNormalized(text, query) {
+      if (!query) return escapeHTML(text);
+      var src = String(text);
+      var lower = src.toLowerCase();
+
+      const queryWords = query.trim().toLowerCase().split(/\s+/).filter(word => word.length > 0);
+      if (queryWords.length === 0) return escapeHTML(text);
+
+      // Escape first; all match positions are computed against the raw string
+      var escaped = escapeHTML(src);
+
+      // Collect raw-string match ranges for all words
+      var ranges = [];
+      queryWords.forEach(word => {
+        if (!word) return;
+        var nq = normalizeForCompare(word);
+        if (!nq) return;
+
+        var pattern = nq.split('').join('[^a-z0-9]*');
+        var re = new RegExp(pattern, 'ig');
+        var m;
+        while ((m = re.exec(lower)) !== null) {
+          ranges.push({ start: m.index, end: m.index + m[0].length });
+          if (re.lastIndex === m.index) re.lastIndex++;
+        }
+      });
+
+      if (ranges.length === 0) return escaped;
+
+      // Merge overlapping ranges
+      ranges.sort((a, b) => a.start - b.start);
+      var merged = [];
+      ranges.forEach(r => {
+        var last = merged[merged.length - 1];
+        if (!last || r.start > last.end) merged.push({ start: r.start, end: r.end });
+        else last.end = Math.max(last.end, r.end);
+      });
+
+      // Build output based on raw indices, but splice into escaped by mapping raw slices -> escaped slices
+      // This works because we splice using raw slices that are individually escaped.
+      var out = '';
+      var pos = 0;
+      merged.forEach(r => {
+        out += escapeHTML(src.slice(pos, r.start));
+        out += '<mark>' + escapeHTML(src.slice(r.start, r.end)) + '</mark>';
+        pos = r.end;
+      });
+      out += escapeHTML(src.slice(pos));
+      return out;
+    }
+
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // Helper: does the given data row have the logged-in username in its star column?
+    // Row format: [col1, col2, serial, star, ...]
+    function isUserInStar(row) {
+      const username = (sessionStorage.getItem('username') || '').trim();
+      if (!username) return false;
+      const starCell = row[3] || '';
+      const tokens = (starCell + '').split(',').map(s => s.trim()).filter(Boolean);
+      return tokens.some(t => t.toLowerCase() === username.toLowerCase());
+    }
+
+    // Debounce helper to limit rapid calls
+    function debounce(fn, delay) {
+      let timer;
+      return function (...args) {
+        clearTimeout(timer);
+        timer = setTimeout(() => fn.apply(this, args), delay);
+      }
+    }
+
+    // Normalization helper for punctuation-insensitive comparisons
+    function normalizeForCompare(str) {
+      return String(str)
+        .toLowerCase()
+        // remove all non-alphanumeric characters to equate variants like "F Echelon", "F-Echelon", "'F' Echelon"
+        .replace(/[^a-z0-9]+/g, '');
+    }
+
+    // Simple fuzzy matcher: returns true if query is a substring or within edit distance 1
+    // Enhanced to also check if all query characters appear in order within the text
+    function fuzzyMatch(text, query) {
+      const lower = (text || '').toLowerCase();
+      const q = (query || '').toLowerCase();
+      if (!q) return true;
+      if (lower.includes(q)) return true;
+
+      // Enhanced proximity matching: check if all query chars appear in order
+      if (q.length <= 3) { // Only for short queries (2-3 chars)
+        let pos = -1;
+        let allCharsFound = true;
+        for (let i = 0; i < q.length; i++) {
+          pos = lower.indexOf(q[i], pos + 1);
+          if (pos === -1) {
+            allCharsFound = false;
+            break;
+          }
+        }
+        if (allCharsFound) return true;
+      }
+
+      // quick edit distance check (allow at most one edit)
+      if (Math.abs(lower.length - q.length) > 1) return false;
+      let edits = 0;
+      let i = 0, j = 0;
+      while (i < lower.length && j < q.length) {
+        if (lower[i] !== q[j]) {
+          edits++;
+          if (edits > 1) return false;
+          if (lower.length > q.length) i++; // deletion
+          else if (lower.length < q.length) j++; // insertion
+          else { i++; j++; } // substitution
+        } else { i++; j++; }
+      }
+      // Account for trailing characters
+      edits += (lower.length - i) + (q.length - j);
+      return edits <= 1;
+    }
+
+    // Filter data rows using fuzzy matching on any column with multi-word support
+    function performSearch(data, query) {
+      const q = (query || '').trim();
+      if (!q) return data;
+
+      // Split query into individual words for multi-word partial matching
+      const queryWords = q.toLowerCase().split(/\s+/).filter(word => word.length > 0);
+      const normalizedQueryWords = queryWords.map(word => normalizeForCompare(word));
+
+      return data.filter(row => {
+        // Include if any cell matches by fuzzy raw, or by normalized substring/equality
+        return row.some(cell => {
+          const cellStr = (cell || '').toString();
+          const cellLower = cellStr.toLowerCase();
+          const cellNorm = normalizeForCompare(cellStr);
+
+          // Check if ALL query words are found in the cell
+          const allWordsMatch = queryWords.every(word =>
+            cellLower.includes(word) ||
+            (normalizedQueryWords[queryWords.indexOf(word)] && cellNorm.includes(normalizedQueryWords[queryWords.indexOf(word)])) ||
+            fuzzyMatch(cellStr, word)
+          );
+
+          // Also check for the full phrase match (existing behavior)
+          const fullPhraseMatch = cellLower.includes(q) ||
+            (normalizeForCompare(q) && cellNorm.includes(normalizeForCompare(q))) ||
+            fuzzyMatch(cellStr, q);
+
+          return allWordsMatch || fullPhraseMatch;
+        });
+      });
+    }
+
+    // Enhanced match scoring system with field-weighted priority and multi-word support
+    // Primary field (abbr/term): Exact=20, Starts=16, Contains=12, Fuzzy=4
+    // Secondary field (full_form/definition): Exact=10, Starts=8, Contains=6, Fuzzy=2
+    function matchScore(row, query) {
+      if (!query) return 0;
+      const q = query.trim().toLowerCase();
+      const nq = normalizeForCompare(q);
+      let maxScore = 0;
+
+      // Split query into words for multi-word scoring
+      const queryWords = q.split(/\s+/).filter(word => word.length > 0);
+      const normalizedQueryWords = queryWords.map(word => normalizeForCompare(word));
+      const isMultiWord = queryWords.length > 1;
+
+      for (let i = 0; i < row.length; i++) {
+        const cellRaw = (row[i] || '').toString();
+        const cell = cellRaw.toLowerCase();
+        const cellNorm = normalizeForCompare(cellRaw);
+
+        // Determine if this is primary field (index 0) or secondary field (index 1)
+        const isPrimaryField = i === 0;
+        const weight = isPrimaryField ? 2 : 1; // Primary field gets 2x weight
+
+        // Full phrase exact match (including text inside parentheses)
+        const bracketMatch = cell.match(/\(([^)]+)\)/);
+        const bracketText = bracketMatch ? bracketMatch[1].trim() : '';
+        if (cell === q || (nq && cellNorm === nq) ||
+          (bracketText && bracketText.toLowerCase() === q)) {
+          maxScore = Math.max(maxScore, 30 * weight);
+        }
+        // Full phrase starts with
+        else if (cell.startsWith(q) || (nq && cellNorm.startsWith(nq))) {
+          maxScore = Math.max(maxScore, 16 * weight);
+        }
+        // Exact sequence match (including spaces) - highest priority for partial matches
+        else if (cell.includes(q) && q.includes(' ')) {
+          maxScore = Math.max(maxScore, 18 * weight); // Higher than starts-with (16) but lower than exact (30)
+        }
+        // Full phrase contains
+        else if (cell.includes(q) || (nq && cellNorm.includes(nq))) {
+          maxScore = Math.max(maxScore, 12 * weight);
+        }
+        // Multi-word partial matching (bonus for matching all words)
+        else if (isMultiWord) {
+          // Check for exact spacing match first (highest priority for multi-word)
+          const exactSpacingMatch = cell.includes(q) || (nq && cellNorm.includes(nq));
+
+          if (exactSpacingMatch) {
+            // Give higher score for exact spacing than regular contains
+            maxScore = Math.max(maxScore, 14 * weight); // Between contains (12) and starts-with (16)
+          } else {
+            const allWordsMatch = queryWords.every(word =>
+              cell.includes(word) ||
+              (normalizedQueryWords[queryWords.indexOf(word)] && cellNorm.includes(normalizedQueryWords[queryWords.indexOf(word)])) ||
+              fuzzyMatch(cellRaw, word)
+            );
+
+            if (allWordsMatch) {
+              // Calculate score based on how many words match and their positions
+              let wordScore = 0;
+              queryWords.forEach(word => {
+                if (cell.includes(word)) wordScore += 8;
+                else if (normalizedQueryWords[queryWords.indexOf(word)] && cellNorm.includes(normalizedQueryWords[queryWords.indexOf(word)])) wordScore += 6;
+                else if (fuzzyMatch(cellRaw, word)) wordScore += 2;
+              });
+              maxScore = Math.max(maxScore, wordScore * weight);
+            }
+          }
+        }
+        // Single word fuzzy match
+        else if (fuzzyMatch(cellRaw, q)) {
+          maxScore = Math.max(maxScore, 4 * weight);
+        }
+      }
+
+      return maxScore;
+    }
+
+    // Keep starred rows (golden) on top while preserving order within groups
+    function applyRowOrder(data) {
+      const starred = data.filter(row => isUserInStar(row));
+      const others = data.filter(row => !isUserInStar(row));
+      return [...starred, ...others];
+    }
+
+    // -------- UN Abbr Tab Logic --------
+    async function loadUnAbbrData() {
+      try {
+        let serverVersion = '';
+        try {
+          const vres = await fetch('version.php', { cache: 'no-store' });
+          const vjson = await vres.json();
+          serverVersion = (vjson && vjson.versions && vjson.versions.un_abbr_csv) ? String(vjson.versions.un_abbr_csv) : '';
+        } catch (_) { }
+
+        const cachedVersion = localStorage.getItem('un_abbr_csv_version') || '';
+        let cachedText = localStorage.getItem('un_abbr_csv_text') || '';
+        
+        if (cachedText && (cachedText.trim().startsWith('<!') || cachedText.trim().startsWith('<html'))) {
+          cachedText = '';
+          localStorage.removeItem('un_abbr_csv_text');
+          localStorage.removeItem('un_abbr_csv_version');
+        }
+
+        let text = '';
+        if (serverVersion && cachedVersion === serverVersion && cachedText) {
+          text = cachedText;
+        } else {
+          const response = await fetch('database.php?file=un_abbr', { cache: 'no-store' });
+          if (!response.ok) {
+            throw new Error(`Failed to fetch UN abbreviations CSV: ${response.status} ${response.statusText}`);
+          }
+          text = await response.text();
+          
+          const contentType = response.headers.get('content-type') || '';
+          if (contentType.includes('text/html') || text.trim().startsWith('<!') || text.trim().startsWith('<html')) {
+            throw new Error('Received HTML response instead of valid CSV data');
+          }
+          
+          try {
+            localStorage.setItem('un_abbr_csv_text', text);
+            if (serverVersion) localStorage.setItem('un_abbr_csv_version', serverVersion);
+          } catch (_) { }
+        }
+        const rows = parseCSV(text);
+        allUnAbbrData = rows.slice(1);
+        renderUnAbbr(allUnAbbrData);
+
+        setTimeout(() => {
+          const tableContainer = document.getElementById('unAbbrTableContainer');
+          if (tableContainer) {
+            tableContainer.style.display = 'block';
+            tableContainer.style.visibility = 'visible';
+          }
+        }, 100);
+      } catch (error) {
+        console.error('Error loading UN abbreviations:', error);
+        const tbody = document.querySelector('#unAbbrTableBody');
+        if (tbody) {
+          tbody.innerHTML = '<tr><td colspan="2" style="text-align: center; color: #ff6b6b;">Error loading data. Please refresh the page.</td></tr>';
+        }
+      }
+    }
+
+    function renderUnAbbr(data) {
+      const tbody = document.querySelector('#unAbbrTableBody');
+      if (!tbody) return;
+      tbody.innerHTML = '';
+      const starred = data.filter(row => isUserInStar(row));
+      const others = data.filter(row => !isUserInStar(row));
+      const ordered = [...starred, ...others];
+
+      ordered.forEach(row => {
+        if (row.length >= 2) {
+          const tr = document.createElement('tr');
+          const abbr = (row[0] || '').toString();
+          const full = (row[1] || '').toString();
+          const serial = (row[2] || '').toString();
+
+          const td1 = document.createElement('td');
+          const td2 = document.createElement('td');
+          td1.dataset.orig = abbr;
+          td2.dataset.orig = full;
+          tr.dataset.serial = serial;
+
+          if (isUserInStar(row)) {
+            tr.style.backgroundColor = 'rgba(255,215,0,0.05)';
+          }
+          td1.innerHTML = `<span class="clickable-text" data-value="${escapeHTML(abbr)}" data-serial="${escapeHTML(serial)}">${unAbbrHighlight ? highlightNormalized(abbr, unAbbrHighlight) : escapeHTML(abbr)}</span>`;
+          td2.innerHTML = unAbbrHighlight ? highlightNormalized(full, unAbbrHighlight) : escapeHTML(full);
+          tr.appendChild(td1);
+          tr.appendChild(td2);
+          tbody.appendChild(tr);
+        }
+      });
+    }
+
+    function filterUnAbbr(searchTerm) {
+      unAbbrHighlight = (searchTerm || '').trim();
+      const filtered = performSearch(allUnAbbrData, unAbbrHighlight);
+      const scored = filtered.map(row => ({ row, score: matchScore(row, unAbbrHighlight) }));
+      scored.sort((a, b) => b.score - a.score);
+      const ranked = scored.map(item => item.row);
+      const ordered = applyRowOrder(ranked);
+      renderUnAbbr(ordered);
+    }
+
+    // -------- Glossary Tab Logic (definitions in script) --------
+    async function loadGlossaryData() {
+      try {
+        // Version-aware caching
+        let serverVersion = '';
+        try {
+          const vres = await fetch('version.php', { cache: 'no-store' });
+          const vjson = await vres.json();
+          serverVersion = (vjson && vjson.versions && vjson.versions.glossary_csv) ? String(vjson.versions.glossary_csv) : '';
+        } catch (_) { }
+
+        const cachedVersion = localStorage.getItem('glossary_csv_version') || '';
+        let cachedText = localStorage.getItem('glossary_csv_text') || '';
+        
+        // Self-healing: if cached content is HTML (meaning a past session redirect/error was cached), clear it
+        if (cachedText && (cachedText.trim().startsWith('<!') || cachedText.trim().startsWith('<html'))) {
+          cachedText = '';
+          localStorage.removeItem('glossary_csv_text');
+          localStorage.removeItem('glossary_csv_version');
+        }
+
+        let text = '';
+        if (serverVersion && cachedVersion === serverVersion && cachedText) {
+          text = cachedText;
+        } else {
+          const response = await fetch('database.php?file=glossary', { cache: 'no-store' });
+          if (!response.ok) {
+            throw new Error(`Failed to fetch glossary CSV: ${response.status} ${response.statusText}`);
+          }
+          text = await response.text();
+          
+          // Verify that we did not receive HTML (e.g. login redirect or error page)
+          const contentType = response.headers.get('content-type') || '';
+          if (contentType.includes('text/html') || text.trim().startsWith('<!') || text.trim().startsWith('<html')) {
+            throw new Error('Received HTML response instead of valid CSV data');
+          }
+          
+          try {
+            localStorage.setItem('glossary_csv_text', text);
+            if (serverVersion) localStorage.setItem('glossary_csv_version', serverVersion);
+          } catch (_) { }
+        }
+        const rows = parseCSV(text);
+        allGlossaryData = rows.slice(1);
+        renderGlossary(allGlossaryData);
+
+        // Ensure table is visible on mobile after rendering
+        setTimeout(() => {
+          const tableContainer = document.getElementById('glossaryTableContainer');
+          if (tableContainer) {
+            tableContainer.style.display = 'block';
+            tableContainer.style.visibility = 'visible';
+          }
+        }, 100);
+      } catch (error) {
+        console.error('Error loading glossary:', error);
+        // Fallback: show empty table with error message
+        const tbody = document.querySelector('#glossaryTableBody');
+        if (tbody) {
+          tbody.innerHTML = '<tr><td colspan="2" style="text-align: center; color: #ff6b6b;">Error loading data. Please refresh the page.</td></tr>';
+        }
+      }
+    }
+
+    function renderGlossary(data) {
+      const tbody = document.querySelector('#glossaryTableBody');
+      if (!tbody) return;
+      tbody.innerHTML = '';
+      const starred = data.filter(row => isUserInStar(row));
+      const others = data.filter(row => !isUserInStar(row));
+      const ordered = [...starred, ...others];
+      ordered.forEach(row => {
+        if (row.length >= 2) {
+          const tr = document.createElement('tr');
+          const term = (row[0] || '').toString();
+          const def = (row[1] || '').toString();
+          const serial = (row[2] || '').toString();
+          const td1 = document.createElement('td');
+          const td2 = document.createElement('td');
+          td1.dataset.orig = term;
+          td2.dataset.orig = def;
+          tr.dataset.serial = serial;
+          if (isUserInStar(row)) {
+            tr.style.backgroundColor = 'rgba(255,215,0,0.05)';
+          }
+          td1.innerHTML = `<span class="clickable-text" data-value="${escapeHTML(term)}" data-serial="${escapeHTML(serial)}">${glossaryHighlight ? highlightNormalized(term, glossaryHighlight) : escapeHTML(term)}</span>`;
+          td2.innerHTML = glossaryHighlight ? highlightNormalized(def, glossaryHighlight) : escapeHTML(def);
+          tr.appendChild(td1);
+          tr.appendChild(td2);
+          tbody.appendChild(tr);
+        }
+      });
+    }
+
+    function filterGlossary(searchTerm) {
+      glossaryHighlight = (searchTerm || '').trim();
+
+      const filtered = performSearch(allGlossaryData, glossaryHighlight);
+      const scored = filtered.map(row => ({ row, score: matchScore(row, glossaryHighlight) }));
+      scored.sort((a, b) => b.score - a.score);
+      const ranked = scored.map(item => item.row);
+      const ordered = applyRowOrder(ranked);
+      renderGlossary(ordered);
+    }
+
+    function parseCSV(text) {
+      const rows = [];
+      let row = [];
+      let cur = '';
+      let inQ = false;
+      const len = text.length;
+      for (let i = 0; i < len; i++) {
+        const c = text[i];
+        const n = text[i + 1];
+        if (c === '"') {
+          if (inQ && n === '"') { // Escaped quote
+            cur += '"';
+            i++; // skip next quote
+          } else {
+            inQ = !inQ; // toggle quoting
+          }
+        } else if (c === ',' && !inQ) {
+          row.push(cur);
+          cur = '';
+        } else if (!inQ && (c === '\n' || c === '\r')) {
+          // End of record
+          row.push(cur);
+          rows.push(row);
+          row = [];
+          cur = '';
+          // Treat CRLF as a single newline by skipping the LF after CR
+          if (c === '\r' && n === '\n') { i++; }
+        } else {
+          cur += c;
+        }
+      }
+      // Flush last value if any content or if trailing newline was not present
+      if (cur.length > 0 || row.length > 0) {
+        row.push(cur);
+        rows.push(row);
+      }
+      return rows;
+    }
+
+    // Edit functionality
+    let isEditingAbbr = false;
+    let isEditingUnAbbr = false;
+    let isEditingGlossary = false;
+
+    function toggleAbbrEdit() {
+      console.log('toggleAbbrEdit called, isEditingAbbr:', isEditingAbbr);
+      if (isEditingAbbr) {
+        saveAbbrData();
+      } else {
+        enterAbbrEdit();
+      }
+    }
+
+    function toggleUnAbbrEdit() {
+      console.log('toggleUnAbbrEdit called, isEditingUnAbbr:', isEditingUnAbbr);
+      if (isEditingUnAbbr) {
+        saveUnAbbrData();
+      } else {
+        enterUnAbbrEdit();
+      }
+    }
+
+    function decodeHTMLEntities(str) {
+      // Decode common HTML entities by leveraging the browser parser
+      const div = document.createElement('div');
+      div.innerHTML = String(str);
+      return div.textContent || div.innerText || '';
+    }
+
+    function getCellPlainText(element) {
+      // Prefer innerText to preserve visual line breaks from <div> and <br>
+      // Falls back to textContent. Normalize NBSP and CRLF.
+      let s = (element && element.innerText !== undefined) ? element.innerText : (element ? element.textContent : '');
+      s = String(s)
+        .replace(/\u00A0/g, ' ')   // non-breaking spaces -> normal spaces
+        .replace(/\r\n?/g, '\n'); // CRLF/CR -> LF
+      return s.trim();
+    }
+
+    function toggleGlossaryEdit() {
+      console.log('toggleGlossaryEdit called, isEditingGlossary:', isEditingGlossary);
+      if (isEditingGlossary) {
+        saveGlossaryData();
+      } else {
+        enterGlossaryEdit();
+      }
+    }
+
+    function enterAbbrEdit() {
+      isEditingAbbr = true;
+      const tbody = document.getElementById('abbrTableBody');
+      const cells = tbody.querySelectorAll('td');
+      cells.forEach(cell => {
+        cell.contentEditable = 'true';
+        cell.style.border = '1px solid rgba(0,247,255,0.3)';
+        // Set to plain text for editing (decoded from any entities)
+        const orig = cell.dataset.orig != null ? cell.dataset.orig : cell.textContent;
+        cell.textContent = decodeHTMLEntities(orig);
+      });
+      document.getElementById('abbrTable').classList.add('edit-mode');
+      const btn = document.getElementById('editAbbrBtn');
+      btn.innerHTML = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+    <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    <polyline points="17,21 17,13 7,13 7,21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    <polyline points="7,3 7,8 15,8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  </svg>`;
+      btn.title = 'Save Changes';
+      btn.classList.add('save-mode');
+    }
+
+    function enterGlossaryEdit() {
+      isEditingGlossary = true;
+      const tbody = document.getElementById('glossaryTableBody');
+      const cells = tbody.querySelectorAll('td');
+      cells.forEach(cell => {
+        cell.contentEditable = 'true';
+        cell.style.border = '1px solid rgba(0,247,255,0.3)';
+        // Set to plain text for editing (decoded from any entities)
+        const orig = cell.dataset.orig != null ? cell.dataset.orig : cell.textContent;
+        cell.textContent = decodeHTMLEntities(orig);
+      });
+      document.getElementById('glossaryTable').classList.add('edit-mode');
+      const btn = document.getElementById('editGlossaryBtn');
+      btn.innerHTML = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+    <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    <polyline points="17,21 17,13 7,13 7,21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    <polyline points="7,3 7,8 15,8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  </svg>`;
+      btn.title = 'Save Changes';
+      btn.classList.add('save-mode');
+    }
+
+    function enterUnAbbrEdit() {
+      isEditingUnAbbr = true;
+      const tbody = document.getElementById('unAbbrTableBody');
+      const cells = tbody.querySelectorAll('td');
+      cells.forEach(cell => {
+        cell.contentEditable = 'true';
+        cell.style.border = '1px solid rgba(0,247,255,0.3)';
+        const orig = cell.dataset.orig != null ? cell.dataset.orig : cell.textContent;
+        cell.textContent = decodeHTMLEntities(orig);
+      });
+      document.getElementById('unAbbrTable').classList.add('edit-mode');
+      const btn = document.getElementById('editUnAbbrBtn');
+      btn.innerHTML = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+    <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    <polyline points="17,21 17,13 7,13 7,21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    <polyline points="7,3 7,8 15,8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  </svg>`;
+      btn.title = 'Save Changes';
+      btn.classList.add('save-mode');
+    }
+
+    function showNotification(message, type = 'success') {
+      const notif = document.getElementById('knowledgeNotification');
+      if (!notif) return;
+      notif.textContent = message;
+      notif.className = 'notification ' + type + ' show';
+      setTimeout(() => {
+        notif.classList.remove('show');
+      }, 2000);
+    }
+
+    async function saveAbbrData() {
+      console.log('saveAbbrData called');
+      const tbody = document.getElementById('abbrTableBody');
+      const rows = tbody.querySelectorAll('tr');
+      const data = [];
+      rows.forEach(row => {
+        const cells = row.querySelectorAll('td');
+        if (cells.length >= 2) {
+          const serial = row.dataset.serial;
+          // Only send first, second, serial. Backend preserves Serial/Star columns.
+          data.push([getCellPlainText(cells[0]), getCellPlainText(cells[1]), serial]);
+        }
+      });
+      console.log('Data to save:', data);
+      try {
+        const r = await fetch('save_data.php', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'save_knowledge',
+            type: 'abbr',
+            data: data
+          })
+        });
+        console.log('Fetch response status:', r.status);
+        const res = await r.json();
+        console.log('Parsed response:', res);
+        if (res.message === 'Data saved successfully!') {
+          exitAbbrEdit();
+          loadAbbrData();
+          showNotification('Abbr Updated');
+          return true;
+        } else {
+          alert('Save failed: ' + res.message);
+          return false;
+        }
+      } catch (err) {
+        console.error('Save error:', err);
+        alert('Save failed');
+        return false;
+      }
+    }
+
+    async function saveUnAbbrData() {
+      console.log('saveUnAbbrData called');
+      const tbody = document.getElementById('unAbbrTableBody');
+      const rows = tbody.querySelectorAll('tr');
+      const data = [];
+      rows.forEach(row => {
+        const cells = row.querySelectorAll('td');
+        if (cells.length >= 2) {
+          const serial = row.dataset.serial;
+          data.push([getCellPlainText(cells[0]), getCellPlainText(cells[1]), serial]);
+        }
+      });
+      console.log('Data to save (UN Abbr):', data);
+      try {
+        const r = await fetch('save_data.php', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'save_knowledge',
+            type: 'un_abbr',
+            data: data
+          })
+        });
+        const res = await r.json();
+        if (res.message === 'Data saved successfully!') {
+          exitUnAbbrEdit();
+          loadUnAbbrData();
+          showNotification('UN Abbr Updated');
+          return true;
+        } else {
+          alert('Save failed: ' + res.message);
+          return false;
+        }
+      } catch (err) {
+        console.error('Save error (UN Abbr):', err);
+        alert('Save failed');
+        return false;
+      }
+    }
+
+    async function saveGlossaryData() {
+      console.log('saveGlossaryData called');
+      const tbody = document.getElementById('glossaryTableBody');
+      const rows = tbody.querySelectorAll('tr');
+      const data = [];
+      rows.forEach(row => {
+        const cells = row.querySelectorAll('td');
+        if (cells.length >= 2) {
+          const serial = row.dataset.serial;
+          data.push([getCellPlainText(cells[0]), getCellPlainText(cells[1]), serial]);
+        }
+      });
+      console.log('Data to save:', data);
+      try {
+        const r = await fetch('save_data.php', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'save_knowledge',
+            type: 'glossary',
+            data: data
+          })
+        });
+        const res = await r.json();
+        console.log('Parsed response:', res);
+        if (res.message === 'Data saved successfully!') {
+          exitGlossaryEdit();
+          loadGlossaryData();
+          showNotification('Glossary Updated');
+          return true;
+        } else {
+          alert('Save failed: ' + res.message);
+          return false;
+        }
+      } catch (err) {
+        console.error(err);
+        alert('Save failed');
+        return false;
+      }
+    }
+
+    function exitAbbrEdit() {
+      isEditingAbbr = false;
+      const tbody = document.getElementById('abbrTableBody');
+      const cells = tbody.querySelectorAll('td');
+      cells.forEach(cell => {
+        cell.contentEditable = 'false';
+        cell.style.border = '';
+      });
+      document.getElementById('abbrTable').classList.remove('edit-mode');
+      const btn = document.getElementById('editAbbrBtn');
+      btn.innerHTML = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    <path d="m18.5 2.5 3 3L12 15l-4 1 1-4 9.5-9.5z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  </svg>`;
+      btn.title = 'Edit Abbr';
+      btn.classList.remove('save-mode');
+    }
+
+    function exitUnAbbrEdit() {
+      isEditingUnAbbr = false;
+      const tbody = document.getElementById('unAbbrTableBody');
+      const cells = tbody.querySelectorAll('td');
+      cells.forEach(cell => {
+        cell.contentEditable = 'false';
+        cell.style.border = '';
+      });
+      document.getElementById('unAbbrTable').classList.remove('edit-mode');
+      const btn = document.getElementById('editUnAbbrBtn');
+      btn.innerHTML = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    <path d="m18.5 2.5 3 3L12 15l-4 1 1-4 9.5-9.5z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  </svg>`;
+      btn.title = 'Edit UN Abbr';
+      btn.classList.remove('save-mode');
+    }
+
+    function exitGlossaryEdit() {
+      isEditingGlossary = false;
+      const tbody = document.getElementById('glossaryTableBody');
+      const cells = tbody.querySelectorAll('td');
+      cells.forEach(cell => {
+        cell.contentEditable = 'false';
+        cell.style.border = '';
+      });
+      document.getElementById('glossaryTable').classList.remove('edit-mode');
+      const btn = document.getElementById('editGlossaryBtn');
+      btn.innerHTML = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    <path d="m18.5 2.5 3 3L12 15l-4 1 1-4 9.5-9.5z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  </svg>`;
+      btn.title = 'Edit Glossary';
+      btn.classList.remove('save-mode');
+    }
+
+    function openArchiveOverlay(mode = 'edit') {
+      const title = document.getElementById('archiveOverlayTitle');
+      const editSec = document.getElementById('editArchiveSection');
+      const addSec = document.getElementById('addArchiveSection');
+      if (mode === 'add') {
+        if (title) title.textContent = 'Archive - Additions';
+        if (editSec) editSec.style.display = 'none';
+        if (addSec) addSec.style.display = 'block';
+        loadReviewAdditions('resolved', 'archiveAddAbbrTableBody', 'archiveAddGlossaryTableBody', true);
+      } else {
+        if (title) title.textContent = 'Archive - Edits';
+        if (editSec) editSec.style.display = 'block';
+        if (addSec) addSec.style.display = 'none';
+        loadCorrections(true, 'archiveAbbrTableBody', 'archiveGlossaryTableBody', false, 'resolved');
+      }
+      document.getElementById('archiveOverlay').style.display = 'flex';
+    }
+
+    function closeArchiveOverlay() {
+      document.getElementById('archiveOverlay').style.display = 'none';
+    }
+
+    function approveAddition(button) {
+      const type = button.dataset.type.trim();
+      const username = button.dataset.username.trim();
+      const first = decodeHTMLEntities((button.dataset.first || '')).trim();
+      const second = decodeHTMLEntities((button.dataset.second || '')).trim();
+      const category = (button.dataset.category || '').trim();
+      fetch('save_data.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'approve_addition', type, first, second, username, category })
+      })
+        .then(r => {
+          if (!r.ok) throw new Error('Failed to approve addition');
+          return r.json();
+        })
+        .then(res => {
+          if (!res.message || res.message.indexOf('success') === -1) throw new Error(res.message || 'Unknown error');
+          const row = button.closest('.review-card, tr');
+          if (row) row.remove();
+          showNotification('Addition approved and live list updated!');
+          loadReviewAdditions();
+          loadCorrections(false);
+          // Refresh main datasets so Abbr/UN Abbr/Glossary tabs show new entry immediately in alphabetical order
+          loadAbbrData();
+          loadUnAbbrData();
+          loadGlossaryData();
+        })
+        .catch(err => {
+          console.error('Approve addition error:', err);
+          showNotification('Error approving addition: ' + err.message);
+        });
+    }
+
+    function denyAddition(button) {
+      const type = button.dataset.type.trim();
+      const username = button.dataset.username.trim();
+      const first = decodeHTMLEntities((button.dataset.first || '')).trim();
+      const second = decodeHTMLEntities((button.dataset.second || '')).trim();
+      fetch('save_data.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'deny_addition', type, first, second, username })
+      })
+        .then(r => {
+          if (!r.ok) throw new Error('Failed to deny addition');
+          return r.json();
+        })
+        .then(() => {
+          const row = button.closest('.review-card, tr');
+          if (row) row.remove();
+          showNotification('Addition denied!');
+          loadReviewAdditions();
+          loadCorrections(false);
+        })
+        .catch(err => {
+          console.error('Deny addition error:', err);
+          showNotification('Error denying addition: ' + err.message);
+        });
+    }
+
+    function approveCorrection(button) {
+      const type = button.dataset.type.trim();
+      const username = button.dataset.username.trim();
+      const first = decodeHTMLEntities((button.dataset.first || '')).trim();
+      const second = decodeHTMLEntities((button.dataset.second || '')).trim();
+      const serial = (button.dataset.serial || '').trim();
+      const category = (button.dataset.category || '').trim();
+      fetch('save_data.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'approve_correction', type, first, second, username, serial, category })
+      })
+        .then(r => {
+          if (!r.ok) throw new Error('Failed to approve correction');
+          return r.json();
+        })
+        .then(res => {
+          if (!res.message || res.message.indexOf('success') === -1) throw new Error(res.message || 'Unknown error');
+          const row = button.closest('.review-card, tr');
+          if (row) row.remove();
+          showNotification('Correction approved and data updated!');
+          loadReviewCorrections();
+          loadCorrections(true, 'archiveAbbrTableBody', 'archiveGlossaryTableBody', false, 'resolved');
+          loadCorrections(false);
+          // Also refresh main datasets so Abbr/UN Abbr/Glossary tabs show updates immediately
+          loadAbbrData();
+          loadUnAbbrData();
+          loadGlossaryData();
+        })
+        .catch(err => {
+          console.error('Approve error:', err);
+          showNotification('Error approving correction: ' + err.message);
+        });
+    }
+
+    function denyCorrection(button) {
+      const type = button.dataset.type.trim();
+      const username = button.dataset.username.trim();
+      const first = decodeHTMLEntities((button.dataset.first || '')).trim();
+      const second = decodeHTMLEntities((button.dataset.second || '')).trim();
+      const serial = (button.dataset.serial || '').trim();
+      const category = (button.dataset.category || '').trim();
+      fetch('save_data.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'deny_correction', type, first, second, username, serial, category })
+      })
+        .then(r => {
+          if (!r.ok) throw new Error('Failed to deny correction');
+          return r.json();
+        })
+        .then(() => {
+          const row = button.closest('.review-card, tr');
+          if (row) row.remove();
+          showNotification('Correction denied!');
+          loadReviewCorrections();
+          loadCorrections(true, 'archiveAbbrTableBody', 'archiveGlossaryTableBody', false, 'resolved');
+          loadCorrections(false);
+        })
+        .catch(err => {
+          console.error('Deny error:', err);
+          showNotification('Error denying correction: ' + err.message);
+        });
+    }
+
+    function updateCorrectionStatus(type, first, second, username, status) {
+      return fetch('save_data.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'update_correction_status', type, first, second, username, status })
+      })
+        .then(r => {
+          if (!r.ok) throw new Error('Failed to update status');
+          return r.json();
+        })
+        .then(data => {
+          if (data.message !== 'Status updated successfully!') {
+            throw new Error(data.message);
+          }
+          return true;
+        })
+        .catch(err => {
+          console.error('Status update error:', err);
+          showNotification('Error updating status: ' + err.message);
+          throw err;
+        });
+    }
+
+  </script>
+</body>
+
+</html>
