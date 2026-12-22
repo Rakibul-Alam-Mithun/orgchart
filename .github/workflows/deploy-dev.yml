@@ -20,10 +20,12 @@ jobs:
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           server-dir: /htdocs/dev/
+          timeout: 60000
           exclude: |
             **/.git*
             **/.git*/**
             **/node_modules/**
+            **/images/**
             **/orgchart_local.db
             **/*.db
             **/*.db-journal
