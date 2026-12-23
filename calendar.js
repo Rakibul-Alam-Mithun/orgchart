@@ -2143,6 +2143,9 @@
 
       if (e.target.closest('[data-more-iso]')) return;
 
+      // Drag-select date/time range is mouse-only; touch swipe navigates month/week/day
+      if (e.pointerType !== 'mouse') return;
+
       // 5. Drag-select date range in Month view
       const dayCell = e.target.closest('.gcal-day-cell[data-day-iso]');
       if (dayCell) {
