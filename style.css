@@ -10208,6 +10208,31 @@ body.map-page .toolbar {
   background: rgba(250, 204, 21, 0.06);
 }
 
+.lh-ongoing-card {
+  padding: 0;
+  background: linear-gradient(135deg, rgba(35, 40, 60, 0.6), rgba(25, 30, 50, 0.8));
+  border: 1px solid rgba(52, 211, 153, 0.28);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.lh-ongoing-card .lh-card-header {
+  background: linear-gradient(135deg, rgba(52, 211, 153, 0.18), rgba(52, 211, 153, 0.07));
+  border-bottom-color: rgba(52, 211, 153, 0.28);
+}
+
+.lh-ongoing-card .lh-card-title {
+  color: #34d399;
+}
+
+.lh-ongoing-card .lh-rec-days {
+  color: #6ee7b7;
+}
+
+.lh-ongoing-card .lh-record-row:hover {
+  background: rgba(52, 211, 153, 0.06);
+}
+
 .lh-empty {
   padding: 26px 16px;
   text-align: center;

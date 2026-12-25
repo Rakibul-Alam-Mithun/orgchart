@@ -136,9 +136,8 @@
       <!-- Dedicated In-Page Leave History View (replaces main profile content, not an overlay) -->
       <div id="profileLeaveHistoryView" class="lh-view" style="display:none;">
         <div class="lh-topbar">
-          <button type="button" id="lhBackBtn" class="lh-back-btn" title="Back to Profile">
+          <button type="button" id="lhBackBtn" class="lh-back-btn" title="Back to Profile" aria-label="Back to Profile">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
-            <span>Back</span>
           </button>
           <div class="lh-heading">
             <h2 class="lh-title">Leave History</h2>
@@ -252,9 +251,8 @@
       <!-- Dedicated In-Page Course / Cadre Details View (two separate views, matches Profile style) -->
       <div id="profileTrgView" class="lh-view trg-view" style="display:none;">
         <div class="lh-topbar">
-          <button type="button" id="trgBackBtn" class="lh-back-btn" title="Back to Profile">
+          <button type="button" id="trgBackBtn" class="lh-back-btn" title="Back to Profile" aria-label="Back to Profile">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
-            <span>Back</span>
           </button>
           <div class="lh-heading">
             <h2 id="trgViewTitle" class="lh-title">Course Details</h2>
@@ -264,6 +262,22 @@
           <button type="button" id="trgAddBtn" class="lh-add-btn" title="Add new record">
             <span id="trgAddBtnLabel">+ Add Course</span>
           </button>
+        </div>
+
+        <div id="trgOngoingCard" class="lh-card lh-ongoing-card" style="display:none;">
+          <div class="lh-card-header">
+            <span id="trgOngoingTitle" class="lh-card-title">Ongoing Course</span>
+            <span id="trgOngoingCount" class="lh-card-hint">0 records</span>
+          </div>
+          <div id="trgOngoingList" class="lh-records-list"></div>
+        </div>
+
+        <div id="trgUpcomingCard" class="lh-card lh-upcoming-card" style="display:none;">
+          <div class="lh-card-header">
+            <span id="trgUpcomingTitle" class="lh-card-title">Upcoming Course</span>
+            <span id="trgUpcomingCount" class="lh-card-hint">0 records</span>
+          </div>
+          <div id="trgUpcomingList" class="lh-records-list"></div>
         </div>
 
         <div class="lh-card lh-records-card">
@@ -307,6 +321,10 @@
                 <label for="trgEditPosition" class="lh-form-label">Position</label>
                 <input type="text" id="trgEditPosition" class="lh-form-input" placeholder="e.g. 1st, 3rd" autocomplete="off" />
               </div>
+            </div>
+            <div class="lh-form-row">
+              <label for="trgEditLocation" class="lh-form-label">Location / Institution</label>
+              <input type="text" id="trgEditLocation" class="lh-form-input" placeholder="e.g. BMA, DSCSC, Savar Cantt" autocomplete="off" />
             </div>
             <div class="lh-form-row">
               <label for="trgEditNotes" class="lh-form-label">Notes</label>
@@ -372,8 +390,18 @@
         <button type="button" id="cropperRotateRightBtn" class="btn" style="background:#0f1424; color:#cfe9ff; border:1px solid #2a3353; padding: 6px 14px; border-radius: 6px; cursor: pointer;">Rotate ⟳</button>
       </div>
       <div style="display:flex; gap: 12px; justify-content: center; align-items: center;">
-        <button id="cropperCancelBtn" class="btn" style="background:#ff4d4f;color:#fff;border:none;">Discard</button>
-        <button id="cropperConfirmBtn" class="btn" style="background:#27c93f;color:#0b1220;border:none;">Save</button>
+        <button type="button" id="cropperCancelBtn" class="btn" title="Close" aria-label="Close" style="background:#0f1424; color:#ff4d4f; border:1px solid #2a3353; width:44px; height:40px; padding:0; border-radius:6px; display:inline-flex; align-items:center; justify-content:center; cursor:pointer;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="width:20px !important; height:20px !important; display:block;">
+            <path d="M18 6L6 18M6 6L18 18"/>
+          </svg>
+        </button>
+        <button type="button" id="cropperConfirmBtn" class="btn" title="Save" aria-label="Save" style="background:#0f1424; color:#27c93f; border:1px solid #2a3353; width:44px; height:40px; padding:0; border-radius:6px; display:inline-flex; align-items:center; justify-content:center; cursor:pointer;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:20px !important; height:20px !important; display:block;">
+            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+            <polyline points="17 21 17 13 7 13 7 21"/>
+            <polyline points="7 3 7 8 15 8"/>
+          </svg>
+        </button>
       </div>
     </div>
   </div>
@@ -394,9 +422,22 @@
     <div id="photoViewInner" style="position: relative; max-width: 90vw; max-height: 90vh;">
       <button id="photoViewCloseBtn" aria-label="Close" style="position:absolute; top:-12px; right:-12px; background:#ff4d4f; color:#fff; border:none; width:32px; height:32px; border-radius:50%; box-shadow:0 2px 8px rgba(0,0,0,0.5); cursor:pointer;">×</button>
       <img id="photoViewImage" alt="Profile photo" style="max-width: 90vw; max-height: 82vh; display:block; border-radius:8px; margin-bottom: 10px;" />
-      <div style="display:flex; justify-content:center; align-items:center; gap:10px;">
-        <button id="photoDeleteBtn" class="btn" style="background:#ff4d4f; color:#fff; border:none; padding:8px 12px; border-radius:6px; cursor:pointer;">Delete Photo</button>
-        <button id="photoEditBtn" class="btn" style="background:#1aa1b2; color:#0b1220; border:none; padding:8px 12px; border-radius:6px; cursor:pointer;">Edit Photo</button>
+      <div style="display:flex; justify-content:center; align-items:center; gap:12px;">
+        <button type="button" id="photoDeleteBtn" class="btn" title="Delete Photo" aria-label="Delete Photo" style="background:#0f1424; color:#ff4d4f; border:1px solid #2a3353; width:44px; height:40px; padding:0; border-radius:6px; display:inline-flex; align-items:center; justify-content:center; cursor:pointer;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:20px !important; height:20px !important; display:block;">
+            <polyline points="3 6 5 6 21 6"/>
+            <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+            <path d="M10 11v6"/>
+            <path d="M14 11v6"/>
+            <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>
+          </svg>
+        </button>
+        <button type="button" id="photoEditBtn" class="btn" title="Edit Photo" aria-label="Edit Photo" style="background:#0f1424; color:#cfe9ff; border:1px solid #2a3353; width:44px; height:40px; padding:0; border-radius:6px; display:inline-flex; align-items:center; justify-content:center; cursor:pointer;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:20px !important; height:20px !important; display:block;">
+            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+            <path d="m18.5 2.5 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+          </svg>
+        </button>
       </div>
     </div>
   </div>
