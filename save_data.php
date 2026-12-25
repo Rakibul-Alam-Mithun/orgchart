@@ -942,6 +942,8 @@ if (isset($_FILES['photo']) && isset($_POST['allData'])) {
             'end_time' => !empty($evt['all_day']) ? '' : trim((string)($evt['end_time'] ?? '10:00')),
             'location' => trim((string)($evt['location'] ?? '')),
             'notes' => trim((string)($evt['notes'] ?? '')),
+            'result' => ($recordCategory === 'course' || $recordCategory === 'cadre') ? trim((string)($evt['result'] ?? '')) : '',
+            'position' => ($recordCategory === 'course' || $recordCategory === 'cadre') ? trim((string)($evt['position'] ?? '')) : '',
             'updated_at' => date('c'),
             'updated_by' => (string)($_SESSION['username'] ?? $_SESSION['user_id'] ?? '')
         ];

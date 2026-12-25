@@ -88,8 +88,8 @@
             <div class="detail-box" data-key="Retd Dt"><span class="detail-label">Svc Left</span><span class="detail-value"></span><input class="detail-input" placeholder="DD-MM-YYYY"></div>
             <div class="detail-box" data-key="Posting"><span class="detail-label">Posting</span><span class="detail-value"></span><input class="detail-input"></div>
             <div class="detail-box" data-key="Qual"><span class="detail-label">Qualification</span><span class="detail-value"></span><input class="detail-input"></div>
-            <div class="detail-box" data-key="Course"><span class="detail-label">Course</span><span class="detail-value"></span><input class="detail-input"></div>
-            <div class="detail-box" data-key="Cadre"><span class="detail-label">Cadre</span><span class="detail-value"></span><input class="detail-input"></div>
+            <div class="detail-box detail-box-readonly leave-link-row" id="profileCourseBox" data-key="Course" role="button" tabindex="0" title="Click to view Course details"><span class="detail-label">Course</span><span class="detail-value"></span></div>
+            <div class="detail-box detail-box-readonly leave-link-row" id="profileCadreBox" data-key="Cadre" role="button" tabindex="0" title="Click to view Cadre details"><span class="detail-label">Cadre</span><span class="detail-value"></span></div>
             <div class="detail-box" data-key="Specialist"><span class="detail-label">Specialist</span><span class="detail-value"></span><input class="detail-input"></div>
             <div class="detail-box" data-key="RelationType"><span class="detail-label">Posting Type</span><span class="detail-value"></span>
               <select class="detail-input">
@@ -244,6 +244,79 @@
               <div class="lh-modal-footer-right">
                 <button type="button" id="lhEditCancelBtn" class="lh-btn secondary">Cancel</button>
                 <button type="submit" id="lhEditSaveBtn" class="lh-btn primary">Save</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+      <!-- Dedicated In-Page Course / Cadre Details View (two separate views, matches Profile style) -->
+      <div id="profileTrgView" class="lh-view trg-view" style="display:none;">
+        <div class="lh-topbar">
+          <button type="button" id="trgBackBtn" class="lh-back-btn" title="Back to Profile">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            <span>Back</span>
+          </button>
+          <div class="lh-heading">
+            <h2 id="trgViewTitle" class="lh-title">Course Details</h2>
+            <div id="trgPersonSubtitle" class="lh-subtitle"></div>
+          </div>
+          <div id="trgCountBadge" class="lh-total-badge">0 records</div>
+          <button type="button" id="trgAddBtn" class="lh-add-btn" title="Add new record">
+            <span id="trgAddBtnLabel">+ Add Course</span>
+          </button>
+        </div>
+
+        <div class="lh-card lh-records-card">
+          <div class="lh-card-header">
+            <span id="trgRecordsTitle" class="lh-card-title">Course Records</span>
+            <span id="trgRecordsCount" class="lh-card-hint">0 records</span>
+          </div>
+          <div id="trgRecordsList" class="lh-records-list"></div>
+        </div>
+      </div>
+
+      <!-- Add / Edit Course or Cadre Modal -->
+      <div id="trgEditModal" class="lh-modal-backdrop" style="display:none;" aria-hidden="true">
+        <div class="lh-modal" role="dialog" aria-modal="true" aria-labelledby="trgEditModalTitle">
+          <div class="lh-modal-header">
+            <h3 id="trgEditModalTitle" class="lh-modal-title">Add Course</h3>
+            <button type="button" id="trgEditCloseBtn" class="lh-modal-close" aria-label="Close">&times;</button>
+          </div>
+          <form id="trgEditForm" class="lh-modal-body">
+            <input type="hidden" id="trgEditId" value="" />
+            <div class="lh-form-row">
+              <label for="trgEditTitle" id="trgEditTitleLabel" class="lh-form-label">Course Name</label>
+              <input type="text" id="trgEditTitle" class="lh-form-input" placeholder="e.g. JCSC-70" autocomplete="off" required />
+            </div>
+            <div class="lh-form-grid">
+              <div class="lh-form-row lh-date-box" id="trgStartDateBox">
+                <label class="lh-form-label">Start Date</label>
+                <input type="text" id="trgEditStart" class="detail-input" style="display:none;" />
+              </div>
+              <div class="lh-form-row lh-date-box" id="trgEndDateBox">
+                <label class="lh-form-label">Finish Date</label>
+                <input type="text" id="trgEditEnd" class="detail-input" style="display:none;" />
+              </div>
+            </div>
+            <div class="lh-form-grid">
+              <div class="lh-form-row">
+                <label for="trgEditResult" class="lh-form-label">Result</label>
+                <input type="text" id="trgEditResult" class="lh-form-input" placeholder="e.g. Dist, A+, Passed" autocomplete="off" />
+              </div>
+              <div class="lh-form-row">
+                <label for="trgEditPosition" class="lh-form-label">Position</label>
+                <input type="text" id="trgEditPosition" class="lh-form-input" placeholder="e.g. 1st, 3rd" autocomplete="off" />
+              </div>
+            </div>
+            <div class="lh-form-row">
+              <label for="trgEditNotes" class="lh-form-label">Notes</label>
+              <textarea id="trgEditNotes" class="lh-form-input" rows="2" placeholder="Optional notes..."></textarea>
+            </div>
+            <div class="lh-modal-footer">
+              <button type="button" id="trgEditDeleteBtn" class="lh-btn danger" style="display:none;">Delete</button>
+              <div class="lh-modal-footer-right">
+                <button type="button" id="trgEditCancelBtn" class="lh-btn secondary">Cancel</button>
+                <button type="submit" id="trgEditSaveBtn" class="lh-btn primary">Save</button>
               </div>
             </div>
           </form>

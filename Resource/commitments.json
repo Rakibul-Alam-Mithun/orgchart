@@ -3,21 +3,6 @@
     "by_person": {
         "BA-9587": [
             {
-                "id": "cmt_25dbeb8d547d",
-                "title": "RL GF Cadre",
-                "category": "course",
-                "color": "#b5563c",
-                "all_day": true,
-                "start_date": "2026-12-14",
-                "end_date": "2026-12-24",
-                "start_time": "",
-                "end_time": "",
-                "location": "",
-                "notes": "",
-                "updated_at": "2026-12-16T19:59:34+00:00",
-                "updated_by": "admin"
-            },
-            {
                 "id": "cmt_0e242f4b5d3f",
                 "title": "CL",
                 "category": "leave",
@@ -30,6 +15,24 @@
                 "location": "",
                 "notes": "",
                 "updated_at": "2026-12-16T19:59:36+00:00",
+                "updated_by": "admin"
+            },
+            {
+                "id": "cmt_b5850cffe11c",
+                "title": "DSC&SC-51",
+                "category": "course",
+                "leave_type": "",
+                "color": "#2563eb",
+                "all_day": true,
+                "start_date": "2026-10-01",
+                "end_date": "2026-12-25",
+                "start_time": "",
+                "end_time": "",
+                "location": "",
+                "notes": "",
+                "result": "B",
+                "position": "120",
+                "updated_at": "2026-12-25T17:07:06+00:00",
                 "updated_by": "admin"
             }
         ],

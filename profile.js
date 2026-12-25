@@ -1600,7 +1600,7 @@ function openProfileOverlay(n) {
   try { setupGenderAutocomplete(); } catch (_) {}
 
   if (overlay) {
-    overlay.classList.remove('showing-leave-history');
+    overlay.classList.remove('showing-leave-history', 'showing-trg-view');
     overlay.classList.add('active');
   }
   try { loadProfileLastLeave(n); } catch (_) {}
@@ -1969,8 +1969,445 @@ function openLeaveHistoryView() {
 function closeLeaveHistoryView() {
   const overlay = document.getElementById('overlay');
   if (overlay) {
-    overlay.classList.remove('showing-leave-history');
+    overlay.classList.remove('showing-leave-history', 'showing-trg-view');
     try { overlay.scrollTop = 0; } catch (_) {}
+  }
+}
+
+/* ---------------- Course & Cadre Details Views (separate in-page views) ---------------- */
+const _trgState = {
+  ownerId: '',
+  mode: 'course', // 'course' | 'cadre'
+  personLabel: '',
+  courses: [],
+  cadres: [],
+  bound: false
+};
+
+function bindTrgViewEvents() {
+  if (_trgState.bound) return;
+  _trgState.bound = true;
+
+  const isEditing = () => {
+    const saveBtn = document.getElementById('savePersonBtn');
+    return saveBtn && saveBtn.style.display !== 'none';
+  };
+
+  const courseBox = document.getElementById('profileCourseBox');
+  if (courseBox) {
+    const openCourse = (e) => {
+      if (isEditing()) return;
+      if (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return;
+      if (e.type === 'keydown') e.preventDefault();
+      openTrgView('course');
+    };
+    courseBox.addEventListener('click', openCourse);
+    courseBox.addEventListener('keydown', openCourse);
+  }
+
+  const cadreBox = document.getElementById('profileCadreBox');
+  if (cadreBox) {
+    const openCadre = (e) => {
+      if (isEditing()) return;
+      if (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return;
+      if (e.type === 'keydown') e.preventDefault();
+      openTrgView('cadre');
+    };
+    cadreBox.addEventListener('click', openCadre);
+    cadreBox.addEventListener('keydown', openCadre);
+  }
+
+  const backBtn = document.getElementById('trgBackBtn');
+  if (backBtn) backBtn.addEventListener('click', closeTrgView);
+
+  const addBtn = document.getElementById('trgAddBtn');
+  if (addBtn) addBtn.addEventListener('click', () => openTrgEditModal(null));
+
+  const listEl = document.getElementById('trgRecordsList');
+  if (listEl) {
+    listEl.addEventListener('click', (e) => {
+      const row = e.target.closest('[data-trg-rec-id]');
+      if (!row) return;
+      const id = row.getAttribute('data-trg-rec-id');
+      if (id) {
+        const items = _trgState.mode === 'cadre' ? _trgState.cadres : _trgState.courses;
+        const rec = items.find(r => r && r.id === id);
+        if (rec) openTrgEditModal(rec);
+        return;
+      }
+      const title = row.getAttribute('data-trg-title');
+      if (title) openTrgEditModal({ title });
+    });
+  }
+
+  const modal = document.getElementById('trgEditModal');
+  if (modal) {
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeTrgEditModal();
+    });
+  }
+  const closeBtn = document.getElementById('trgEditCloseBtn');
+  if (closeBtn) closeBtn.addEventListener('click', closeTrgEditModal);
+  const cancelBtn = document.getElementById('trgEditCancelBtn');
+  if (cancelBtn) cancelBtn.addEventListener('click', closeTrgEditModal);
+  const form = document.getElementById('trgEditForm');
+  if (form) form.addEventListener('submit', saveTrgFromModal);
+  const delBtn = document.getElementById('trgEditDeleteBtn');
+  if (delBtn) delBtn.addEventListener('click', deleteTrgFromModal);
+}
+
+function openTrgView(mode) {
+  bindTrgViewEvents();
+  const overlay = document.getElementById('overlay');
+  if (!overlay) return;
+  _trgState.mode = mode === 'cadre' ? 'cadre' : 'course';
+
+  const node = (typeof currentOverlayNode !== 'undefined' && currentOverlayNode) ? currentOverlayNode : null;
+  if (node) {
+    const label = [node.Rank, node.Name].filter(Boolean).join(' ').trim();
+    const idTxt = String(node['Army No'] || node.ID || '').trim();
+    _trgState.personLabel = [label, idTxt].filter(Boolean).join(' · ');
+    _trgState.ownerId = idTxt || _trgState.ownerId;
+  }
+
+  overlay.classList.remove('showing-leave-history');
+  overlay.classList.add('showing-trg-view');
+  try { overlay.scrollTop = 0; } catch (_) {}
+  renderTrgView();
+}
+
+function closeTrgView() {
+  const overlay = document.getElementById('overlay');
+  if (overlay) {
+    overlay.classList.remove('showing-trg-view');
+    try { overlay.scrollTop = 0; } catch (_) {}
+  }
+}
+
+function _parseTrgNames(raw) {
+  return String(raw || '')
+    .split(/[,;\n]+/)
+    .map(s => s.trim())
+    .filter(Boolean);
+}
+
+function _mergeTrgWithProfile(commitmentItems, profileRaw) {
+  const real = Array.isArray(commitmentItems) ? commitmentItems.slice() : [];
+  const seen = new Set(real.map(ev => String((ev && ev.title) || '').trim().toLowerCase()).filter(Boolean));
+  const fromProfile = [];
+  _parseTrgNames(profileRaw).forEach(name => {
+    const key = name.toLowerCase();
+    if (!seen.has(key)) {
+      seen.add(key);
+      fromProfile.push({
+        id: '',
+        title: name,
+        isProfileOnly: true,
+        start_date: '',
+        end_date: '',
+        result: '',
+        position: '',
+        notes: ''
+      });
+    }
+  });
+  return [...real, ...fromProfile];
+}
+
+function renderTrgView() {
+  const isCadre = _trgState.mode === 'cadre';
+  const labelCap = isCadre ? 'Cadre' : 'Course';
+  const node = (typeof currentOverlayNode !== 'undefined' && currentOverlayNode) ? currentOverlayNode : null;
+  const profileRaw = node ? (isCadre ? (node.Cadre || '') : (node.Course || '')) : '';
+  const items = _mergeTrgWithProfile(isCadre ? _trgState.cadres : _trgState.courses, profileRaw);
+
+  const titleEl = document.getElementById('trgViewTitle');
+  const subEl = document.getElementById('trgPersonSubtitle');
+  const countBadge = document.getElementById('trgCountBadge');
+  const addLabel = document.getElementById('trgAddBtnLabel');
+  const recTitle = document.getElementById('trgRecordsTitle');
+  const recCount = document.getElementById('trgRecordsCount');
+  const listEl = document.getElementById('trgRecordsList');
+
+  if (titleEl) titleEl.textContent = `${labelCap} Details`;
+  if (subEl) subEl.textContent = _trgState.personLabel || '';
+  if (addLabel) addLabel.textContent = `+ Add ${labelCap}`;
+  if (recTitle) recTitle.textContent = `${labelCap} Records`;
+  const countTxt = `${items.length} ${items.length === 1 ? 'record' : 'records'}`;
+  if (countBadge) countBadge.textContent = countTxt;
+  if (recCount) recCount.textContent = countTxt;
+
+  if (!listEl) return;
+  if (!items.length) {
+    listEl.innerHTML = `<div class="lh-empty">No ${labelCap.toLowerCase()} records yet. Click "+ Add ${labelCap}" to add one.</div>`;
+    return;
+  }
+
+  listEl.innerHTML = items.map(ev => {
+    const endIso = ev.end_date || ev.start_date;
+    const sFmt = ev.start_date ? _lhFormatIso(ev.start_date) : '';
+    const eFmt = endIso ? _lhFormatIso(endIso) : '';
+    const dateTxt = (sFmt && eFmt && endIso !== ev.start_date) ? `${sFmt} - ${eFmt}` : (sFmt || eFmt || '');
+    const resTxt = String(ev.result || '').trim();
+    const posTxt = String(ev.position || '').trim();
+    const notesTxt = String(ev.notes || '').trim();
+    const subParts = ev.isProfileOnly
+      ? 'From profile · Click to add details'
+      : [dateTxt, notesTxt].filter(Boolean).join(' · ');
+    const formatWeeks = (start, end) => {
+      const days = _lhDaysInclusive(start, end);
+      if (days < 7) return `${days} ${days === 1 ? 'day' : 'days'}`;
+      const weeks = Math.round(days / 7);
+      return `${weeks} ${weeks === 1 ? 'week' : 'weeks'}`;
+    };
+    const statusTxt = ev.isProfileOnly
+      ? 'Add details'
+      : (ev.start_date && ev.end_date ? formatWeeks(ev.start_date, ev.end_date) : 'Edit');
+    const titleAttr = ev.isProfileOnly
+      ? `Click to add dates/details for ${labelCap.toLowerCase()}`
+      : `Click to edit ${labelCap.toLowerCase()}`;
+
+    return `<div class="lh-record-row trg-record-row" data-trg-rec-id="${_lhEscape(ev.id || '')}" data-trg-title="${_lhEscape(ev.title || '')}" data-lh-rec-id="${_lhEscape(ev.id || '')}" title="${_lhEscape(titleAttr)}">
+      <div>
+        <div class="lh-rec-date">${_lhEscape(ev.title || labelCap)}</div>
+        ${subParts ? `<div class="lh-rec-title">${_lhEscape(subParts)}</div>` : ''}
+      </div>
+      ${resTxt ? `<span class="trg-badge result">Result: ${_lhEscape(resTxt)}</span>` : '<span></span>'}
+      ${posTxt ? `<span class="trg-badge position">Pos: ${_lhEscape(posTxt)}</span>` : '<span></span>'}
+      <span class="lh-rec-status is-completed">${statusTxt}</span>
+    </div>`;
+  }).join('');
+}
+
+function setupTrgTitleAutocomplete() {
+  try {
+    const input = document.getElementById('trgEditTitle');
+    if (!input) return;
+    const box = input.parentElement;
+    if (!box) return;
+    if (!box.style.position) box.style.position = 'relative';
+
+    let list = box.querySelector('.autocomplete-list');
+    if (!list) {
+      list = document.createElement('div');
+      list.className = 'autocomplete-list';
+      list.style.display = 'none';
+      box.appendChild(list);
+    }
+
+    if (input.dataset.acBound === '1') return;
+
+    let activeIndex = -1;
+    const render = (items) => {
+      list.innerHTML = '';
+      items.forEach(name => {
+        const item = document.createElement('div');
+        item.className = 'autocomplete-item';
+        item.textContent = name;
+        const commit = (e) => {
+          e.preventDefault();
+          input.value = name;
+          hideList(list);
+        };
+        item.addEventListener('mousedown', commit);
+        item.addEventListener('click', commit);
+        let tMoved = false;
+        item.addEventListener('touchstart', () => { tMoved = false; }, { passive: true });
+        item.addEventListener('touchmove', () => { tMoved = true; }, { passive: true });
+        item.addEventListener('touchend', (e) => { if (!tMoved) commit(e); }, { passive: false });
+        list.appendChild(item);
+      });
+      activeIndex = -1;
+      if (items.length) showList(list); else hideList(list);
+    };
+
+    const openWithFilter = () => {
+      const isCadre = _trgState.mode === 'cadre';
+      const all = isCadre ? getUniqueCadres() : getUniqueCourses();
+      const q = (input.value || '').trim().toLowerCase();
+      const filtered = all.filter(c => q ? c.toLowerCase().includes(q) : true);
+      render(filtered);
+    };
+
+    const moveActive = (delta) => {
+      const items = Array.from(list.querySelectorAll('.autocomplete-item'));
+      if (!items.length) return;
+      activeIndex = (activeIndex + delta + items.length) % items.length;
+      items.forEach((el, i) => el.classList.toggle('active', i === activeIndex));
+      const el = items[activeIndex];
+      if (el && typeof el.scrollIntoView === 'function') el.scrollIntoView({ block: 'nearest' });
+    };
+
+    input.addEventListener('focus', openWithFilter);
+    input.addEventListener('click', openWithFilter);
+    input.addEventListener('input', openWithFilter);
+    input.addEventListener('keydown', (e) => {
+      if (list.style.display !== 'block') return;
+      if (e.key === 'ArrowDown') { e.preventDefault(); moveActive(1); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); moveActive(-1); }
+      else if (e.key === 'Enter') {
+        const items = Array.from(list.querySelectorAll('.autocomplete-item'));
+        if (activeIndex >= 0 && items[activeIndex]) {
+          items[activeIndex].dispatchEvent(new MouseEvent('click', { bubbles: true }));
+          e.preventDefault();
+        }
+      } else if (e.key === 'Escape') {
+        hideList(list);
+      }
+    });
+    input.addEventListener('blur', () => {
+      setTimeout(() => { hideList(list); }, 120);
+    });
+    input.dataset.acBound = '1';
+  } catch (_) {}
+}
+
+function openTrgEditModal(record) {
+  const modal = document.getElementById('trgEditModal');
+  if (!modal) return;
+  const isCadre = _trgState.mode === 'cadre';
+  const labelCap = isCadre ? 'Cadre' : 'Course';
+  const isEdit = !!(record && record.id);
+  const todayIso = _lhTodayIso();
+  const isoToDmy = (iso) => {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || '').trim());
+    return m ? `${m[3]}-${m[2]}-${m[1]}` : String(iso || '');
+  };
+
+  document.getElementById('trgEditModalTitle').textContent = isEdit ? `Edit ${labelCap}` : `Add ${labelCap}`;
+  document.getElementById('trgEditTitleLabel').textContent = `${labelCap} Name`;
+  const titleInp = document.getElementById('trgEditTitle');
+  titleInp.placeholder = isCadre ? 'e.g. RL GF Cadre' : 'e.g. JCSC-70';
+  document.getElementById('trgEditId').value = isEdit ? record.id : '';
+  titleInp.value = record ? (record.title || '') : '';
+  document.getElementById('trgEditResult').value = isEdit ? (record.result || '') : '';
+  document.getElementById('trgEditPosition').value = isEdit ? (record.position || '') : '';
+  document.getElementById('trgEditNotes').value = isEdit ? (record.notes || '') : '';
+  document.getElementById('trgEditDeleteBtn').style.display = isEdit ? 'inline-flex' : 'none';
+
+  const startRaw = isoToDmy(isEdit ? (record.start_date || todayIso) : todayIso);
+  const endRaw = isoToDmy(isEdit ? (record.end_date || record.start_date || todayIso) : todayIso);
+  document.getElementById('trgEditStart').value = startRaw;
+  document.getElementById('trgEditEnd').value = endRaw;
+
+  [['trgStartDateBox', startRaw], ['trgEndDateBox', endRaw]].forEach(([boxId, raw]) => {
+    const box = document.getElementById(boxId);
+    if (!box) return;
+    if (typeof initDateInputField === 'function') initDateInputField(box);
+    const cont = box.querySelector('.custom-date-container');
+    if (cont) {
+      cont.style.display = 'flex';
+      if (typeof cont._syncFromRaw === 'function') cont._syncFromRaw(raw);
+    }
+  });
+
+  setupTrgTitleAutocomplete();
+  modal.style.display = 'flex';
+  modal.setAttribute('aria-hidden', 'false');
+  setTimeout(() => titleInp.focus(), 30);
+}
+
+function closeTrgEditModal() {
+  const modal = document.getElementById('trgEditModal');
+  if (!modal) return;
+  const list = modal.querySelector('.autocomplete-list');
+  if (list) hideList(list);
+  modal.style.display = 'none';
+  modal.setAttribute('aria-hidden', 'true');
+}
+
+async function saveTrgFromModal(e) {
+  e.preventDefault();
+  if (!_trgState.ownerId) return;
+  const isCadre = _trgState.mode === 'cadre';
+  const cat = isCadre ? 'cadre' : 'course';
+  const labelCap = isCadre ? 'Cadre' : 'Course';
+
+  const toIso = (val) => {
+    const s = String(val || '').trim();
+    if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+    const m = /^(\d{1,2})[-/](\d{1,2})[-/](\d{4})$/.exec(s);
+    if (m) return `${m[3]}-${String(m[2]).padStart(2, '0')}-${String(m[1]).padStart(2, '0')}`;
+    return '';
+  };
+
+  const idVal = (document.getElementById('trgEditId').value || '').trim();
+  const titleVal = (document.getElementById('trgEditTitle').value || '').trim();
+  const startDate = toIso(document.getElementById('trgEditStart').value);
+  let endDate = toIso(document.getElementById('trgEditEnd').value) || startDate;
+  if (!titleVal) { alert(`Please enter a ${labelCap.toLowerCase()} name.`); return; }
+  if (!startDate) { alert('Please select a valid start date.'); return; }
+  if (endDate < startDate) endDate = startDate;
+
+  const list = isCadre ? _trgState.cadres : _trgState.courses;
+  const existing = idVal ? list.find(r => r && r.id === idVal) : null;
+  const commitment = {
+    id: idVal,
+    title: titleVal,
+    category: cat,
+    leave_type: '',
+    color: (existing && existing.color) || (isCadre ? '#b5563c' : '#2563eb'),
+    all_day: true,
+    start_date: startDate,
+    end_date: endDate,
+    start_time: '',
+    end_time: '',
+    location: (existing && existing.location) || '',
+    notes: (document.getElementById('trgEditNotes').value || '').trim(),
+    result: (document.getElementById('trgEditResult').value || '').trim(),
+    position: (document.getElementById('trgEditPosition').value || '').trim()
+  };
+
+  const saveBtn = document.getElementById('trgEditSaveBtn');
+  if (saveBtn) { saveBtn.disabled = true; saveBtn.textContent = 'Saving...'; }
+  try {
+    const res = await fetch('save_data.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      cache: 'no-store',
+      body: JSON.stringify({ action: 'save_commitment', scope: 'profile', owner_id: _trgState.ownerId, commitment })
+    });
+    const json = await res.json().catch(() => ({}));
+    if (!res.ok || !json || json.success !== true) throw new Error((json && json.message) || `Failed to save ${labelCap.toLowerCase()}`);
+    closeTrgEditModal();
+    const node = (typeof currentOverlayNode !== 'undefined' && currentOverlayNode) ? currentOverlayNode : null;
+    if (node) await loadProfileLastLeave(node);
+    renderTrgView();
+    if (typeof showNotification === 'function') showNotification(idVal ? `${labelCap} updated` : `${labelCap} added`);
+  } catch (err) {
+    alert((err && err.message) || `Failed to save ${labelCap.toLowerCase()} record.`);
+  } finally {
+    if (saveBtn) { saveBtn.disabled = false; saveBtn.textContent = 'Save'; }
+  }
+}
+
+async function deleteTrgFromModal() {
+  const isCadre = _trgState.mode === 'cadre';
+  const labelCap = isCadre ? 'Cadre' : 'Course';
+  const idVal = (document.getElementById('trgEditId').value || '').trim();
+  if (!idVal || !_trgState.ownerId) return;
+  if (!confirm(`Delete this ${labelCap.toLowerCase()} record? It will also be removed from the calendar.`)) return;
+
+  const delBtn = document.getElementById('trgEditDeleteBtn');
+  if (delBtn) { delBtn.disabled = true; delBtn.textContent = 'Deleting...'; }
+  try {
+    const res = await fetch('save_data.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      cache: 'no-store',
+      body: JSON.stringify({ action: 'delete_commitment', scope: 'profile', owner_id: _trgState.ownerId, id: idVal })
+    });
+    const json = await res.json().catch(() => ({}));
+    if (!res.ok || !json || json.success !== true) throw new Error((json && json.message) || `Failed to delete ${labelCap.toLowerCase()}`);
+    closeTrgEditModal();
+    const node = (typeof currentOverlayNode !== 'undefined' && currentOverlayNode) ? currentOverlayNode : null;
+    if (node) await loadProfileLastLeave(node);
+    renderTrgView();
+    if (typeof showNotification === 'function') showNotification(`${labelCap} deleted`);
+  } catch (err) {
+    alert((err && err.message) || `Failed to delete ${labelCap.toLowerCase()} record.`);
+  } finally {
+    if (delBtn) { delBtn.disabled = false; delBtn.textContent = 'Delete'; }
   }
 }
 
@@ -2199,6 +2636,7 @@ function renderLeaveHistoryView() {
 
 async function loadProfileLastLeave(node) {
   bindLeaveHistoryEvents();
+  bindTrgViewEvents();
   const valEl = document.getElementById('profileLastLeaveValue');
   const daysEl = document.getElementById('profileLeaveDaysPassedValue');
   if (!valEl) return;
@@ -2268,10 +2706,23 @@ async function loadProfileLastLeave(node) {
         return b.start_date.localeCompare(a.start_date);
       });
 
+    const sortTrg = (a, b) => {
+      const aEnd = a.end_date || a.start_date;
+      const bEnd = b.end_date || b.start_date;
+      if (bEnd !== aEnd) return bEnd.localeCompare(aEnd);
+      return String(b.start_date || '').localeCompare(String(a.start_date || ''));
+    };
+    _trgState.ownerId = ownerId;
+    _trgState.courses = events.filter(ev => ev && String(ev.category || '').toLowerCase() === 'course').sort(sortTrg);
+    _trgState.cadres = events.filter(ev => ev && String(ev.category || '').toLowerCase() === 'cadre').sort(sortTrg);
+
     _lhState.records = leaves;
     const ov = document.getElementById('overlay');
     if (ov && ov.classList.contains('showing-leave-history')) {
       renderLeaveHistoryView();
+    }
+    if (ov && ov.classList.contains('showing-trg-view')) {
+      renderTrgView();
     }
 
     // Only show leaves that have already started or been availed (start_date <= today); never future plans
@@ -2865,7 +3316,7 @@ const editPersonBtn = document.getElementById('editPersonBtn');
 if (editPersonBtn) {
   editPersonBtn.addEventListener('click', () => {
     document.querySelectorAll('.detail-box').forEach(box => {
-      if (box.dataset.key === 'Posting') return;
+      if (box.dataset.key === 'Posting' || box.dataset.key === 'Course' || box.dataset.key === 'Cadre') return;
       const valueEl = box.querySelector('.detail-value');
       const inputEl = box.querySelector('.detail-input');
       const isAdmin = (CURRENT_USER_ROLE && CURRENT_USER_ROLE.toLowerCase() === 'admin');
@@ -3219,7 +3670,7 @@ if (savePersonBtn) {
             }
           });
         }
-      } else if (key !== 'Posting') {
+      } else if (key !== 'Posting' && key !== 'Course' && key !== 'Cadre') {
         if (oldValue !== newValue) {
           currentOverlayNode[key] = newValue;
           hasChanges = true;

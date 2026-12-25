@@ -9768,12 +9768,50 @@ body.map-page .toolbar {
 
 #overlay.showing-leave-history .profile-header,
 #overlay.showing-leave-history .profile-content,
-#overlay.showing-leave-history .floating-btn {
+#overlay.showing-leave-history .floating-btn,
+#overlay.showing-trg-view .profile-header,
+#overlay.showing-trg-view .profile-content,
+#overlay.showing-trg-view .floating-btn,
+#overlay.showing-trg-view #profileLeaveHistoryView {
   display: none !important;
 }
 
-#overlay.showing-leave-history #profileLeaveHistoryView {
+#overlay.showing-leave-history #profileLeaveHistoryView,
+#overlay.showing-trg-view #profileTrgView {
   display: flex !important;
+}
+
+.trg-record-row {
+  grid-template-columns: minmax(190px, 1.4fr) auto auto auto;
+}
+
+.trg-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.trg-badge.result {
+  background: rgba(52, 211, 153, 0.14);
+  border: 1px solid rgba(52, 211, 153, 0.45);
+  color: #6ee7b7;
+}
+
+.trg-badge.position {
+  background: rgba(250, 204, 21, 0.14);
+  border: 1px solid rgba(250, 204, 21, 0.45);
+  color: #fde047;
+}
+
+@media (max-width: 768px) {
+  .trg-record-row {
+    grid-template-columns: 1fr auto;
+    gap: 6px 10px;
+  }
 }
 
 .lh-view {
