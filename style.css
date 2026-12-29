@@ -12055,4 +12055,83 @@ body.map-page .toolbar {
   color: #15803d !important;
 }
 
+/* Light Theme: Knowledge Page Tables, Modals, & Review/Correction UI */
+:root[data-theme="light"] body.knowledge-page #abbrTableContainer,
+:root[data-theme="light"] body.knowledge-page #unAbbrTableContainer,
+:root[data-theme="light"] body.knowledge-page #glossaryTableContainer {
+  background: #ffffff !important;
+  border-color: rgba(15, 23, 42, 0.12) !important;
+}
+
+:root[data-theme="light"] body.knowledge-page #abbrTable,
+:root[data-theme="light"] body.knowledge-page #unAbbrTable,
+:root[data-theme="light"] body.knowledge-page #glossaryTable {
+  background: #ffffff !important;
+  color: #0f172a !important;
+}
+
+:root[data-theme="light"] body.knowledge-page #abbrTable thead th,
+:root[data-theme="light"] body.knowledge-page #unAbbrTable thead th,
+:root[data-theme="light"] body.knowledge-page #glossaryTable thead th {
+  background: #e2e8f0 !important;
+  color: #0284c7 !important;
+  border-color: rgba(15, 23, 42, 0.12) !important;
+}
+
+:root[data-theme="light"] body.knowledge-page #abbrTable tbody td,
+:root[data-theme="light"] body.knowledge-page #unAbbrTable tbody td,
+:root[data-theme="light"] body.knowledge-page #glossaryTable tbody td {
+  color: #0f172a !important;
+  border-color: rgba(15, 23, 42, 0.08) !important;
+}
+
+:root[data-theme="light"] body.knowledge-page #abbrTable tbody tr:hover,
+:root[data-theme="light"] body.knowledge-page #unAbbrTable tbody tr:hover,
+:root[data-theme="light"] body.knowledge-page #glossaryTable tbody tr:hover {
+  background: rgba(2, 132, 199, 0.06) !important;
+}
+
+:root[data-theme="light"] body.knowledge-page .modal-content {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  border: 1px solid #cbd5e1 !important;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.18) !important;
+}
+
+:root[data-theme="light"] body.knowledge-page .modal-content h2,
+:root[data-theme="light"] body.knowledge-page .modal-content h3 {
+  color: #0284c7 !important;
+}
+
+:root[data-theme="light"] body.knowledge-page .modal-content label {
+  color: #0f172a !important;
+}
+
+:root[data-theme="light"] body.knowledge-page .modal-close,
+:root[data-theme="light"] body.knowledge-page .close-btn {
+  background: #f1f5f9 !important;
+  color: #0f172a !important;
+}
+
+:root[data-theme="light"] body.knowledge-page .review-mode-toggle {
+  background: #e2e8f0 !important;
+  border-color: #cbd5e1 !important;
+}
+
+:root[data-theme="light"] body.knowledge-page .review-mode-btn {
+  color: #475569 !important;
+}
+
+:root[data-theme="light"] body.knowledge-page .review-mode-btn.active {
+  background: #0284c7 !important;
+  color: #ffffff !important;
+}
+
+:root[data-theme="light"] body.knowledge-page .review-empty {
+  background: #f8fafc !important;
+  color: #475569 !important;
+  border: 1px solid #cbd5e1 !important;
+}
+
+
 
