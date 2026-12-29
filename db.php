@@ -71,12 +71,14 @@ function orgchart_load_config(): array {
 }
 
 /**
- * Returns a connected mysqli instance (utf8mb4) or null on failure.
+ * Returns a connected mysqli instance (or SQLite3_MySQLi_Bridge on localhost) or null on failure.
  */
-function orgchart_get_db(): ?mysqli {
+function orgchart_get_db() {
     static $cached = null;
-    if ($cached instanceof mysqli && @$cached->ping()) {
-        return $cached;
+    if ($cached !== null) {
+        if (!($cached instanceof mysqli) || @$cached->ping()) {
+            return $cached;
+        }
     }
 
     mysqli_report(MYSQLI_REPORT_OFF);
@@ -84,18 +86,27 @@ function orgchart_get_db(): ?mysqli {
     $conn = null;
 
     if (orgchart_is_localhost()) {
+        $sqliteFile = __DIR__ . '/orgchart_local.db';
+        if (file_exists($sqliteFile) && @filesize($sqliteFile) > 0) {
+            require_once __DIR__ . '/sqlite_bridge.php';
+            $bridge = new SQLite3_MySQLi_Bridge($sqliteFile);
+            if (!$bridge->connect_error) {
+                $cached = $bridge;
+                return $bridge;
+            }
+        }
+
         $localHosts = $cfg['local']['hosts'] ?? [
             ['host' => '127.0.0.1', 'user' => 'root', 'pass' => '', 'name' => 'orgchart_db', 'port' => 3306],
         ];
         foreach ($localHosts as $c) {
             $test = mysqli_init();
             if (!$test) continue;
-            mysqli_options($test, MYSQLI_OPT_CONNECT_TIMEOUT, 2);
+            mysqli_options($test, MYSQLI_OPT_CONNECT_TIMEOUT, 1);
             $port = (int)($c['port'] ?? 3306);
             if (@mysqli_real_connect($test, $c['host'], $c['user'], $c['pass'], '', $port, null, MYSQLI_CLIENT_FOUND_ROWS)) {
                 $dbName = $c['name'];
                 if (!@mysqli_select_db($test, $dbName)) {
-                    // Auto-create local database on first run if permitted
                     $esc = $test->real_escape_string($dbName);
                     @$test->query("CREATE DATABASE IF NOT EXISTS `{$esc}` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci");
                     if (@mysqli_select_db($test, $dbName)) {
@@ -109,9 +120,16 @@ function orgchart_get_db(): ?mysqli {
                 mysqli_close($test);
             }
         }
-    }
 
-    if (!$conn) {
+        if (!$conn) {
+            require_once __DIR__ . '/sqlite_bridge.php';
+            $bridge = new SQLite3_MySQLi_Bridge($sqliteFile);
+            if (!$bridge->connect_error) {
+                $cached = $bridge;
+                return $bridge;
+            }
+        }
+    } else {
         $prod = $cfg['prod'] ?? null;
         if ($prod && !empty($prod['host']) && $prod['host'] !== 'YOUR_MYSQL_HOST') {
             $test = mysqli_init();
@@ -134,7 +152,7 @@ function orgchart_get_db(): ?mysqli {
     return $conn;
 }
 
-function orgchart_bump_version(mysqli $conn, string $key): int {
+function orgchart_bump_version($conn, string $key): int {
     $ts = (int)round(microtime(true) * 1000);
     $stmt = $conn->prepare(
         'INSERT INTO data_versions (data_key, version_ts, updated_at) VALUES (?, ?, UTC_TIMESTAMP())
@@ -148,7 +166,7 @@ function orgchart_bump_version(mysqli $conn, string $key): int {
     return $ts;
 }
 
-function orgchart_get_versions(mysqli $conn): array {
+function orgchart_get_versions($conn): array {
     $out = [];
     $res = @$conn->query('SELECT data_key, version_ts FROM data_versions');
     if ($res) {
@@ -161,7 +179,7 @@ function orgchart_get_versions(mysqli $conn): array {
 }
 
 function orgchart_audit(
-    mysqli $conn,
+    $conn,
     ?int $userId,
     string $username,
     string $entityType,

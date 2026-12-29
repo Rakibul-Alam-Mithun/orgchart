@@ -118,17 +118,44 @@ class SQLite3_MySQLi_Bridge {
     public function set_charset($charset) { return true; }
     public function real_escape_string($str) { return SQLite3::escapeString($str); }
     public function close() { $this->db->close(); }
+    public function begin_transaction() { return @$this->db->exec('BEGIN'); }
+    public function commit() { return @$this->db->exec('COMMIT'); }
+    public function rollback() { return @$this->db->exec('ROLLBACK'); }
 
     public function translate($sql) {
         // Strip out MySQL engine specific details
         if (stripos($sql, 'CREATE TABLE') !== false) {
-            $sql = preg_replace('/INT\s+AUTO_INCREMENT\s+PRIMARY\s+KEY/i', 'INTEGER PRIMARY KEY AUTOINCREMENT', $sql);
-            $sql = preg_replace('/INT\s+PRIMARY\s+KEY\s+AUTO_INCREMENT/i', 'INTEGER PRIMARY KEY AUTOINCREMENT', $sql);
+            $sql = preg_replace('/(?:BIGINT|INT)\s+AUTO_INCREMENT\s+PRIMARY\s+KEY/i', 'INTEGER PRIMARY KEY AUTOINCREMENT', $sql);
+            $sql = preg_replace('/(?:BIGINT|INT)\s+PRIMARY\s+KEY\s+AUTO_INCREMENT/i', 'INTEGER PRIMARY KEY AUTOINCREMENT', $sql);
             $sql = preg_replace('/AUTO_INCREMENT/i', '', $sql);
+            $sql = preg_replace('/\s+ON\s+UPDATE\s+CURRENT_TIMESTAMP/i', '', $sql);
+            $sql = preg_replace('/BIGINT\s+UNSIGNED/i', 'INTEGER', $sql);
+            $sql = preg_replace('/TINYINT\(\d+\)/i', 'INTEGER', $sql);
+            $sql = preg_replace('/ENUM\([^)]+\)/i', 'TEXT', $sql);
+            $sql = preg_replace('/\bJSON\b/i', 'TEXT', $sql);
+            $sql = preg_replace('/,\s*(?:UNIQUE\s+KEY|FULLTEXT\s+KEY|INDEX|KEY)\s+\w+\s*\((?:[^()]|\([^)]*\))+\)/i', '', $sql);
+            $sql = preg_replace('/,\s*CONSTRAINT\s+\w+\s+FOREIGN\s+KEY\s*\([^)]+\)\s+REFERENCES\s+[^,)]+\([^)]+\)(?:\s+ON\s+DELETE\s+(?:CASCADE|SET\s+NULL))?/i', '', $sql);
             $sql = preg_replace('/,\s*INDEX\s*\([^)]+\)/i', '', $sql);
             $sql = preg_replace('/\) ENGINE\s*=\s*\w+(?:\s+DEFAULT\s+CHARSET\s*=\s*\w+)?/i', ')', $sql);
             $sql = preg_replace('/,\s*\)/', ')', $sql);
         }
+
+        // Translate MySQL ON DUPLICATE KEY UPDATE to SQLite INSERT OR REPLACE
+        if (stripos($sql, 'ON DUPLICATE KEY UPDATE') !== false) {
+            $sql = preg_replace('/\bINSERT\s+INTO\b/i', 'INSERT OR REPLACE INTO', $sql, 1);
+            $sql = preg_replace('/\s+ON\s+DUPLICATE\s+KEY\s+UPDATE\b.*$/is', '', $sql);
+        }
+
+        // Translate MySQL FULLTEXT MATCH(...) AGAINST(? IN BOOLEAN MODE) while preserving parameter count
+        if (stripos($sql, 'AGAINST(') !== false) {
+            $sql = preg_replace('/MATCH\s*\([^)]+\)\s*AGAINST\s*\(\s*\?\s+IN\s+BOOLEAN\s+MODE\s*\)/i', '(? IS NOT NULL AND 0)', $sql);
+        }
+
+        // Translate MySQL user-variable resequencing
+        if (preg_match('/^\s*SET\s+@\w+\s*:=/i', $sql)) {
+            return 'SELECT 1';
+        }
+        $sql = preg_replace('/SET\s+ser\s*=\s*\(@\w+\s*:=\s*@\w+\s*\+\s*1\)/i', 'SET ser = ser', $sql);
         
         // Translate column schema check
         if (stripos($sql, 'SHOW COLUMNS FROM') !== false) {
