@@ -1,4 +1,76 @@
 (function() {
+  // Per-user theme management (isolated per logged-in username + synced to server)
+  const THEME_USER_PREFIX = 'orgchart_theme_user_';
+  function getCurrentThemeUsername() {
+    try {
+      const u = sessionStorage.getItem('auth_username');
+      return u ? String(u).trim() : '';
+    } catch (_) {
+      return '';
+    }
+  }
+  function getSavedThemeForUser(username) {
+    if (!username) return 'dark';
+    try {
+      const saved = localStorage.getItem(THEME_USER_PREFIX + username);
+      if (saved === 'light' || saved === 'dark') return saved;
+    } catch (_) {}
+    return 'dark';
+  }
+  function saveThemeForUser(username, theme) {
+    if (!username) return;
+    try {
+      localStorage.setItem(THEME_USER_PREFIX + username, theme);
+    } catch (_) {}
+  }
+  function updateThemeButtonUI(theme) {
+    const btn = document.getElementById('themeToggleBtn');
+    if (!btn) return;
+    const isLight = theme === 'light';
+    const label = isLight ? 'Switch to Dark Mode' : 'Switch to Light Mode';
+    btn.title = label;
+    btn.setAttribute('aria-label', label);
+    btn.setAttribute('aria-pressed', isLight ? 'true' : 'false');
+  }
+  window.__applyTheme = function(theme, persistToServer) {
+    const normalized = theme === 'light' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', normalized);
+    const uname = getCurrentThemeUsername();
+    if (uname) saveThemeForUser(uname, normalized);
+    updateThemeButtonUI(normalized);
+    document.dispatchEvent(new CustomEvent('themeChanged', { detail: { theme: normalized } }));
+    if (persistToServer) {
+      const body = new URLSearchParams();
+      body.set('action', 'set_theme');
+      body.set('theme', normalized);
+      fetch('auth.php', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: body.toString()
+      }).catch(() => {});
+    }
+  };
+  window.__toggleTheme = function() {
+    const current = document.documentElement.getAttribute('data-theme') || getSavedThemeForUser(getCurrentThemeUsername());
+    window.__applyTheme(current === 'light' ? 'dark' : 'light', true);
+  };
+  // Instant 0ms apply using current session's username (defaults to dark if unknown)
+  document.documentElement.setAttribute('data-theme', getSavedThemeForUser(getCurrentThemeUsername()));
+
+  // Sync authoritative user theme from server
+  fetch('auth.php?action=check', { credentials: 'same-origin' })
+    .then(r => r.ok ? r.json() : null)
+    .then(data => {
+      if (data && data.authenticated && data.username) {
+        try { sessionStorage.setItem('auth_username', String(data.username)); } catch (_) {}
+        const serverTheme = (data.theme === 'light' || data.theme === 'dark') ? data.theme : 'dark';
+        saveThemeForUser(String(data.username), serverTheme);
+        window.__applyTheme(serverTheme, false);
+      }
+    })
+    .catch(() => {});
+
   // Shared version.php promise so navbar.js, HTML script loaders, and app.js never make duplicate version.php requests
   let _versionPromise = null;
   window.__getVersionData = function(forceRefresh) {
@@ -87,7 +159,7 @@
   let injectedSynchronously = false;
   try {
     const cachedHtml = localStorage.getItem('navbar_html_cache');
-    if (cachedHtml && document.body) {
+    if (cachedHtml && cachedHtml.includes('toolbar-btn theme-toggle-btn') && document.body) {
       inject(cachedHtml);
       injectedSynchronously = true;
     }
@@ -189,6 +261,12 @@
     const navDropdownMenu = document.getElementById('navDropdownMenu');
     const navPageDropdown = document.getElementById('navPageDropdown');
     const navDropdownCurrentText = document.getElementById('navDropdownCurrentText');
+    const themeToggleBtn = document.getElementById('themeToggleBtn');
+
+    if (themeToggleBtn) {
+      updateThemeButtonUI(document.documentElement.getAttribute('data-theme') || getSavedThemeForUser(getCurrentThemeUsername()));
+      themeToggleBtn.onclick = () => window.__toggleTheme();
+    }
     
     // Hide controls by default
     if (searchContainer) searchContainer.style.display = 'none';

@@ -1,38 +1,38 @@
 <?php
-// version.php: returns last-modified timestamps (mtimes) for key assets to enable precise cache-busting
-// Response is JSON; set no-cache headers
+// version.php: returns last-modified timestamps for static assets and MySQL data_versions
+require_once __DIR__ . '/db.php';
+
 header('Content-Type: application/json');
 header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
 header('Pragma: no-cache');
 
 $root = __DIR__;
 
-function file_mtime_or_zero($path) {
+function file_mtime_or_zero(string $path): int {
     @clearstatcache(true, $path);
-    return file_exists($path) ? @filemtime($path) : 0;
+    return file_exists($path) ? (int)@filemtime($path) : 0;
 }
 
-// If a specific photo is requested, just return that to keep the payload tiny
 if (isset($_GET['photo'])) {
     $photoRel = trim($_GET['photo']);
-    // Normalize path separators to forward slashes for uniform checks
     $normalizedRel = str_replace('\\', '/', $photoRel);
-    
-    // Check for directory traversal or paths outside the images directory
     if (strpos($normalizedRel, '..') !== false || strpos($normalizedRel, 'images/') !== 0) {
         http_response_code(400);
-        echo json_encode([ 'success' => false, 'message' => 'Invalid photo path' ]);
+        echo json_encode(['success' => false, 'message' => 'Invalid photo path']);
         exit;
     }
-    
-    $fullPath = $GLOBALS['root'] . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $photoRel);
-    $mtime = file_exists($fullPath) ? @filemtime($fullPath) : 0;
-    
-    echo json_encode([ 'success' => true, 'photo' => $photoRel, 'version' => $mtime ]);
+    $fullPath = $root . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $photoRel);
+    $mtime = file_exists($fullPath) ? (int)@filemtime($fullPath) : 0;
+    echo json_encode(['success' => true, 'photo' => $photoRel, 'version' => $mtime]);
     exit;
 }
 
-// Default payload: common assets' versions
+$dbVersions = [];
+$conn = orgchart_get_db();
+if ($conn) {
+    $dbVersions = orgchart_get_versions($conn);
+}
+
 $resp = [
     'success' => true,
     'versions' => [
@@ -49,11 +49,15 @@ $resp = [
         'map_js' => file_mtime_or_zero($root . '/map.js'),
         'districts_data_js' => file_mtime_or_zero($root . '/bangladesh_districts_data.js'),
         'style_css' => file_mtime_or_zero($root . '/style.css'),
-        'database_csv' => file_mtime_or_zero($root . '/database.csv'),
-        'abbr_csv' => file_mtime_or_zero($root . '/Resource/Abbr_2022.csv'),
-        'un_abbr_csv' => file_mtime_or_zero($root . '/Resource/UN_abbr.csv'),
-        'glossary_csv' => file_mtime_or_zero($root . '/Resource/glossary.csv'),
-        'remarks_meta' => file_mtime_or_zero($root . '/Resource/remarks_meta.json'),
+        // Data versions stored in MySQL data_versions table (legacy keys preserved for frontend cache)
+        'personnel' => $dbVersions['personnel'] ?? 0,
+        'database_csv' => $dbVersions['personnel'] ?? 0,
+        'abbr_csv' => $dbVersions['abbr'] ?? 0,
+        'un_abbr_csv' => $dbVersions['un_abbr'] ?? 0,
+        'glossary_csv' => $dbVersions['glossary'] ?? 0,
+        'remarks_meta' => $dbVersions['remarks_meta'] ?? 0,
+        'commitments' => $dbVersions['commitments'] ?? 0,
+        'feedback' => $dbVersions['feedback'] ?? 0,
     ]
 ];
 

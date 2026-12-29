@@ -1,4 +1,6 @@
-# Live data / databases (never overwrite on server)
+# Live data / databases / credentials (never overwrite or commit)
+config.php
+secret.key
 orgchart_local.db
 *.db
 *.db-journal

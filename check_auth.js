@@ -34,6 +34,7 @@ async function logout() {
         const response = await fetch('auth.php?action=logout');
         const data = await response.json();
         if (data.success) {
+            try { sessionStorage.removeItem('auth_username'); } catch (_) {}
             window.location.href = 'login.html';
         }
     } catch (error) {

@@ -9,8 +9,18 @@
 # Prevent directory listing
 Options -Indexes
 
-# Deny direct access to all .csv and .db files for security
-<FilesMatch "\.(csv|db)$">
+# Deny direct access to all .csv, .db, .sql files and config.php for security
+<FilesMatch "\.(csv|db|sql)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order deny,allow
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+<FilesMatch "^(config\.php|config\.example\.php)$">
     <IfModule mod_authz_core.c>
         Require all denied
     </IfModule>

@@ -1,20 +1,9 @@
 <?php
-// Determine localhost dynamically to configure error reporting and session settings
-$cookie_host = $_SERVER['HTTP_HOST'] ?? '';
-if (strpos($cookie_host, ':') !== false) {
-    $cookie_host = explode(':', $cookie_host)[0];
-}
-$isLocalhost = in_array($cookie_host, ['localhost', '127.0.0.1', '[::1]']) || (isset($_SERVER['SERVER_ADDR']) && in_array($_SERVER['SERVER_ADDR'], ['127.0.0.1', '::1']));
+require_once __DIR__ . '/db.php';
+orgchart_configure_errors();
 
-if (!$isLocalhost) {
-    ini_set('display_errors', 0);
-    ini_set('log_errors', 1);
-    error_reporting(E_ALL & ~E_NOTICE & ~E_DEPRECATED);
-} else {
-    ini_set('display_errors', 1);
-    ini_set('display_startup_errors', 1);
-    error_reporting(E_ALL);
-}
+$cookie_host = orgchart_cookie_host();
+$isLocalhost = orgchart_is_localhost();
 
 // Set headers for JSON response
 header('Content-Type: application/json');
@@ -23,32 +12,7 @@ header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
 header('Pragma: no-cache');
 header('Expires: 0');
 
-// Start session with secure parameters (rotated name to avoid stale cookies)
-$session_name = 'orgchart_session_v2';
-$secure = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') || (isset($_SERVER['SERVER_PORT']) && $_SERVER['SERVER_PORT'] == 443);
-$httponly = true;
-$samesite = 'lax';
-
-$cookie_host = $_SERVER['HTTP_HOST'] ?? '';
-if (strpos($cookie_host, ':') !== false) {
-    $cookie_host = explode(':', $cookie_host)[0];
-}
-
-$session_lifetime = 31536000; // 1 year session persistence
-ini_set('session.gc_maxlifetime', $session_lifetime);
-
-if (PHP_VERSION_ID < 70300) {
-    session_set_cookie_params($session_lifetime, '/; samesite=' . $samesite, $cookie_host, $secure, $httponly);
-} else {
-    session_set_cookie_params([
-        'lifetime' => $session_lifetime,
-        'path' => '/',
-        'domain' => $cookie_host,
-        'secure' => $secure,
-        'httponly' => $httponly,
-        'samesite' => $samesite
-    ]);
-}
+orgchart_start_session();
 
 // Ensure user_sessions table exists (cached once per session)
 function ensure_user_sessions_table($conn) {
@@ -69,7 +33,6 @@ function ensure_user_sessions_table($conn) {
         INDEX (start_time)
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4";
     @$conn->query($sql);
-    // Ensure client_meta exists on older tables
     $chk = @$conn->query("SHOW COLUMNS FROM user_sessions LIKE 'client_meta'");
     if ($chk && $chk->num_rows === 0) {
         @$conn->query("ALTER TABLE user_sessions ADD COLUMN client_meta LONGTEXT NULL");
@@ -77,74 +40,10 @@ function ensure_user_sessions_table($conn) {
     $_SESSION['user_sessions_table_ok'] = 1;
 }
 
-// Initialize session early (before any endpoint uses $_SESSION)
-session_name($session_name);
-session_start();
-
-// Database configuration and connection (initialize before handlers)
-$db_host = 'sql109.infinityfree.com';
-$db_user = 'if0_39818461';
-$db_pass = 'princeram5250';
-$db_name = 'if0_39818461_orgchart_db';
-
-$isLocalhost = in_array($cookie_host, ['localhost', '127.0.0.1', '[::1]']) || (isset($_SERVER['SERVER_ADDR']) && in_array($_SERVER['SERVER_ADDR'], ['127.0.0.1', '::1']));
-$conn = null;
-
-if ($isLocalhost) {
-    $sqlite_file = __DIR__ . '/orgchart_local.db';
-    // If local SQLite database already exists, bypass MySQL checks entirely for instant loading!
-    if (file_exists($sqlite_file) && @filesize($sqlite_file) > 0) {
-        require_once __DIR__ . '/sqlite_bridge.php';
-        $conn = new SQLite3_MySQLi_Bridge($sqlite_file);
-        if ($conn->connect_error) {
-            die(json_encode(['success' => false, 'message' => 'SQLite initialization failed: ' . $conn->connect_error]));
-        }
-    } else {
-        // Try local MySQL servers (only on first run if SQLite doesn't exist)
-        $local_mysql_hosts = [
-            ['host' => '127.0.0.1', 'user' => 'root', 'pass' => '', 'name' => 'orgchart_db'],
-            ['host' => '127.0.0.1', 'user' => 'root', 'pass' => 'root', 'name' => 'orgchart_db']
-        ];
-        
-        foreach ($local_mysql_hosts as $cfg) {
-            mysqli_report(MYSQLI_REPORT_OFF);
-            $test_conn = mysqli_init();
-            mysqli_options($test_conn, MYSQLI_OPT_CONNECT_TIMEOUT, 1); // Set a strict 1-second connection timeout!
-            $success = @mysqli_real_connect($test_conn, $cfg['host'], $cfg['user'], $cfg['pass'], '', 3306, null, MYSQLI_CLIENT_FOUND_ROWS);
-            if ($success) {
-                // Ensure db selection works
-                if (@mysqli_select_db($test_conn, $cfg['name'])) {
-                    $conn = $test_conn;
-                    break;
-                }
-                mysqli_close($test_conn);
-            }
-        }
-    }
-}
-
+$conn = orgchart_get_db();
 if (!$conn) {
-    if ($isLocalhost) {
-        // SQLite fallback (create on first run)
-        require_once __DIR__ . '/sqlite_bridge.php';
-        $conn = new SQLite3_MySQLi_Bridge(__DIR__ . '/orgchart_local.db');
-        if ($conn->connect_error) {
-            die(json_encode(['success' => false, 'message' => 'SQLite initialization failed: ' . $conn->connect_error]));
-        }
-    } else {
-        // Attempt remote connection on the production hosting server
-        mysqli_report(MYSQLI_REPORT_OFF);
-        $conn = mysqli_init();
-        mysqli_options($conn, MYSQLI_OPT_CONNECT_TIMEOUT, 10);
-        $success = @mysqli_real_connect($conn, $db_host, $db_user, $db_pass, $db_name);
-        if (!$success) {
-            die(json_encode(['success' => false, 'message' => 'Database connection failed']));
-        }
-    }
+    die(json_encode(['success' => false, 'message' => 'Database connection failed']));
 }
-
-// Set charset (supported by both mysqli and our SQLite bridge)
-$conn->set_charset('utf8mb4');
 
 // Support JSON POST bodies (in addition to application/x-www-form-urlencoded)
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && empty($_POST)) {
@@ -272,6 +171,19 @@ function ensure_users_access_columns($conn) {
         }
         $_SESSION['users_access_cols_ok'] = 1;
     }
+}
+
+function ensure_users_theme_column($conn) {
+    if (!empty($_SESSION['users_theme_col_ok'])) return;
+    $hasTheme = false;
+    if ($res = @$conn->query("SHOW COLUMNS FROM users LIKE 'theme'")) {
+        $hasTheme = ($res->num_rows > 0);
+        $res->free();
+    }
+    if (!$hasTheme) {
+        @$conn->query("ALTER TABLE users ADD COLUMN theme VARCHAR(10) NOT NULL DEFAULT 'dark'");
+    }
+    $_SESSION['users_theme_col_ok'] = 1;
 }
 // Encryption utilities (AES-256-GCM). Require key via environment OR config.
 function get_enc_key() {
@@ -652,17 +564,48 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
     exit;
 }
 
+// Save per-user theme preference
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['action'] === 'set_theme') {
+    if (!isset($_SESSION['user_id'])) {
+        echo json_encode(['success' => false, 'message' => 'Not authenticated']);
+        exit;
+    }
+    $theme = isset($_POST['theme']) ? strtolower(trim((string)$_POST['theme'])) : 'dark';
+    if ($theme !== 'light' && $theme !== 'dark') {
+        echo json_encode(['success' => false, 'message' => 'Invalid theme']);
+        exit;
+    }
+    ensure_users_theme_column($conn);
+    $uid = (int)$_SESSION['user_id'];
+    $stmt = $conn->prepare('UPDATE users SET theme = ? WHERE id = ?');
+    if ($stmt) {
+        $stmt->bind_param('si', $theme, $uid);
+        $ok = $stmt->execute();
+        $stmt->close();
+        if ($ok) {
+            $_SESSION['user_theme'] = $theme;
+            @session_write_close();
+            echo json_encode(['success' => true, 'theme' => $theme]);
+            exit;
+        }
+    }
+    echo json_encode(['success' => false, 'message' => 'Failed to save theme']);
+    exit;
+}
+
 // Check if user is logged in (also returns role and data_access in one round-trip)
 if (isset($_GET['action']) && $_GET['action'] === 'check') {
     if (isset($_SESSION['user_id'])) {
         $uid = (int)$_SESSION['user_id'];
         $uname = $_SESSION['username'] ?? '';
         ensure_users_access_columns($conn);
+        ensure_users_theme_column($conn);
         $role = isset($_SESSION['user_role']) ? $_SESSION['user_role'] : '';
         $access = '';
         $mode = 'path';
         $anchor = '';
-        $stmt = $conn->prepare('SELECT role, data_access, data_access_mode, data_access_anchor FROM users WHERE id = ? LIMIT 1');
+        $theme = 'dark';
+        $stmt = $conn->prepare('SELECT role, data_access, data_access_mode, data_access_anchor, theme FROM users WHERE id = ? LIMIT 1');
         if ($stmt) {
             $stmt->bind_param('i', $uid);
             if ($stmt->execute()) {
@@ -675,6 +618,8 @@ if (isset($_GET['action']) && $_GET['action'] === 'check') {
                     $access = isset($row['data_access']) ? sanitize_access_path($row['data_access']) : '';
                     $mode = (isset($row['data_access_mode']) && $row['data_access_mode'] !== '') ? $row['data_access_mode'] : 'path';
                     $anchor = isset($row['data_access_anchor']) ? $row['data_access_anchor'] : '';
+                    $theme = (isset($row['theme']) && ($row['theme'] === 'light' || $row['theme'] === 'dark')) ? $row['theme'] : 'dark';
+                    $_SESSION['user_theme'] = $theme;
                 }
             }
             $stmt->close();
@@ -687,7 +632,8 @@ if (isset($_GET['action']) && $_GET['action'] === 'check') {
             'role' => $role,
             'data_access' => $access,
             'data_access_mode' => $mode,
-            'data_access_anchor' => $anchor
+            'data_access_anchor' => $anchor,
+            'theme' => $theme
         ]);
     } else {
         @session_write_close();

@@ -331,7 +331,7 @@
                   const userRole = sessionStorage.getItem('user_role') || '';
                   if (userRole === 'admin') {
                     profileDataAccess.textContent = 'All Data';
-                    profileDataAccess.style.color = '#7ffcff';
+                    profileDataAccess.style.color = 'var(--accent)';
                   } else {
                     profileDataAccess.textContent = 'No Access';
                     profileDataAccess.style.color = 'var(--danger)';
@@ -1109,6 +1109,7 @@
 
         // Panel
         const panel = document.createElement('div');
+        panel.className = 'user-settings-modal-panel';
         panel.style.width = 'min(560px, 96vw)';
         panel.style.maxHeight = '80vh';
         panel.style.overflow = 'auto';
@@ -2014,21 +2015,20 @@
         // Initialize and preselect data access dropdowns deterministically
         async function initDataAccessDropdowns() {
             try {
-                let parsed = null;
+                let personnelRows = null;
                 try {
                     const response = await fetch('database.php?v=' + Date.now(), {
                         credentials: 'same-origin',
                         cache: 'no-store'
                     });
                     if (response.ok) {
-                        const text = await response.text();
-                        const ct = response.headers.get('content-type') || '';
-                        if (!ct.includes('text/html') && !text.trim().startsWith('<!') && !text.trim().startsWith('<html')) {
-                            parsed = parseCSV(text).filter(r => r.length && r.join('').trim() !== '');
+                        const json = await response.json();
+                        if (json && json.success && Array.isArray(json.data)) {
+                            personnelRows = json.data;
                         }
                     }
                 } catch (_fetchErr) {
-                    parsed = null;
+                    personnelRows = null;
                 }
 
                 armyMap.clear();
@@ -2066,32 +2066,10 @@
                     }
                 };
 
-                if (parsed && parsed.length > 1) {
-                    const header = parsed[0].map(h => String(h || '').replace(/^\uFEFF/, '').trim().toLowerCase());
-                    const colIdx = (names, fallback) => {
-                        for (const n of names) {
-                            const idx = header.indexOf(n);
-                            if (idx !== -1) return idx;
-                        }
-                        return fallback;
-                    };
-                    const armyNoIdx = colIdx(['army no', 'army_no', 'armyno'], 1);
-                    const rankIdx = colIdx(['rank'], 2);
-                    const nameIdx = colIdx(['name'], 3);
-                    const apptIdx = colIdx(['appt', 'appointment'], 4);
-                    const postingIdx = colIdx(['posting'], 17);
-
-                    for (let i = 1; i < parsed.length; i++) {
-                        const cols = parsed[i];
-                        if (!cols || cols.length <= 1) continue;
-                        registerPerson(
-                            cols[armyNoIdx],
-                            cols[rankIdx],
-                            cols[nameIdx],
-                            cols[apptIdx],
-                            cols[postingIdx]
-                        );
-                    }
+                if (personnelRows && personnelRows.length > 0) {
+                    personnelRows.forEach(p => {
+                        registerPerson(p['Army No'], p['Rank'], p['Name'], p['Appt'], p['Posting']);
+                    });
                 } else if (Array.isArray(window.data) && window.data.length > 0) {
                     for (const n of window.data) {
                         if (!n) continue;

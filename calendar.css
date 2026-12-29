@@ -19,6 +19,83 @@
   --gcal-sidebar-w: 256px;
 }
 
+:root[data-theme="light"] {
+  --gcal-bg: #f1f5f9;
+  --gcal-bg-grad: linear-gradient(160deg, #f8fafc 0%, #e2e8f0 100%);
+  --gcal-surface: rgba(255, 255, 255, 0.94);
+  --gcal-surface-2: #ffffff;
+  --gcal-border: rgba(15, 23, 42, 0.14);
+  --gcal-grid-line: rgba(15, 23, 42, 0.1);
+  --gcal-text: #0f172a;
+  --gcal-muted: #475569;
+  --gcal-accent: #0284c7;
+  --gcal-accent-strong: #0369a1;
+  --gcal-cyan: #0284c7;
+  --gcal-danger: #dc2626;
+}
+
+:root[data-theme="light"] .gcal-header {
+  background: rgba(255, 255, 255, 0.92);
+  border-bottom-color: rgba(15, 23, 42, 0.12);
+}
+
+:root[data-theme="light"] .gcal-sidebar {
+  background: #f8fafc;
+  border-right: 1px solid rgba(15, 23, 42, 0.1);
+}
+
+:root[data-theme="light"] .gcal-create-btn {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.16);
+  color: #0f172a;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+}
+
+:root[data-theme="light"] .gcal-create-btn:hover {
+  background: #f0f9ff;
+  border-color: #0284c7;
+  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.18);
+}
+
+:root[data-theme="light"] .gcal-date-badge {
+  background: #e0f2fe;
+  border-color: #0284c7;
+  color: #0284c7;
+}
+
+:root[data-theme="light"] .gcal-mini-day.is-today {
+  background: #0284c7;
+  color: #ffffff;
+}
+
+:root[data-theme="light"] .gcal-mini-day.is-selected:not(.is-today) {
+  background: rgba(2, 132, 199, 0.15);
+  color: #0369a1;
+}
+
+:root[data-theme="light"] .gcal-mini-day.is-other {
+  color: #94a3b8;
+}
+
+:root[data-theme="light"] .gcal-mini-day:hover {
+  background: rgba(15, 23, 42, 0.08);
+}
+
+:root[data-theme="light"] .gcal-icon-btn,
+:root[data-theme="light"] .gcal-back-btn,
+:root[data-theme="light"] .gcal-pill-btn {
+  background: rgba(15, 23, 42, 0.04);
+  border-color: rgba(15, 23, 42, 0.12);
+  color: #0f172a;
+}
+
+:root[data-theme="light"] .gcal-modal-card,
+:root[data-theme="light"] .gcal-popover {
+  background: #ffffff;
+  color: #0f172a;
+  border-color: rgba(15, 23, 42, 0.14);
+}
+
 * {
   box-sizing: border-box;
 }

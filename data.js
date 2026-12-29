@@ -439,7 +439,11 @@ function renderDataTable() {
             const aboveIndex = data.findIndex(n => n.ID === aboveNode.ID);
             [data[currentIndex], data[aboveIndex]] = [data[aboveIndex], data[currentIndex]];
             data.forEach((n, idx) => n.Ser = (idx + 1).toString());
-            saveDataToServer(data);
+            if (typeof reorderPersonnelOnServer === 'function') {
+              reorderPersonnelOnServer(data.map(n => n['Army No'] || n.ID));
+            } else {
+              saveDataToServer(data);
+            }
             renderDataTable();
             container.scrollTop = scrollTop;
           }
@@ -456,7 +460,11 @@ function renderDataTable() {
             const belowIndex = data.findIndex(n => n.ID === belowNode.ID);
             [data[currentIndex], data[belowIndex]] = [data[belowIndex], data[currentIndex]];
             data.forEach((n, idx) => n.Ser = (idx + 1).toString());
-            saveDataToServer(data);
+            if (typeof reorderPersonnelOnServer === 'function') {
+              reorderPersonnelOnServer(data.map(n => n['Army No'] || n.ID));
+            } else {
+              saveDataToServer(data);
+            }
             renderDataTable();
             container.scrollTop = scrollTop;
           }
@@ -543,6 +551,7 @@ function renderDataTable() {
       
       const originalData = JSON.parse(JSON.stringify(data));
       
+      const changedRows = [];
       tableRows.forEach(row => {
         const inputs = row.querySelectorAll('.editable-cell-input');
         if (inputs.length > 0) {
@@ -550,17 +559,20 @@ function renderDataTable() {
           const nodeToUpdate = data.find(n => n.ID === nodeId);
           if (nodeToUpdate) {
             const originalNode = originalData.find(n => n.ID === nodeId);
+            let rowChanged = false;
             inputs.forEach(input => {
               const header = input.dataset.header;
               const newValue = input.value.trim();
               if (originalNode[header] !== newValue) {
                 hasChanges = true;
+                rowChanged = true;
                 if (header === 'Rmk' && typeof recordRemarkEdit === 'function') {
                   recordRemarkEdit(nodeToUpdate['Army No'] || nodeToUpdate.ID);
                 }
               }
               nodeToUpdate[header] = newValue;
             });
+            if (rowChanged) changedRows.push(nodeToUpdate);
           }
         }
       });
@@ -571,7 +583,9 @@ function renderDataTable() {
         if (typeof layoutAndRender === 'function') layoutAndRender();
         renderDataTable();
         container.scrollTop = scrollTop;
-        const saved = await saveDataToServer(data);
+        const saved = (typeof savePersonnelBatchToServer === 'function' && changedRows.length > 0)
+          ? await savePersonnelBatchToServer(changedRows)
+          : await saveDataToServer(data);
         if (saved) {
           showSaveNotification('Saved Successfully!', 'success');
         } else {

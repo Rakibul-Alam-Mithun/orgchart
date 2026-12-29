@@ -137,25 +137,26 @@
         }
       } catch (_) {}
 
-      // Background warmup of database.csv while user is on Portal Hub
+      // Background warmup of JSON personnel cache while user is on Portal Hub
       async function warmUpDatabaseCache() {
         try {
           const versions = (typeof window.__getVersionData === 'function')
             ? await window.__getVersionData()
             : await fetch('version.php', { cache: 'no-store' }).then(r => r.ok ? r.json().then(j => j.versions) : null);
-          const serverVer = (versions && versions.database_csv) ? String(versions.database_csv) : '';
-          const cachedVer = localStorage.getItem('db_csv_version') || '';
-          const cachedTxt = localStorage.getItem('db_csv_text') || '';
-          if (!cachedTxt || (serverVer && serverVer !== cachedVer)) {
+          const serverVer = (versions && (versions.personnel || versions.database_csv)) ? String(versions.personnel || versions.database_csv) : '';
+          const cachedVer = localStorage.getItem('db_json_version') || '';
+          const cachedJson = localStorage.getItem('db_json_data') || '';
+          if (!cachedJson || (serverVer && serverVer !== cachedVer)) {
             const r = await fetch('database.php?v=' + (serverVer || Date.now()), { cache: 'no-store' });
             if (r.ok) {
-              const txt = await r.text();
-              if (txt && !txt.trim().startsWith('<!') && !txt.trim().startsWith('<html')) {
-                const effVer = serverVer || String(Date.now());
-                localStorage.setItem('db_csv_text', txt);
-                localStorage.setItem('db_csv_version', effVer);
-                sessionStorage.setItem('session_db_csv_text', txt);
-                sessionStorage.setItem('session_db_csv_version', effVer);
+              const json = await r.json();
+              if (json && json.success && Array.isArray(json.data)) {
+                const effVer = serverVer || String(json.version || Date.now());
+                const serialized = JSON.stringify(json.data);
+                localStorage.setItem('db_json_data', serialized);
+                localStorage.setItem('db_json_version', effVer);
+                sessionStorage.setItem('session_db_json_data', serialized);
+                sessionStorage.setItem('session_db_json_version', effVer);
               }
             }
           }

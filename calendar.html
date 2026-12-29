@@ -13,6 +13,24 @@
         const link = document.getElementById('calendarStylesheet');
         if (v && link) link.href = 'calendar.css?v=' + encodeURIComponent(v);
       } catch (_) {}
+      // Apply per-user theme immediately and sync from server
+      try {
+        const uname = sessionStorage.getItem('auth_username') || '';
+        const saved = uname ? localStorage.getItem('orgchart_theme_user_' + uname) : 'dark';
+        document.documentElement.setAttribute('data-theme', saved === 'light' ? 'light' : 'dark');
+      } catch (_) {}
+      fetch('auth.php?action=check', { credentials: 'same-origin' })
+        .then(r => r.ok ? r.json() : null)
+        .then(data => {
+          if (data && data.authenticated && data.username) {
+            const theme = data.theme === 'light' ? 'light' : 'dark';
+            try {
+              sessionStorage.setItem('auth_username', String(data.username));
+              localStorage.setItem('orgchart_theme_user_' + data.username, theme);
+            } catch (_) {}
+            document.documentElement.setAttribute('data-theme', theme);
+          }
+        }).catch(() => {});
     })();
   </script>
 </head>

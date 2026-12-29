@@ -1070,29 +1070,38 @@ function calculatePostings() {
   });
 }
 
+function loadPersonnelData(objs, recordHistory = true) {
+  if (!Array.isArray(objs)) return;
+  if (recordHistory) pushHistory();
+  data.length = 0;
+  data.push(...objs.map(o => {
+    const copy = { ...o };
+    if (!copy.ID && copy['Army No']) copy.ID = copy['Army No'];
+    return copy;
+  }));
+  buildTree();
+  calculatePostings();
+  try { DATA_VERSION++; } catch (_) {}
+  try { if (typeof visibilityCache !== 'undefined') visibilityCache.clear(); } catch (_) {}
+  try { if (typeof processedPostings !== 'undefined') processedPostings.clear(); } catch (_) {}
+  if (typeof layoutAndRender === 'function') layoutAndRender();
+  if (typeof renderDataTable === 'function') renderDataTable();
+  if (typeof renderDashboardCharts === 'function') renderDashboardCharts();
+  if (typeof handleStateSelectionChange === 'function') handleStateSelectionChange();
+  if (typeof handleListSelectionChangeRight === 'function') handleListSelectionChangeRight();
+  if (typeof renderRemarksCard === 'function') renderRemarksCard();
+  if (typeof window.onMapDataReady === 'function') window.onMapDataReady();
+  try { if (typeof RenderGuard !== 'undefined') RenderGuard.schedule(); } catch (_) {}
+}
+
 function loadCSVText(text, recordHistory = true) {
   try {
     const rows = parseCSV(text).filter(r => r.length && r.join('').trim() !== '');
     const objs = rowsToObjects(rows);
-    if (recordHistory) pushHistory();
-    data.length = 0;
-    data.push(...objs);
-    buildTree();
-    calculatePostings();
-    try { DATA_VERSION++; } catch (_) {}
-    try { if (typeof visibilityCache !== 'undefined') visibilityCache.clear(); } catch (_) {}
-    try { if (typeof processedPostings !== 'undefined') processedPostings.clear(); } catch (_) {}
-    if (typeof layoutAndRender === 'function') layoutAndRender();
-    if (typeof renderDataTable === 'function') renderDataTable();
-    if (typeof renderDashboardCharts === 'function') renderDashboardCharts();
-    if (typeof handleStateSelectionChange === 'function') handleStateSelectionChange();
-    if (typeof handleListSelectionChangeRight === 'function') handleListSelectionChangeRight();
-    if (typeof renderRemarksCard === 'function') renderRemarksCard();
-    if (typeof window.onMapDataReady === 'function') window.onMapDataReady();
-    try { if (typeof RenderGuard !== 'undefined') RenderGuard.schedule(); } catch (_) {}
+    loadPersonnelData(objs, recordHistory);
   } catch (err) {
     console.error(err);
-    alert('CSV load failed');
+    alert('Data load failed');
   }
 }
 
@@ -1242,83 +1251,83 @@ let CURRENT_DB_VERSION = '';
 async function fetchAndCacheDatabaseCsv(serverVersion) {
   const r = await fetch('database.php?v=' + (serverVersion || Date.now()), { cache: 'no-store' });
   if (!r.ok) throw new Error('not found');
-  const txt = await r.text();
-  const contentType = r.headers.get('content-type') || '';
-  if (contentType.includes('text/html') || txt.trim().startsWith('<!') || txt.trim().startsWith('<html')) {
-    throw new Error('Received HTML response instead of valid CSV database data');
+  const json = await r.json();
+  if (!json || !json.success || !Array.isArray(json.data)) {
+    throw new Error((json && json.message) || 'Invalid JSON database response');
   }
-  const effectiveVer = serverVersion || String(Date.now());
+  const effectiveVer = serverVersion || String(json.version || Date.now());
   CURRENT_DB_VERSION = effectiveVer;
+  const serialized = JSON.stringify(json.data);
   try {
     if (typeof localStorage !== 'undefined') {
-      localStorage.setItem('db_csv_text', txt);
-      localStorage.setItem('db_csv_version', effectiveVer);
-    }
-    if (typeof sessionStorage !== 'undefined') {
-      sessionStorage.setItem('session_db_csv_text', txt);
-      sessionStorage.setItem('session_db_csv_version', effectiveVer);
-    }
-  } catch (_) {}
-  return txt;
-}
-
-// Stale-While-Revalidate CSV Loader:
-// 1. If localStorage/sessionStorage has cached CSV, parses & renders synchronously in 0ms!
-// 2. Checks version.php in the background (reusing navbar.js's shared promise) and only fetches
-//    database.php if the server file modification timestamp actually changed.
-async function tryLoadDatabaseCsv() {
-  const cachedVersion = (typeof localStorage !== 'undefined') ? (localStorage.getItem('db_csv_version') || '') : '';
-  let cachedText = (typeof localStorage !== 'undefined') ? (localStorage.getItem('db_csv_text') || '') : '';
-
-  if (!cachedText && typeof sessionStorage !== 'undefined') {
-    cachedText = sessionStorage.getItem('session_db_csv_text') || '';
-  }
-
-  if (cachedText && (cachedText.trim().startsWith('<!') || cachedText.trim().startsWith('<html'))) {
-    cachedText = '';
-    try {
+      localStorage.setItem('db_json_data', serialized);
+      localStorage.setItem('db_json_version', effectiveVer);
       localStorage.removeItem('db_csv_text');
       localStorage.removeItem('db_csv_version');
-    } catch (_) {}
+    }
+    if (typeof sessionStorage !== 'undefined') {
+      sessionStorage.setItem('session_db_json_data', serialized);
+      sessionStorage.setItem('session_db_json_version', effectiveVer);
+      sessionStorage.removeItem('session_db_csv_text');
+      sessionStorage.removeItem('session_db_csv_version');
+    }
+  } catch (_) {}
+  return json.data;
+}
+
+// Stale-While-Revalidate JSON Loader:
+// 1. If localStorage/sessionStorage has cached JSON, parses & renders synchronously in 0ms!
+// 2. Checks version.php in the background and only fetches database.php if MySQL data_versions changed.
+async function tryLoadDatabaseCsv() {
+  const cachedVersion = (typeof localStorage !== 'undefined') ? (localStorage.getItem('db_json_version') || '') : '';
+  let cachedJson = (typeof localStorage !== 'undefined') ? (localStorage.getItem('db_json_data') || '') : '';
+
+  if (!cachedJson && typeof sessionStorage !== 'undefined') {
+    cachedJson = sessionStorage.getItem('session_db_json_data') || '';
   }
 
-  // FAST PATH (0ms synchronous render from local cache):
-  if (cachedText) {
-    CURRENT_DB_VERSION = cachedVersion || 'cached';
-    loadCSVText(cachedText, false);
+  if (cachedJson) {
+    try {
+      const parsed = JSON.parse(cachedJson);
+      if (Array.isArray(parsed)) {
+        CURRENT_DB_VERSION = cachedVersion || 'cached';
+        loadPersonnelData(parsed, false);
 
-    // Revalidate in background without blocking initial page readiness
-    (async () => {
-      try {
-        const versions = (typeof window.__getVersionData === 'function')
-          ? await window.__getVersionData()
-          : await fetch('version.php', { cache: 'no-store' }).then(r => r.ok ? r.json().then(j => j.versions) : null);
-        const serverVersion = (versions && versions.database_csv) ? String(versions.database_csv) : '';
-        if (serverVersion && serverVersion !== cachedVersion) {
-          const freshTxt = await fetchAndCacheDatabaseCsv(serverVersion);
-          if (freshTxt && freshTxt !== cachedText) {
-            loadCSVText(freshTxt, false);
-          }
-        }
-      } catch (_) {}
-    })();
-    return;
+        (async () => {
+          try {
+            const versions = (typeof window.__getVersionData === 'function')
+              ? await window.__getVersionData()
+              : await fetch('version.php', { cache: 'no-store' }).then(r => r.ok ? r.json().then(j => j.versions) : null);
+            const serverVersion = (versions && (versions.personnel || versions.database_csv)) ? String(versions.personnel || versions.database_csv) : '';
+            if (serverVersion && serverVersion !== cachedVersion) {
+              const freshData = await fetchAndCacheDatabaseCsv(serverVersion);
+              if (Array.isArray(freshData)) {
+                loadPersonnelData(freshData, false);
+              }
+            }
+          } catch (_) {}
+        })();
+        return;
+      }
+    } catch (_) {
+      try { localStorage.removeItem('db_json_data'); localStorage.removeItem('db_json_version'); } catch (_) {}
+    }
   }
 
-  // COLD CACHE PATH (First visit ever):
+  // COLD CACHE PATH:
   try {
     let serverVersion = '';
     try {
       const versions = (typeof window.__getVersionData === 'function')
         ? await window.__getVersionData()
         : await fetch('version.php', { cache: 'no-store' }).then(r => r.ok ? r.json().then(j => j.versions) : null);
-      serverVersion = (versions && versions.database_csv) ? String(versions.database_csv) : '';
+      serverVersion = (versions && (versions.personnel || versions.database_csv)) ? String(versions.personnel || versions.database_csv) : '';
     } catch (_) {}
-    const txt = await fetchAndCacheDatabaseCsv(serverVersion);
-    loadCSVText(txt, false);
+    const rows = await fetchAndCacheDatabaseCsv(serverVersion);
+    loadPersonnelData(rows, false);
     return;
   } catch (netErr) {
-    console.warn('Network fetch for database.csv failed:', netErr);
+    console.warn('Network fetch for database.php failed:', netErr);
   }
 
   loadCSVText(DEMO_CSV, false);
@@ -1410,7 +1419,91 @@ document.addEventListener('visibilitychange', () => {
   }
 });
 
-// Function to save data to the server
+async function refreshDatabaseCacheAfterWrite() {
+  try { await refreshUserAccessAndRender(); } catch (_) {}
+  try {
+    const vRes = await fetch('version.php', { cache: 'no-store' });
+    const vJson = await vRes.json();
+    const dbVer = (vJson && vJson.versions && (vJson.versions.personnel || vJson.versions.database_csv))
+      ? String(vJson.versions.personnel || vJson.versions.database_csv)
+      : String(Date.now());
+    if (vJson && vJson.versions) {
+      try { localStorage.setItem('asset_versions_cache', JSON.stringify(vJson.versions)); } catch (_) {}
+    }
+    await fetchAndCacheDatabaseCsv(dbVer);
+    if (window.dbSyncChannel) {
+      window.dbSyncChannel.postMessage({ type: 'db_updated', version: dbVer });
+    }
+  } catch (_) {}
+}
+
+async function savePersonToServer(personObj, options = {}) {
+  try {
+    const action = options.isNew ? 'create_person' : 'update_person';
+    const payload = {
+      action,
+      person: personObj,
+      old_army_no: options.oldArmyNo || null,
+      expected_updated_at: options.expectedUpdatedAt || null,
+    };
+    const response = await fetch('save_data.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    const result = await response.json();
+    if (!response.ok || !result.success) {
+      throw new Error(result.message || `Server error: ${response.status}`);
+    }
+    await refreshDatabaseCacheAfterWrite();
+    return result;
+  } catch (error) {
+    console.error('Error saving person:', error);
+    alert(error.message || 'Failed to save person to server.');
+    return null;
+  }
+}
+
+async function savePersonnelBatchToServer(rows) {
+  try {
+    const response = await fetch('save_data.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'update_personnel_batch', rows }),
+    });
+    const result = await response.json();
+    if (!response.ok || !result.success) {
+      throw new Error(result.message || `Server error: ${response.status}`);
+    }
+    await refreshDatabaseCacheAfterWrite();
+    return true;
+  } catch (error) {
+    console.error('Error saving personnel batch:', error);
+    alert(error.message || 'Failed to save changes.');
+    return false;
+  }
+}
+
+async function reorderPersonnelOnServer(order) {
+  try {
+    const response = await fetch('save_data.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'reorder_personnel', order }),
+    });
+    const result = await response.json();
+    if (!response.ok || !result.success) {
+      throw new Error(result.message || `Server error: ${response.status}`);
+    }
+    await refreshDatabaseCacheAfterWrite();
+    return true;
+  } catch (error) {
+    console.error('Error reordering personnel:', error);
+    return false;
+  }
+}
+
+// Function to save data to the server (legacy full-array signature)
 async function saveDataToServer(dataToSave) {
   try {
     const serialized = serializeForSave(dataToSave);
@@ -1429,21 +1522,7 @@ async function saveDataToServer(dataToSave) {
 
     const result = await response.json();
     console.log('Save successful:', result.message);
-    try { await refreshUserAccessAndRender(); } catch (_) {}
-
-    // Refresh local cached database.csv so subsequent navigations are instant
-    try {
-      const vRes = await fetch('version.php', { cache: 'no-store' });
-      const vJson = await vRes.json();
-      const dbVer = (vJson && vJson.versions && vJson.versions.database_csv) ? String(vJson.versions.database_csv) : String(Date.now());
-      if (vJson && vJson.versions) {
-        try { localStorage.setItem('asset_versions_cache', JSON.stringify(vJson.versions)); } catch (_) {}
-      }
-      await fetchAndCacheDatabaseCsv(dbVer);
-      if (window.dbSyncChannel) {
-        window.dbSyncChannel.postMessage({ type: 'db_updated', version: dbVer });
-      }
-    } catch (_) {}
+    await refreshDatabaseCacheAfterWrite();
     return true;
   } catch (error) {
     console.error('Error saving data to server:', error);

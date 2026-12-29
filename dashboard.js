@@ -2315,11 +2315,11 @@ async function saveQuickRemark() {
         if (typeof saveRemarksMeta === 'function') saveRemarksMeta(meta);
         if (typeof DATA_VERSION !== 'undefined') DATA_VERSION++;
 
-        // Refresh cached CSV in localStorage in background so reload stays fresh
+        // Refresh cached JSON in localStorage in background so reload stays fresh
         try {
             fetch('database.php?v=' + Date.now(), { cache: 'no-store' })
-                .then(r => r.ok ? r.text() : '')
-                .then(txt => { if (txt) localStorage.setItem('db_csv_text', txt); })
+                .then(r => r.ok ? r.json() : null)
+                .then(j => { if (j && j.success && Array.isArray(j.data)) localStorage.setItem('db_json_data', JSON.stringify(j.data)); })
                 .catch(() => {});
         } catch (_) {}
 

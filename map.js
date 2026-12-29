@@ -985,28 +985,10 @@
       try {
         const res = await fetch('database.php', { cache: 'no-store' });
         if (res.ok) {
-          const txt = await res.text();
-          if (!txt.trim().startsWith('<!') && !txt.trim().startsWith('<html')) {
-            const rows = parseCSVFallback(txt).filter(r => r.length && r.join('').trim() !== '');
-            if (rows.length > 1) {
-              const header = rows[0].map(h => h.trim());
-              const distIdx = header.indexOf('Dist');
-              const nameIdx = header.indexOf('Name');
-              const rankIdx = header.indexOf('Rank');
-              const armyNoIdx = header.indexOf('Army No');
-              const apptIdx = header.indexOf('Appt');
-              const photoIdx = header.indexOf('Photo');
-              const fallbackData = rows.slice(1).map(r => ({
-                Dist: distIdx !== -1 ? r[distIdx] : '',
-                Name: nameIdx !== -1 ? r[nameIdx] : '',
-                Rank: rankIdx !== -1 ? r[rankIdx] : '',
-                'Army No': armyNoIdx !== -1 ? r[armyNoIdx] : '',
-                Appt: apptIdx !== -1 ? r[apptIdx] : '',
-                Photo: photoIdx !== -1 ? r[photoIdx] : ''
-              }));
-              window.data = fallbackData;
-              updateChoroplethColors();
-            }
+          const json = await res.json();
+          if (json && json.success && Array.isArray(json.data)) {
+            window.data = json.data;
+            updateChoroplethColors();
           }
         }
       } catch (_) {}

@@ -2662,36 +2662,28 @@
         const cachedVersion = localStorage.getItem('abbr_csv_version') || '';
         let cachedText = localStorage.getItem('abbr_csv_text') || '';
         
-        // Self-healing: if cached content is HTML (meaning a past session redirect/error was cached), clear it
-        if (cachedText && (cachedText.trim().startsWith('<!') || cachedText.trim().startsWith('<html'))) {
-          cachedText = '';
-          localStorage.removeItem('abbr_csv_text');
-          localStorage.removeItem('abbr_csv_version');
-        }
-
-        let text = '';
-        if (serverVersion && cachedVersion === serverVersion && cachedText) {
-          text = cachedText;
+        let rows = [];
+        const cachedJson = localStorage.getItem('abbr_json_data') || '';
+        const cachedVer = localStorage.getItem('abbr_csv_version') || '';
+        if (serverVersion && cachedVer === serverVersion && cachedJson) {
+          rows = JSON.parse(cachedJson);
         } else {
           const response = await fetch('database.php?file=abbr', { cache: 'no-store' });
           if (!response.ok) {
-            throw new Error(`Failed to fetch abbreviations CSV: ${response.status} ${response.statusText}`);
+            throw new Error(`Failed to fetch abbreviations: ${response.status} ${response.statusText}`);
           }
-          text = await response.text();
-          
-          // Verify that we did not receive HTML (e.g. login redirect or error page)
-          const contentType = response.headers.get('content-type') || '';
-          if (contentType.includes('text/html') || text.trim().startsWith('<!') || text.trim().startsWith('<html')) {
-            throw new Error('Received HTML response instead of valid CSV data');
+          const json = await response.json();
+          if (!json || !json.success || !Array.isArray(json.data)) {
+            throw new Error('Invalid JSON response for abbreviations');
           }
-          
+          rows = json.data.map(r => [r.abbr || '', r.word || '', r.Serial || '', r.star || '', r.Category || '']);
           try {
-            localStorage.setItem('abbr_csv_text', text);
+            localStorage.setItem('abbr_json_data', JSON.stringify(rows));
             if (serverVersion) localStorage.setItem('abbr_csv_version', serverVersion);
+            localStorage.removeItem('abbr_csv_text');
           } catch (_) { }
         }
-        const rows = parseCSV(text);
-        allAbbrData = rows.slice(1);
+        allAbbrData = rows;
         renderAbbr(allAbbrData);
 
         // Ensure table is visible on mobile after rendering
@@ -3057,36 +3049,27 @@
         } catch (_) { }
 
         const cachedVersion = localStorage.getItem('un_abbr_csv_version') || '';
-        let cachedText = localStorage.getItem('un_abbr_csv_text') || '';
-        
-        if (cachedText && (cachedText.trim().startsWith('<!') || cachedText.trim().startsWith('<html'))) {
-          cachedText = '';
-          localStorage.removeItem('un_abbr_csv_text');
-          localStorage.removeItem('un_abbr_csv_version');
-        }
-
-        let text = '';
-        if (serverVersion && cachedVersion === serverVersion && cachedText) {
-          text = cachedText;
+        const cachedJson = localStorage.getItem('un_abbr_json_data') || '';
+        let rows = [];
+        if (serverVersion && cachedVersion === serverVersion && cachedJson) {
+          rows = JSON.parse(cachedJson);
         } else {
           const response = await fetch('database.php?file=un_abbr', { cache: 'no-store' });
           if (!response.ok) {
-            throw new Error(`Failed to fetch UN abbreviations CSV: ${response.status} ${response.statusText}`);
+            throw new Error(`Failed to fetch UN abbreviations: ${response.status} ${response.statusText}`);
           }
-          text = await response.text();
-          
-          const contentType = response.headers.get('content-type') || '';
-          if (contentType.includes('text/html') || text.trim().startsWith('<!') || text.trim().startsWith('<html')) {
-            throw new Error('Received HTML response instead of valid CSV data');
+          const json = await response.json();
+          if (!json || !json.success || !Array.isArray(json.data)) {
+            throw new Error('Invalid JSON response for UN abbreviations');
           }
-          
+          rows = json.data.map(r => [r.abbr || '', r.word || '', r.Serial || '', r.star || '']);
           try {
-            localStorage.setItem('un_abbr_csv_text', text);
+            localStorage.setItem('un_abbr_json_data', JSON.stringify(rows));
             if (serverVersion) localStorage.setItem('un_abbr_csv_version', serverVersion);
+            localStorage.removeItem('un_abbr_csv_text');
           } catch (_) { }
         }
-        const rows = parseCSV(text);
-        allUnAbbrData = rows.slice(1);
+        allUnAbbrData = rows;
         renderUnAbbr(allUnAbbrData);
 
         setTimeout(() => {
@@ -3162,36 +3145,27 @@
         const cachedVersion = localStorage.getItem('glossary_csv_version') || '';
         let cachedText = localStorage.getItem('glossary_csv_text') || '';
         
-        // Self-healing: if cached content is HTML (meaning a past session redirect/error was cached), clear it
-        if (cachedText && (cachedText.trim().startsWith('<!') || cachedText.trim().startsWith('<html'))) {
-          cachedText = '';
-          localStorage.removeItem('glossary_csv_text');
-          localStorage.removeItem('glossary_csv_version');
-        }
-
-        let text = '';
-        if (serverVersion && cachedVersion === serverVersion && cachedText) {
-          text = cachedText;
+        let rows = [];
+        const cachedJson = localStorage.getItem('glossary_json_data') || '';
+        if (serverVersion && cachedVersion === serverVersion && cachedJson) {
+          rows = JSON.parse(cachedJson);
         } else {
           const response = await fetch('database.php?file=glossary', { cache: 'no-store' });
           if (!response.ok) {
-            throw new Error(`Failed to fetch glossary CSV: ${response.status} ${response.statusText}`);
+            throw new Error(`Failed to fetch glossary: ${response.status} ${response.statusText}`);
           }
-          text = await response.text();
-          
-          // Verify that we did not receive HTML (e.g. login redirect or error page)
-          const contentType = response.headers.get('content-type') || '';
-          if (contentType.includes('text/html') || text.trim().startsWith('<!') || text.trim().startsWith('<html')) {
-            throw new Error('Received HTML response instead of valid CSV data');
+          const json = await response.json();
+          if (!json || !json.success || !Array.isArray(json.data)) {
+            throw new Error('Invalid JSON response for glossary');
           }
-          
+          rows = json.data.map(r => [r.Name || '', r.Description || '', r.Serial || '', r.star || '']);
           try {
-            localStorage.setItem('glossary_csv_text', text);
+            localStorage.setItem('glossary_json_data', JSON.stringify(rows));
             if (serverVersion) localStorage.setItem('glossary_csv_version', serverVersion);
+            localStorage.removeItem('glossary_csv_text');
           } catch (_) { }
         }
-        const rows = parseCSV(text);
-        allGlossaryData = rows.slice(1);
+        allGlossaryData = rows;
         renderGlossary(allGlossaryData);
 
         // Ensure table is visible on mobile after rendering
