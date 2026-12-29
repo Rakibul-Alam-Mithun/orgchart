@@ -12000,3 +12000,59 @@ body.map-page .toolbar {
   background: #dcfce7 !important;
 }
 
+/* Light Theme: Profile Leave History (.lh-*) Text & Status Colors */
+:root[data-theme="light"] .lh-summary-name,
+:root[data-theme="light"] .lh-rec-date {
+  color: #0f172a !important;
+}
+
+:root[data-theme="light"] .lh-summary-days,
+:root[data-theme="light"] .lh-rec-days {
+  color: #0284c7 !important;
+}
+
+:root[data-theme="light"] .lh-breakdown-tag,
+:root[data-theme="light"] .lh-rec-title,
+:root[data-theme="light"] .lh-filter-status {
+  color: #475569 !important;
+}
+
+:root[data-theme="light"] .lh-filter-label {
+  color: #0369a1 !important;
+}
+
+:root[data-theme="light"] .lh-select {
+  color: #0f172a !important;
+  background: #ffffff !important;
+  border-color: rgba(15, 23, 42, 0.16) !important;
+}
+
+:root[data-theme="light"] .lh-clear-btn {
+  color: #0f172a !important;
+}
+
+:root[data-theme="light"] .lh-clear-btn:hover {
+  color: #0284c7 !important;
+}
+
+:root[data-theme="light"] .lh-rec-status.is-completed {
+  color: #475569 !important;
+}
+
+:root[data-theme="light"] .lh-rec-status.is-planned {
+  color: #a16207 !important;
+}
+
+:root[data-theme="light"] .lh-rec-status.is-ongoing {
+  color: #15803d !important;
+}
+
+:root[data-theme="light"] .lh-upcoming-card .lh-rec-days {
+  color: #a16207 !important;
+}
+
+:root[data-theme="light"] .lh-ongoing-card .lh-rec-days {
+  color: #15803d !important;
+}
+
+
