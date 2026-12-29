@@ -4,7 +4,9 @@
  * Uses db.php (InnoDB transactions, prepared statements, audit_logs, data_versions).
  */
 require_once __DIR__ . '/db.php';
+ob_start();
 orgchart_configure_errors();
+ini_set('display_errors', '0');
 
 header('Content-Type: application/json; charset=utf-8');
 header('Access-Control-Allow-Origin: *');
@@ -124,7 +126,7 @@ function resolveEffectivePathAccess(string $dataAccess, array $postings): ?strin
     return $best;
 }
 
-function getVisibleArmyNos(mysqli $conn, ?array $user = null): array {
+function getVisibleArmyNos($conn, ?array $user = null): array {
     if (!isset($_SESSION['user_id'])) return [];
     if ($user === null) {
         $uid = (int)$_SESSION['user_id'];
@@ -220,7 +222,7 @@ function getVisibleArmyNos(mysqli $conn, ?array $user = null): array {
     return $visibleSet;
 }
 
-function isAuthorizedToSave(mysqli $conn, array $rowsToCheck): bool {
+function isAuthorizedToSave($conn, array $rowsToCheck): bool {
     if (!isset($_SESSION['user_id'])) return false;
     $uid = (int)$_SESSION['user_id'];
     $stmt = $conn->prepare('SELECT role, data_access, data_access_mode, data_access_anchor FROM users WHERE id = ? LIMIT 1');
@@ -245,7 +247,7 @@ function isAuthorizedToSave(mysqli $conn, array $rowsToCheck): bool {
     return true;
 }
 
-function upsertPersonnelRow(mysqli $conn, array $row, int $ser, ?int $uid, ?string $oldArmyNo = null): array {
+function upsertPersonnelRow($conn, array $row, int $ser, ?int $uid, ?string $oldArmyNo = null): array {
     $newArmy = trim((string)($row['Army No'] ?? $row['army_no'] ?? ''));
     if ($newArmy === '') {
         throw new RuntimeException('Army No is required.');
@@ -381,9 +383,9 @@ function upsertPersonnelRow(mysqli $conn, array $row, int $ser, ?int $uid, ?stri
         $spec, $mgrId, $newRmkRaw, $rmkTs, $photo, $relType, $email, $religion, $punish, $uid
     );
     if (!$stmt->execute()) {
-        $err = $stmt->error;
+        $err = $stmt->error ?: ($conn->error ?: 'Database statement failed');
         $stmt->close();
-        throw new RuntimeException($err);
+        throw new RuntimeException((string)$err);
     }
     $stmt->close();
     return ['army_no' => $newArmy, 'photo' => $photo, 'rmk_changed' => $rmkChanged, 'rmk_updated_at' => $rmkTs];

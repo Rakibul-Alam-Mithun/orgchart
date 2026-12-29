@@ -361,6 +361,85 @@
         background: #00b894;
         color: #ffffff;
       }
+      :root[data-theme="light"] .app-dt-modal-backdrop {
+        background: rgba(15, 23, 42, 0.35);
+      }
+      :root[data-theme="light"] .app-dt-modal {
+        background: #ffffff;
+        border-color: rgba(2, 132, 199, 0.25);
+        box-shadow: 0 20px 50px rgba(15, 23, 42, 0.18);
+        color: #0f172a;
+      }
+      :root[data-theme="light"] .app-dt-modal-top {
+        border-bottom-color: rgba(15, 23, 42, 0.08);
+      }
+      :root[data-theme="light"] .app-dt-modal-title {
+        color: #0f172a;
+      }
+      :root[data-theme="light"] .app-dt-modal-close {
+        color: #475569;
+        background: rgba(15, 23, 42, 0.05);
+      }
+      :root[data-theme="light"] .app-dt-modal-close:hover {
+        color: #0f172a;
+        background: rgba(15, 23, 42, 0.1);
+      }
+      :root[data-theme="light"] .app-dt-today-box {
+        border-color: rgba(2, 132, 199, 0.45);
+        background: rgba(2, 132, 199, 0.08);
+        color: #0284c7;
+      }
+      :root[data-theme="light"] .app-dt-today-mon {
+        color: #475569;
+      }
+      :root[data-theme="light"] .app-dt-nav-btn {
+        background: rgba(15, 23, 42, 0.05);
+        border-color: rgba(15, 23, 42, 0.12);
+        color: #0f172a;
+      }
+      :root[data-theme="light"] .app-dt-nav-btn:hover {
+        background: rgba(2, 132, 199, 0.12);
+        border-color: rgba(2, 132, 199, 0.35);
+        color: #0284c7;
+      }
+      :root[data-theme="light"] .app-dt-month-btn {
+        color: #0f172a;
+      }
+      :root[data-theme="light"] .app-dt-month-btn:hover {
+        background: rgba(2, 132, 199, 0.1);
+        color: #0284c7;
+      }
+      :root[data-theme="light"] .app-dt-weekdays {
+        color: #64748b;
+      }
+      :root[data-theme="light"] .app-dt-day-btn {
+        color: #0f172a;
+      }
+      :root[data-theme="light"] .app-dt-day-btn:hover {
+        background: rgba(2, 132, 199, 0.12);
+        color: #0284c7;
+      }
+      :root[data-theme="light"] .app-dt-day-btn.is-today {
+        border-color: rgba(2, 132, 199, 0.45);
+        color: #0284c7;
+      }
+      :root[data-theme="light"] .app-dt-day-btn.is-selected {
+        background: #0284c7;
+        color: #ffffff;
+        box-shadow: 0 4px 12px rgba(2, 132, 199, 0.35);
+      }
+      :root[data-theme="light"] .app-dt-jump-btn {
+        background: rgba(15, 23, 42, 0.04);
+        color: #0f172a;
+      }
+      :root[data-theme="light"] .app-dt-jump-btn:hover {
+        background: rgba(2, 132, 199, 0.12);
+        color: #0284c7;
+      }
+      :root[data-theme="light"] .app-dt-jump-btn.is-selected {
+        background: #0284c7;
+        color: #ffffff;
+      }
     `;
     document.head.appendChild(style);
   }

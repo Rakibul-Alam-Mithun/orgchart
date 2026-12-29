@@ -3648,9 +3648,11 @@ if (savePersonBtn) {
 
       if (key === "RelationType") {
         const select = box.querySelector('select.detail-input');
+        if (!select) return;
         newValue = select.value.trim();
       } else {
         const input = box.querySelector('.detail-input');
+        if (!input) return;
         newValue = input.value.trim();
       }
 

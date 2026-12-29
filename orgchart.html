@@ -97,9 +97,10 @@
         let appV = (typeof window.__getCachedAssetVersion === 'function') ? window.__getCachedAssetVersion('app_js') : '';
         let chartV = (typeof window.__getCachedAssetVersion === 'function') ? window.__getCachedAssetVersion('chart_js') : '';
         if (!appV || !chartV) {
-          const versions = (typeof window.__getVersionData === 'function')
+          const rawVer = (typeof window.__getVersionData === 'function')
             ? await window.__getVersionData()
             : await fetch('version.php', { cache: 'no-store' }).then(r => r.json()).then(j => j.versions);
+          const versions = (rawVer && rawVer.versions) ? rawVer.versions : rawVer;
           appV = (versions && versions.app_js) ? String(versions.app_js) : appV;
           chartV = (versions && versions.chart_js) ? String(versions.chart_js) : chartV;
         }

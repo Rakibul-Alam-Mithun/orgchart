@@ -213,6 +213,7 @@ class SQLite3_MySQLi_Stmt {
     public $num_rows = 0;
     public $insert_id = 0;
     public $affected_rows = 0;
+    public $error = '';
 
     public function __construct($db, $sql, $bridge) {
         $this->db = $db;
@@ -242,6 +243,7 @@ class SQLite3_MySQLi_Stmt {
             $stmt = $this->db->prepare($querySql);
             if ($stmt === false) {
                 $this->bridge->error = $this->db->lastErrorMsg();
+                $this->error = $this->bridge->error;
                 return false;
             }
             
@@ -252,6 +254,7 @@ class SQLite3_MySQLi_Stmt {
             $res = $stmt->execute();
             if ($res === false) {
                 $this->bridge->error = $this->db->lastErrorMsg();
+                $this->error = $this->bridge->error;
                 return false;
             }
             
@@ -273,6 +276,7 @@ class SQLite3_MySQLi_Stmt {
             return true;
         } catch (Exception $e) {
             $this->bridge->error = $e->getMessage();
+            $this->error = $this->bridge->error;
             return false;
         }
     }

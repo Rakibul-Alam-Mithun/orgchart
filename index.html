@@ -140,9 +140,10 @@
       // Background warmup of JSON personnel cache while user is on Portal Hub
       async function warmUpDatabaseCache() {
         try {
-          const versions = (typeof window.__getVersionData === 'function')
+          const rawVer = (typeof window.__getVersionData === 'function')
             ? await window.__getVersionData()
             : await fetch('version.php', { cache: 'no-store' }).then(r => r.ok ? r.json().then(j => j.versions) : null);
+          const versions = (rawVer && rawVer.versions) ? rawVer.versions : rawVer;
           const serverVer = (versions && (versions.personnel || versions.database_csv)) ? String(versions.personnel || versions.database_csv) : '';
           const cachedVer = localStorage.getItem('db_json_version') || '';
           const cachedJson = localStorage.getItem('db_json_data') || '';

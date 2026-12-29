@@ -119,6 +119,13 @@ body.leave-state-page {
   border-color: rgba(0, 247, 255, 0.55);
 }
 
+.ls-date-controls .app-dt-seg {
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 0 2px;
+}
+
 /* Summary Strip */
 .ls-summary-grid {
   display: grid;
@@ -531,18 +538,24 @@ body.leave-state-page {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 30px;
-  height: 30px;
+  width: 28px;
+  height: 28px;
   border-radius: 7px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: none;
+  background: transparent;
   color: var(--muted, #93b5d3);
   text-decoration: none;
-  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+
+.ls-cal-link svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
 }
 
 .ls-cal-link:hover {
   color: var(--accent, #00f7ff);
-  border-color: rgba(0, 247, 255, 0.45);
   background: rgba(0, 247, 255, 0.08);
 }
 
@@ -787,4 +800,169 @@ body.leave-state-page {
   .ls-absent-summary-table td {
     padding: 9px 8px;
   }
+}
+
+/* ==========================================================================
+   Light Theme Overrides (:root[data-theme="light"])
+   ========================================================================== */
+:root[data-theme="light"] .ls-btn {
+  border-color: rgba(15, 23, 42, 0.16);
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--text, #0f172a);
+}
+
+:root[data-theme="light"] .ls-btn:hover {
+  background: #e2e8f0;
+  border-color: rgba(2, 132, 199, 0.45);
+}
+
+:root[data-theme="light"] .ls-btn-today.is-today {
+  border-color: rgba(2, 132, 199, 0.5);
+  color: var(--accent, #0284c7);
+}
+
+:root[data-theme="light"] .ls-date-input {
+  border-color: rgba(15, 23, 42, 0.16);
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--text, #0f172a);
+  color-scheme: light;
+}
+
+:root[data-theme="light"] .ls-date-controls .app-dt-box {
+  border-color: rgba(15, 23, 42, 0.16);
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--text, #0f172a);
+}
+
+:root[data-theme="light"] .ls-date-controls .app-dt-seg {
+  background: transparent !important;
+  border: none !important;
+  color: var(--text, #0f172a);
+}
+
+:root[data-theme="light"] .ls-date-controls .app-dt-icon-btn {
+  color: var(--accent, #0284c7);
+}
+
+:root[data-theme="light"] .ls-kpi,
+:root[data-theme="light"] .ls-card {
+  background: var(--panel, rgba(255, 255, 255, 0.92));
+  border-color: rgba(15, 23, 42, 0.12);
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+}
+
+:root[data-theme="light"] .ls-card-header {
+  border-bottom-color: rgba(15, 23, 42, 0.09);
+}
+
+:root[data-theme="light"] .ls-card-footer {
+  border-top-color: rgba(15, 23, 42, 0.09);
+  background: rgba(15, 23, 42, 0.03);
+}
+
+:root[data-theme="light"] .ls-badge-count {
+  background: rgba(2, 132, 199, 0.12);
+  color: var(--accent, #0284c7);
+}
+
+:root[data-theme="light"] .ls-segmented {
+  background: rgba(15, 23, 42, 0.06);
+  border-color: rgba(15, 23, 42, 0.1);
+}
+
+:root[data-theme="light"] .ls-seg-btn.active {
+  background: rgba(2, 132, 199, 0.14);
+  color: var(--accent, #0284c7);
+}
+
+:root[data-theme="light"] .ls-search,
+:root[data-theme="light"] .ls-select {
+  border-color: rgba(15, 23, 42, 0.16);
+  background: #ffffff;
+  color: var(--text, #0f172a);
+}
+
+:root[data-theme="light"] .ls-table th {
+  background: rgba(15, 23, 42, 0.05);
+  border-bottom-color: rgba(15, 23, 42, 0.1);
+  color: var(--muted, #475569);
+}
+
+:root[data-theme="light"] .ls-table td {
+  border-bottom-color: rgba(15, 23, 42, 0.07);
+  color: var(--text, #0f172a);
+}
+
+:root[data-theme="light"] .ls-table tbody tr:hover {
+  background: rgba(2, 132, 199, 0.04);
+}
+
+:root[data-theme="light"] .ls-rank-row.active {
+  background: rgba(2, 132, 199, 0.1);
+}
+
+:root[data-theme="light"] .ls-table tfoot td {
+  background: rgba(15, 23, 42, 0.05);
+  border-top-color: rgba(2, 132, 199, 0.25);
+  color: var(--text, #0f172a);
+}
+
+:root[data-theme="light"] .ls-kpi-present .ls-kpi-value,
+:root[data-theme="light"] .ls-num-present {
+  color: #15803d;
+}
+
+:root[data-theme="light"] .ls-kpi-absent .ls-kpi-value,
+:root[data-theme="light"] .ls-num-absent,
+:root[data-theme="light"] .ls-upcoming-leave {
+  color: #b45309;
+}
+
+:root[data-theme="light"] .ls-avatar {
+  border-color: rgba(15, 23, 42, 0.16);
+  background: rgba(15, 23, 42, 0.06);
+}
+
+:root[data-theme="light"] .ls-cal-link {
+  border: none;
+  color: var(--muted, #475569);
+}
+
+:root[data-theme="light"] .ls-cal-link:hover {
+  color: var(--accent, #0284c7);
+  background: rgba(2, 132, 199, 0.08);
+}
+
+:root[data-theme="light"] .ls-filter-chip {
+  background: rgba(2, 132, 199, 0.1);
+  border-color: rgba(2, 132, 199, 0.35);
+  color: var(--accent, #0284c7);
+}
+
+:root[data-theme="light"] .ls-show-all-btn {
+  color: var(--accent, #0284c7);
+  border-color: rgba(2, 132, 199, 0.4);
+}
+
+:root[data-theme="light"] .ls-page-btn {
+  border-color: rgba(15, 23, 42, 0.16);
+  background: #ffffff;
+  color: var(--text, #0f172a);
+}
+
+:root[data-theme="light"] .ls-page-btn:hover:not(:disabled) {
+  background: #e2e8f0;
+  border-color: rgba(2, 132, 199, 0.45);
+}
+
+:root[data-theme="light"] .ls-page-btn.active {
+  border-color: var(--accent, #0284c7);
+  background: rgba(2, 132, 199, 0.14);
+  color: var(--accent, #0284c7);
+}
+
+:root[data-theme="light"] .ls-error {
+  color: #b91c1c;
+  background: #fef2f2;
+  border-color: rgba(220, 38, 38, 0.3);
 }

@@ -1295,9 +1295,10 @@ async function tryLoadDatabaseCsv() {
 
         (async () => {
           try {
-            const versions = (typeof window.__getVersionData === 'function')
+            const rawVer = (typeof window.__getVersionData === 'function')
               ? await window.__getVersionData()
               : await fetch('version.php', { cache: 'no-store' }).then(r => r.ok ? r.json().then(j => j.versions) : null);
+            const versions = (rawVer && rawVer.versions) ? rawVer.versions : rawVer;
             const serverVersion = (versions && (versions.personnel || versions.database_csv)) ? String(versions.personnel || versions.database_csv) : '';
             if (serverVersion && serverVersion !== cachedVersion) {
               const freshData = await fetchAndCacheDatabaseCsv(serverVersion);
@@ -1318,9 +1319,10 @@ async function tryLoadDatabaseCsv() {
   try {
     let serverVersion = '';
     try {
-      const versions = (typeof window.__getVersionData === 'function')
+      const rawVer = (typeof window.__getVersionData === 'function')
         ? await window.__getVersionData()
         : await fetch('version.php', { cache: 'no-store' }).then(r => r.ok ? r.json().then(j => j.versions) : null);
+      const versions = (rawVer && rawVer.versions) ? rawVer.versions : rawVer;
       serverVersion = (versions && (versions.personnel || versions.database_csv)) ? String(versions.personnel || versions.database_csv) : '';
     } catch (_) {}
     const rows = await fetchAndCacheDatabaseCsv(serverVersion);
@@ -1520,7 +1522,13 @@ async function saveDataToServer(dataToSave) {
       throw new Error(`Server error: ${response.status} ${response.statusText} - ${errorText}`);
     }
 
-    const result = await response.json();
+    const rawText = await response.text();
+    let result;
+    try {
+      result = JSON.parse(rawText);
+    } catch (parseErr) {
+      throw new Error(`Invalid JSON from server: ${rawText.slice(0, 300)}`);
+    }
     console.log('Save successful:', result.message);
     await refreshDatabaseCacheAfterWrite();
     return true;

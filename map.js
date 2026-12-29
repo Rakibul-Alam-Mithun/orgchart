@@ -123,6 +123,19 @@
     setupDivisionFilters();
     setupDrawer();
     updateLegend();
+
+    // Re-color choropleth map when theme toggles
+    if (typeof MutationObserver !== 'undefined') {
+      const themeObserver = new MutationObserver((mutations) => {
+        for (const m of mutations) {
+          if (m.attributeName === 'data-theme') {
+            updateChoroplethColors();
+            break;
+          }
+        }
+      });
+      themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    }
   }
 
   /**
@@ -189,29 +202,55 @@
    * Stop 1.0 (Most):  Vibrant Neon Cyan rgb(0, 247, 255)
    */
   function getDistrictFillColor(count) {
+    const isLight = document.documentElement.getAttribute('data-theme') === 'light';
     if (!count || count <= 0) {
-      return 'rgba(13, 23, 40, 0.72)';
+      return isLight ? 'rgba(203, 213, 225, 0.75)' : 'rgba(13, 23, 40, 0.72)';
     }
     if (maxUserCount <= minUserCount) {
-      return 'rgb(0, 247, 255)';
+      return isLight ? 'rgb(29, 78, 216)' : 'rgb(0, 247, 255)';
     }
     const t = Math.max(0, Math.min(1, (count - minUserCount) / (maxUserCount - minUserCount)));
     let r, g, b;
-    if (t < 0.5) {
-      const lt = t / 0.5;
-      r = Math.round(14 + (6 - 14) * lt);
-      g = Math.round(78 + (182 - 78) * lt);
-      b = Math.round(138 + (212 - 138) * lt);
+    if (isLight) {
+      // Whitish to blue gradient for light theme:
+      // Stop 0.0 (Least): Whitish Ice Blue rgb(239, 246, 255)
+      // Stop 0.5 (Mid):   Sky Blue rgb(96, 165, 250)
+      // Stop 1.0 (Most):  Deep Blue rgb(29, 78, 216)
+      if (t < 0.5) {
+        const lt = t / 0.5;
+        r = Math.round(239 + (96 - 239) * lt);
+        g = Math.round(246 + (165 - 246) * lt);
+        b = Math.round(255 + (250 - 255) * lt);
+      } else {
+        const lt = (t - 0.5) / 0.5;
+        r = Math.round(96 + (29 - 96) * lt);
+        g = Math.round(165 + (78 - 165) * lt);
+        b = Math.round(250 + (216 - 250) * lt);
+      }
     } else {
-      const lt = (t - 0.5) / 0.5;
-      r = Math.round(6 + (0 - 6) * lt);
-      g = Math.round(182 + (247 - 182) * lt);
-      b = Math.round(212 + (255 - 212) * lt);
+      if (t < 0.5) {
+        const lt = t / 0.5;
+        r = Math.round(14 + (6 - 14) * lt);
+        g = Math.round(78 + (182 - 78) * lt);
+        b = Math.round(138 + (212 - 138) * lt);
+      } else {
+        const lt = (t - 0.5) / 0.5;
+        r = Math.round(6 + (0 - 6) * lt);
+        g = Math.round(182 + (247 - 182) * lt);
+        b = Math.round(212 + (255 - 212) * lt);
+      }
     }
     return `rgb(${r}, ${g}, ${b})`;
   }
 
   function getDistrictStrokeColor(count) {
+    const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    if (isLight) {
+      if (!count || count <= 0) {
+        return 'rgba(100, 116, 139, 0.35)';
+      }
+      return 'rgba(30, 64, 175, 0.45)';
+    }
     if (!count || count <= 0) {
       return 'rgba(0, 247, 255, 0.22)';
     }
@@ -287,19 +326,27 @@
 
   function showTooltipForDistrict(d, e) {
     if (!tooltip) return;
-    const color = DIVISION_COLORS[d.division] || '#00f7ff';
+    const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    const color = DIVISION_COLORS[d.division] || (isLight ? '#0284c7' : '#00f7ff');
     const norm = normalizeDistrictName(d.name);
     const count = districtUserCounts[norm] || 0;
     const countLabel = count + ' ' + (count === 1 ? 'User' : 'Users');
 
-    tooltip.innerHTML = '<div class="tooltip-header" style="border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 4px; margin-bottom: 4px; display: flex; align-items: center; justify-content: space-between; gap: 8px;">' +
-      '<strong style="color: #fff; font-size: 13.5px;">' + escapeHtml(d.name) + '</strong>' +
-      '<span style="background: rgba(0,0,0,0.4); color: ' + color + '; border: 1px solid ' + color + '; font-size: 10px; padding: 1px 5px; border-radius: 4px;">' + escapeHtml(d.division) + '</span>' +
+    const headerBorder = isLight ? 'rgba(15,23,42,0.1)' : 'rgba(255,255,255,0.1)';
+    const titleColor = isLight ? '#0f172a' : '#fff';
+    const badgeBg = isLight ? 'rgba(255,255,255,0.85)' : 'rgba(0,0,0,0.4)';
+    const mutedColor = isLight ? '#475569' : '#93b5d3';
+    const accentColor = isLight ? '#0284c7' : '#00f7ff';
+    const areaColor = isLight ? '#1e293b' : '#cfe9ff';
+
+    tooltip.innerHTML = '<div class="tooltip-header" style="border-bottom: 1px solid ' + headerBorder + '; padding-bottom: 4px; margin-bottom: 4px; display: flex; align-items: center; justify-content: space-between; gap: 8px;">' +
+      '<strong style="color: ' + titleColor + '; font-size: 13.5px;">' + escapeHtml(d.name) + '</strong>' +
+      '<span style="background: ' + badgeBg + '; color: ' + color + '; border: 1px solid ' + color + '; font-size: 10px; padding: 1px 5px; border-radius: 4px;">' + escapeHtml(d.division) + '</span>' +
       '</div>' +
-      '<div style="font-size: 11px; color: #93b5d3; display: flex; flex-direction: column; gap: 2px;">' +
-      '<div>Personnel: <strong style="color: #00f7ff; font-size: 12.5px;">' + countLabel + '</strong></div>' +
-      '<div>Area: <span style="color: #cfe9ff;">' + Number(d.area_sqkm).toLocaleString() + ' km²</span></div>' +
-      '<div style="margin-top: 2px; color: #00f7ff; font-size: 10.5px;">Click to view personnel →</div>' +
+      '<div style="font-size: 11px; color: ' + mutedColor + '; display: flex; flex-direction: column; gap: 2px;">' +
+      '<div>Personnel: <strong style="color: ' + accentColor + '; font-size: 12.5px;">' + countLabel + '</strong></div>' +
+      '<div>Area: <span style="color: ' + areaColor + ';">' + Number(d.area_sqkm).toLocaleString() + ' km²</span></div>' +
+      '<div style="margin-top: 2px; color: ' + accentColor + '; font-size: 10.5px;">Click to view personnel →</div>' +
       '</div>';
     tooltip.style.display = 'block';
     if (e) {
@@ -470,13 +517,13 @@
       badge.style.borderColor = divColor;
       badge.style.color = divColor;
     }
-    if (title) title.textContent = d.name;
-    if (divVal) divVal.textContent = d.division;
 
     const norm = normalizeDistrictName(d.name);
     const users = districtUsersMap[norm] || [];
     const count = users.length;
 
+    if (title) title.textContent = d.name;
+    if (divVal) divVal.textContent = d.division;
     if (userCountVal) userCountVal.textContent = count;
     if (userBadge) userBadge.textContent = count;
 
