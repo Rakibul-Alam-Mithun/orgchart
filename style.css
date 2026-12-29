@@ -11914,3 +11914,89 @@ body.map-page .toolbar {
   border: 1px solid rgba(2, 132, 199, 0.35) !important;
   box-shadow: 0 6px 18px rgba(15, 23, 42, 0.14) !important;
 }
+
+/* Light Theme: Profile Photo View & Cropper Modals */
+:root[data-theme="light"] #photoViewModal {
+  background: rgba(15, 23, 42, 0.45) !important;
+  backdrop-filter: blur(4px);
+}
+
+:root[data-theme="light"] #photoViewInner {
+  background: #ffffff;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid #cbd5e1;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.18);
+}
+
+:root[data-theme="light"] #photoViewCloseBtn {
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.25) !important;
+}
+
+:root[data-theme="light"] #photoDeleteBtn {
+  background: #fef2f2 !important;
+  color: #dc2626 !important;
+  border: 1px solid #fecaca !important;
+}
+
+:root[data-theme="light"] #photoDeleteBtn:hover {
+  background: #fee2e2 !important;
+}
+
+:root[data-theme="light"] #photoEditBtn {
+  background: #f1f5f9 !important;
+  color: #0f172a !important;
+  border: 1px solid #cbd5e1 !important;
+}
+
+:root[data-theme="light"] #photoEditBtn:hover {
+  background: #e2e8f0 !important;
+}
+
+:root[data-theme="light"] #cropperModal {
+  background: rgba(15, 23, 42, 0.45) !important;
+  backdrop-filter: blur(4px);
+}
+
+:root[data-theme="light"] #cropperModal > div {
+  background: #ffffff !important;
+  border: 1px solid #cbd5e1 !important;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.18) !important;
+}
+
+:root[data-theme="light"] #cropperModal > div > div:first-child {
+  color: #0f172a !important;
+}
+
+:root[data-theme="light"] #cropperRotateLeftBtn,
+:root[data-theme="light"] #cropperRotateRightBtn {
+  background: #f1f5f9 !important;
+  color: #0f172a !important;
+  border: 1px solid #cbd5e1 !important;
+}
+
+:root[data-theme="light"] #cropperRotateLeftBtn:hover,
+:root[data-theme="light"] #cropperRotateRightBtn:hover {
+  background: #e2e8f0 !important;
+}
+
+:root[data-theme="light"] #cropperCancelBtn {
+  background: #fef2f2 !important;
+  color: #dc2626 !important;
+  border: 1px solid #fecaca !important;
+}
+
+:root[data-theme="light"] #cropperCancelBtn:hover {
+  background: #fee2e2 !important;
+}
+
+:root[data-theme="light"] #cropperConfirmBtn {
+  background: #f0fdf4 !important;
+  color: #16a34a !important;
+  border: 1px solid #bbf7d0 !important;
+}
+
+:root[data-theme="light"] #cropperConfirmBtn:hover {
+  background: #dcfce7 !important;
+}
+

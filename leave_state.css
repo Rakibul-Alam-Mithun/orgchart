@@ -966,3 +966,17 @@ body.leave-state-page {
   background: #fef2f2;
   border-color: rgba(220, 38, 38, 0.3);
 }
+
+:root[data-theme="light"] .ls-seg-btn {
+  color: var(--muted, #475569);
+}
+
+:root[data-theme="light"] .ls-seg-btn:hover {
+  color: var(--text, #0f172a);
+}
+
+:root[data-theme="light"] .ls-pill {
+  color: var(--text, #0f172a);
+  border-color: rgba(15, 23, 42, 0.16);
+}
+
